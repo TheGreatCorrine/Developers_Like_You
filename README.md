@@ -12,6 +12,8 @@ The page loads its data with `d3.csv`, which browsers block on `file://`. From t
 
 Add `?t=64` to the URL to jump to a moment on the story timeline (in seconds), and `&country=India` to start with one scope (`All`, `Canada`, `United States`, `United Kingdom`, `Germany`, `India`).
 
+On the page: hover or focus any mark for its value and base; `j`/`k` step through chapters; `Ctrl/⌘ K` opens a command palette; fill in the card in "Your turn" (or "+ you" on the rail) to start your own branch, and every chart marks where you stand.
+
 ## Folder layout
     index.html                 story page (layout, scroll timeline, all scenes)
     js/data.js                 loads data/*.csv with d3.csv and shapes it for the scenes
