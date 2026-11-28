@@ -9,7 +9,7 @@ git-repository framing stay as they were. No landscape.
 |---|---|---|
 | 0–2.2 | Survey (`#s1`) | Three questions from the 2025 survey, one per page: years of working experience (WorkExp), role (the five heatmap roles; "pick the closest, or the job you want"), country (the five scoped countries, or "somewhere else" → All respondents). The story waits at `GATE = 1.0` until **Add my row**. |
 | 7.7–27.2 | Your row (`#s2`) | "Your answers are now one row." Seven real rows from the card pool (ResponseId, WorkExp, DevType, Country), "… more rows", then your row in orange. At 24.9 your row shrinks into the orange point. |
-| 25.3–31 | Rings (`#s3`) | "Every row is a person. Yours is the orange one." |
+| 25.3–31 | (no page) | The point goes straight on to the crowd; the rings page is removed and its time gets a light hold. |
 | 31.1– | Join (`#s4`) | "You just joined 49,191 others who answered the survey." (`DATA.respondents`). Everything after is unchanged. |
 
 Empty stretches of the timeline get a lighter hold (`HOLDS` entries take an optional third number, the scroll weight).

@@ -258,17 +258,6 @@ body.pal #palBack,body.pal #pal{display:block}
   <div id="yrowm"></div>
 </div>
 
-<!-- ============ S3 RINGS ============ -->
-<div class="scene" id="s3" data-a="25.3" data-b="31" data-o="0.1">
-  <svg width="1920" height="1080" id="rings">
-    <rect x="735" y="255" width="450" height="450" rx="42" fill="none" stroke="#e8b48a" stroke-width="1.6"/>
-    <rect x="810" y="330" width="300" height="300" rx="36" fill="none" stroke="#e8b48a" stroke-width="1.6"/>
-    <rect x="865" y="385" width="190" height="190" rx="36" fill="none" stroke="#e8b48a" stroke-width="1.6"/>
-    <rect x="907" y="427" width="106" height="106" rx="24" fill="none" stroke="#e8b48a" stroke-width="1.6"/>
-  </svg>
-  <div class="abs serif" id="every" style="left:0;width:1920px;text-align:center;top:836px;font-size:52px;line-height:66px">Every row is a person. Yours is the orange one.</div>
-</div>
-
 <!-- ============ S4 FIELD ============ -->
 <div class="scene" id="s4" data-a="31.1" data-b="38.55" data-o="0.55">
   <div class="abs serif" data-t="31.25" style="left:143px;top:83px;font-size:57.5px;line-height:63px;white-space:nowrap">You just joined <span id="cnt">0</span> others who<br>answered the survey.</div>
@@ -604,18 +593,11 @@ function s2(t) {
 }
 
 /* ================= S3 RINGS + ALEX MARKER ================= */
-const rings = $('rings'), every = $('every');
 const am = $('am'), amHalo = $('amHalo'), amDot = $('amDot'), amTxt = $('amTxt'), amTag = $('amTag');
 const GX = g => 360 + 300 * g;
 const ROOMN = DATA.roomCounts;
 function alexSlot() { const g = head().room; const row = g === 0 ? Math.min(9, Math.floor((ROOMN[0] - 6) / 12)) : Math.floor(ROOMN[g] / 12 / 2); return { x: GX(g) - 82.5 + 15 * 5, y: 885 - 15 * row }; }
 function s3(t) {
-  const ri = eo(P(t, 25.45, .6)), ro = eo(P(t, 29.5, .7));
-  rings.style.opacity = ri * (1 - ro);
-  rings.style.transformOrigin = '960px 480px';
-  rings.style.transform = `scale(${lerp(.9, 1, ri) + .06 * ro})`;
-  every.style.opacity = eo(P(t, 27.6, .6)) * (1 - P(t, 30.0, .6));
-  every.style.transform = `translateY(${(1 - eo(P(t, 27.6, .6))) * 16}px)`;
   // marker
   let x = 960, y = 480, r = 14, hr = 28;
   if (t > 30.5) { const k = eio(P(t, 30.5, 1.0)); x = lerp(960, 918, k); y = lerp(480, 615, k); r = lerp(14, 9, k); hr = lerp(28, 18, k); }
@@ -627,7 +609,7 @@ function s3(t) {
   amHalo.style.width = amHalo.style.height = 2 * hr + 'px'; amHalo.style.left = (x - hr) + 'px'; amHalo.style.top = (y - hr) + 'px';
   amHalo.style.opacity = eo(P(t, 27.15, .4));
   amTxt.style.left = (x + 22) + 'px'; amTxt.style.top = (y - 14) + 'px';
-  amTxt.style.opacity = eo(P(t, 27.45, .5)) * (1 - P(t, 30.0, .5));
+  amTxt.style.opacity = 0;          // the row page hands its point straight to the crowd: no rings page in between
   amTag.style.left = (x + 15) + 'px'; amTag.style.top = (y - 50) + 'px';
   amTag.style.opacity = eo(P(t, 31.95, .5));
 }
@@ -1683,7 +1665,7 @@ window.__seek = tm => window.scrollTo(0, scrollAtTime(tm));       // for checkin
    still get less scroll distance than passages where things move. */
 const INTRO = 0;                   // nothing plays on its own: time starts at 0 and only scrolling advances it
 const PX_PER_SEC = 130;            // scroll pixels for one second of animated time
-const HOLDS = [[2.8, 7.6, .04], [10.4, 24.2, .06], [28.3, 29.4], [35.5, 38.5], [42, 47], [54, 56], [56.6, 60], [66.2, 69.4], [70.4, 73.4], [74.6, 76], [85.6, 86.4], [87.2, 89.5], [90, 91.8], [98, 99.4], [100.4, 102.2], [103.2, 105.2], [106.2, 106.8], [119, 120.2], [120.8, 122], [132.4, 136], [142.5, 145.4], [152.4, 155.4], [159.5, 163]];
+const HOLDS = [[2.8, 7.6, .04], [10.4, 24.2, .06], [27.3, 30.4, .04], [35.5, 38.5], [42, 47], [54, 56], [56.6, 60], [66.2, 69.4], [70.4, 73.4], [74.6, 76], [85.6, 86.4], [87.2, 89.5], [90, 91.8], [98, 99.4], [100.4, 102.2], [103.2, 105.2], [106.2, 106.8], [119, 120.2], [120.8, 122], [132.4, 136], [142.5, 145.4], [152.4, 155.4], [159.5, 163]];
 const HOLD_W = .35;
 const STEP = .05, N = Math.round((END - INTRO) / STEP);
 const cum = new Float64Array(N + 1);
