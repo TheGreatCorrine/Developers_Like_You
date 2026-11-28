@@ -65,7 +65,8 @@ function toPersona(c, heatRoles, heatBands, payBands) {
   const room = ROOM_ROLES.indexOf(c.dev_type);
   const hr = heatRoles.indexOf(c.heat_role), hb = heatBands.indexOf(c.heat_band);
   return {
-    id: '#' + c.response_id, name: c.name,
+    id: '#' + c.response_id, name: c.name, rid: c.response_id,
+    work: String(c.work_exp), devType: c.dev_type,
     kind: c.dev_type === 'Student' ? 'student' : 'developer',
     role: ROLE_SHORT[c.dev_type] || c.dev_type,
     years: String(c.years_code),
@@ -147,12 +148,20 @@ function loadData() {
     /* --- Story cards: Alex plus one drawn person for each other slot --- */
     const seed = cardSeed();
     const personas = drawCards(cards, seed).map(c => toPersona(c, heatRoles, heatBands, payBands));
+    /* "+ explore others": six real respondents from the whole card pool (Alex included), seeded so a draw
+       can be repeated; "draw 6 more" moves the seed on. */
+    const everyone = cards.map(c => toPersona(c, heatRoles, heatBands, payBands));
+    const drawPeople = (s, k = 6) => {
+      const rnd = mulberry32(s >>> 0), a = everyone.slice();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a.slice(0, k);
+    };
 
     return {
       roomCounts: grp, totalDots,
       countries, scopes, heatRoles, heatBands, payBands,
       aiYears: [...new Set(ai.map(d => d.year))],
-      personas, cardSeed: seed,
+      personas, cardSeed: seed, everyone, drawPeople,
       respondents,
       aboutN: Math.round(respondents / 1000) * 1000
     };

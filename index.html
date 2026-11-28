@@ -48,30 +48,65 @@ svg text[font-family="Inter"]{font-family:var(--sans)}
 .tag::before{content:"HEAD \2192  ";font-weight:400;opacity:.85}
 svg{position:absolute;left:0;top:0;overflow:visible}
 b{font-weight:600;color:var(--navy)}
-/* intro */
-#laptop{left:885px;top:225px;width:840px;height:580px;background:var(--navy);border-radius:24px 24px 6px 6px}
-#lbase{left:840px;top:803px;width:930px;height:21px;background:var(--navy);border-radius:0 0 16px 16px}
-#screen{left:20px;top:20px;width:800px;height:542px;background:#fff;border-radius:6px;overflow:hidden}
-#ihead{position:absolute;left:0;top:0;width:100%;height:74px;border-bottom:1.5px solid #d8dee4;background:#fff;z-index:2}
-#ihead .t{position:absolute;left:26px;top:22px;font:400 24px/30px var(--sans);color:var(--navy)}
-#badge{position:absolute;right:26px;top:19px;height:35px;padding:0 15px;border-radius:18px;background:var(--orange);color:#fff;font:500 18px/35px var(--mono)}
-#rows{position:absolute;left:0;top:75px;width:100%}
-.row{position:absolute;left:0;width:100%;height:78px;border-bottom:1.5px solid #eaeef2}
-.row .av{position:absolute;left:27px;top:17px;width:44px;height:44px;border-radius:50%;background:#eaeef2;font:600 16px/44px var(--sans);text-align:center;color:#2b3048}
-.row .n{position:absolute;left:93px;top:12px;font:400 20px/26px var(--sans);color:var(--navy)}
-.row .s{position:absolute;left:93px;top:42px;font:400 18px/24px var(--sans);color:#6b6f78}
-.row .tm{position:absolute;right:27px;top:26px;font:400 18px/24px var(--mono);color:#6b6f78}
-/* cards */
-.fcard{position:absolute;width:252px;height:342px;background:#fff;border:1.5px solid #d0d7de;border-radius:14px;box-shadow:0 14px 28px rgba(31,35,40,.08)}
-.fcard .f{position:absolute;left:21px;top:20px;font:400 15px/20px var(--mono);letter-spacing:.12em;color:#8a8a8a}
-.fcard .id{position:absolute;right:18px;top:20px;font:400 15px/20px var(--mono);color:#8a8a8a}
-.fcard .ph{position:absolute;left:24px;top:58px;width:52px;height:52px;border-radius:10px;background:#f6f8fa;border:1px solid #d0d7de;display:grid;place-items:center}
-.fcard .ln{position:absolute;left:24px;height:10px;border-radius:5px;background:#eaeef2}
-.fcard .r{position:absolute;left:21px;bottom:16px;font:400 15px/20px var(--mono);letter-spacing:.1em;color:#8a8a8a}
-#acard{position:absolute;background:#fff;overflow:hidden;pointer-events:none}
-#acard .in{position:absolute;left:0;top:0;width:630px;height:704px}
-.fl{position:absolute;left:39px;font:400 15px/20px var(--mono);letter-spacing:.14em;color:#8a8f98}
-.fv{position:absolute;left:216px;font:400 22px/28px var(--sans);color:var(--navy)}
+/* survey: the reader answers three of the survey's own questions; the answers become their row */
+#svcard{left:560px;top:190px;width:800px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:46px 56px 42px;box-shadow:0 14px 34px rgba(31,35,40,.06)}
+#svcard .step{font:500 17px/22px var(--mono);color:var(--mute)}
+#svcard .pg{display:none}
+#svcard .pg.on{display:block}
+#svcard .bar3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 26px}
+#svcard .bar3 i{display:block;height:5px;border-radius:3px;background:#eaeef2}
+#svcard .bar3 i.on{background:var(--navy)}
+#svcard .q{font:700 32px/42px var(--sans);letter-spacing:-.015em;color:var(--navy)}
+#svcard .hint{font:400 21px/31px var(--sans);color:var(--mute);margin:12px 0 24px}
+#svYears{width:220px;height:66px;font:500 34px var(--sans);padding:0 18px;border:1.5px solid var(--navy);border-radius:8px;color:var(--navy);outline:none}
+#svYears:focus,#svCountry:focus{box-shadow:0 0 0 3px rgba(212,93,0,.25);border-color:rgba(212,93,0,.8)}
+#svcard .opt{display:flex;align-items:center;gap:14px;min-height:50px;font:400 23px var(--sans);color:var(--navy);cursor:pointer}
+#svcard .opt input{width:21px;height:21px;accent-color:var(--navy);margin:0}
+#svCountry{width:440px;height:62px;font:400 23px var(--sans);padding:0 16px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);outline:none}
+#svcard .cfgln{margin-top:24px;padding:14px 18px;background:var(--tint);border-radius:8px;font:400 18px/28px var(--mono);color:#3d444d;white-space:pre}
+#svcard .nav{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
+#svcard .nav .note{font:400 17px var(--sans);color:var(--mute)}
+#svcard button.go{font:600 20px var(--sans);min-height:56px;padding:0 30px;border-radius:8px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
+#svcard button.go.add{background:var(--orange);border-color:var(--orange)}
+#svcard button.back{font:500 19px var(--sans);background:none;border:0;color:var(--mute);cursor:pointer;text-decoration:underline;padding:8px}
+#svcard button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+#svfoot{left:560px;top:930px;width:800px;font:400 18px/26px var(--sans);color:var(--mute);text-align:center}
+#rtab{left:145px;top:300px;width:1630px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;font:400 20px/26px var(--mono);background:#fff}
+#rtab .tr{display:grid;grid-template-columns:200px 180px 1fr 380px;gap:20px;padding:12px 28px;border-bottom:1px solid #eef1f4;color:#3d444d}
+#rtab .th{background:var(--tint);color:var(--mute);font-size:17px;border-bottom:1px solid var(--rule)}
+#rtab .more{padding:10px 28px;color:var(--mute2);border-bottom:1px solid #eef1f4}
+#rtab .me{background:#fff1e5;box-shadow:inset 5px 0 0 var(--orange);color:var(--navy);font-weight:700}
+#yrowm{position:absolute;background:var(--orange);pointer-events:none;opacity:0;z-index:20}
+/* explore others: the + on the rail opens a draw of six real respondents; each pick is a branch (three at most) */
+#blist .plus{display:inline-block;margin-left:10px;width:24px;height:24px;padding:0;border:1.5px solid var(--navy);border-radius:6px;text-align:center;font:600 18px/20px var(--sans);color:var(--navy);vertical-align:1px}
+#blist .plus[disabled]{border-color:var(--rule);color:var(--mute2);cursor:default;background:var(--tint)}
+#blist .cnt{display:inline-block;margin-left:8px;font:500 13px var(--mono);color:var(--mute);vertical-align:2px}
+#blist > div{white-space:nowrap}
+#blist .row2{display:flex;align-items:center;gap:2px}
+#blist .del{width:22px;height:22px;padding:0;text-align:center;color:var(--mute2);font:500 16px/22px var(--sans)}
+#xpBack{position:absolute;inset:0;z-index:91;background:rgba(255,255,255,.6);display:none}
+#xpPop{position:absolute;left:110px;top:96px;width:1180px;z-index:92;display:none;background:#fff;border:1px solid var(--rule);border-radius:14px;
+  box-shadow:0 24px 70px rgba(31,35,40,.3);padding:30px 34px 28px}
+body.xp #xpBack,body.xp #xpPop{display:block}
+#xpPop .top{display:flex;justify-content:space-between;align-items:baseline}
+#xpPop h3{font:700 32px/40px var(--sans);letter-spacing:-.015em}
+#xpPop .cmd{font:500 17px/24px var(--mono);color:var(--mute);margin-top:4px}
+#xpPop .used{font:500 17px var(--mono);color:var(--mute)}
+#xpPop .used b{color:var(--navy)}
+#xpGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0 22px}
+.xcard{position:relative;text-align:left;background:#fff;border:1.5px solid var(--rule);border-radius:12px;padding:18px 20px 18px;cursor:pointer;font-family:var(--sans);color:var(--navy);min-height:200px}
+.xcard:hover,.xcard:focus-visible{border-color:var(--orange);background:#fff8f2;outline:none}
+.xcard[disabled]{cursor:default;opacity:.45;background:#fff;border-color:var(--rule)}
+.xcard .hd{display:flex;justify-content:space-between;font:400 15px/20px var(--mono);letter-spacing:.08em;color:#8a8a8a}
+.xcard svg{position:static}
+.xcard .ph{width:46px;height:46px;border-radius:9px;background:#f6f8fa;border:1px solid #d0d7de;display:grid;place-items:center;margin:14px 0 12px}
+.xcard .nm{font:700 24px/30px var(--sans)}
+.xcard .ds{font:400 19px/27px var(--sans);color:#4a4f5c;margin-top:4px}
+.xcard .on{position:absolute;right:18px;bottom:16px;font:600 14px var(--mono);color:var(--orange)}
+#xpPop .foot{display:flex;justify-content:space-between;align-items:center;font:400 17px/24px var(--sans);color:var(--mute)}
+#xpPop .foot button{font:500 18px var(--sans);min-height:46px;padding:0 20px;border-radius:8px;border:1px solid var(--rule);background:#fff;color:var(--navy);cursor:pointer;margin-left:10px}
+#xpPop .full{display:none;margin:22px 0;padding:16px 20px;border-radius:10px;background:#fff8f2;border:1.5px solid rgba(212,93,0,.5);font:400 20px/30px var(--sans);color:#3d444d}
+#xpPop.isfull .full{display:block}
 /* heat */
 .cell{position:absolute;width:147px;height:87px;border-radius:10px;font:600 25px/87px var(--sans);text-align:center;
   box-shadow:inset 0 0 0 1px rgba(31,35,40,.06);font-variant-numeric:tabular-nums}
@@ -81,7 +116,6 @@ b{font-weight:600;color:var(--navy)}
 .selw:after{content:"▾";position:absolute;right:20px;top:0;line-height:62px;font-size:16px;color:#7a7d85;pointer-events:none}
 .sel{position:absolute;left:0;top:0;width:100%;height:100%;-webkit-appearance:none;appearance:none;border:1.5px solid #d0d7de;border-radius:8px;background:#fff;font:400 24px var(--sans);padding:0 44px 0 21px;color:var(--navy);cursor:pointer;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
 .sel:focus{border-color:rgba(212,93,0,.8);box-shadow:0 0 0 3px rgba(212,93,0,.25);background:#fff7f0}
-.fcard{cursor:pointer}
 .flab{position:absolute;top:347px;font:400 15px/20px var(--mono);letter-spacing:.12em;color:#8a8f98}
 /* scope: which respondents a chart shows (first part of each subtitle) */
 .sub .scope{color:var(--navy);font-weight:500}
@@ -187,61 +221,41 @@ body.pal #palBack,body.pal #pal{display:block}
 <div id="pal" role="dialog" aria-label="Command palette"><input id="palIn" placeholder="Jump to a chapter, switch the country…" autocomplete="off"><ul id="palList"></ul></div>
 <div id="stage">
 
-<!-- ============ S1 INTRO ============ -->
-<div class="scene" id="s1" data-a="0" data-b="7.05" data-o="0.55">
-  <div class="abs mono" data-t="0.15" style="left:165px;top:300px;font-size:17px;letter-spacing:.2em;color:#6b6e78">DEVELOPERS LIKE YOU</div>
-  <div class="abs serif" style="left:163px;top:338px;font-size:86px;line-height:85px;white-space:nowrap">
-    <div data-t="0.4">Today, you're</div><div data-t="0.62">on the other</div><div data-t="0.84">side of the</div><div data-t="1.06">inbox.</div>
-  </div>
-  <div class="abs" data-t="1.35" style="left:165px;top:715px;font-size:24px;line-height:39.5px;color:#4a4f5c;white-space:nowrap">Every internship season, students send out<br>applications by the hundreds. For a moment,<br>imagine you are the one reading them.</div>
-  <div id="lapwrap" data-t="0.85" data-d="0.55" data-dy="0">
-    <div class="abs" id="laptop"><div class="abs" id="screen">
-      <div id="ihead"><div class="t">Inbox</div><div id="badge">0 new applications</div></div>
-      <div id="rows"></div>
-    </div></div>
-    <div class="abs" id="lbase"></div>
-  </div>
+<!-- ============ S1 SURVEY: the reader answers three of the survey's own questions ============ -->
+<div class="scene" id="s1" data-a="-1" data-b="2.2" data-o="0.5">
+  <div class="abs mono" style="left:0;width:1920px;text-align:center;top:92px;font-size:17px;letter-spacing:.2em;color:#6b6e78">DEVELOPERS LIKE YOU · STACK OVERFLOW DEVELOPER SURVEY 2025</div>
+  <div class="abs serif" style="left:0;width:1920px;text-align:center;top:124px;font-size:44px;line-height:52px">Before the data, take the survey.</div>
+  <form id="svcard" class="abs" autocomplete="off" onsubmit="return false">
+    <div class="step" id="svStep">Question 1 of 3</div>
+    <div class="bar3"><i class="on"></i><i></i><i></i></div>
+    <div class="pg on" data-pg="0">
+      <div class="q">How many years of working experience do you have?</div>
+      <div class="hint">Full- or part-time, paid or unpaid. 0 is fine if you haven't started yet.</div>
+      <input id="svYears" type="number" min="0" max="60" step="1" inputmode="numeric" placeholder="0" aria-label="Years of working experience">
+    </div>
+    <div class="pg" data-pg="1">
+      <div class="q">Which of these describes your job best?</div>
+      <div class="hint">Pick the closest, or the job you want.</div>
+      <div id="svRoles" role="radiogroup" aria-label="Your role"></div>
+    </div>
+    <div class="pg" data-pg="2">
+      <div class="q">Where do you live?</div>
+      <div class="hint">The charts will show your country's answers. You can change it any time.</div>
+      <select id="svCountry" aria-label="Your country"></select>
+      <div class="cfgln" id="svCfg"></div>
+    </div>
+    <div class="nav"><button type="button" class="back" id="svBack" style="visibility:hidden">Back</button><span class="note" id="svNote"></span><button type="button" class="go" id="svNext">Next</button></div>
+  </form>
+  <div id="svfoot" class="abs">Three questions from the 2025 survey. Your answers stay on this page and are not sent anywhere.</div>
 </div>
 
-<!-- ============ S2 PICK ONE ============ -->
+<!-- ============ S2 YOUR ROW: the answers become one row of the results file ============ -->
 <div class="scene" id="s2" data-a="7.7" data-b="27.2" data-o="0.05">
-  <div class="abs serif" id="pickT" style="left:0;width:1920px;text-align:center;top:91px;font-size:70px;line-height:88px">Pick one. Any one.</div>
-  <div class="abs" id="pickS" style="left:0;width:1920px;text-align:center;top:192px;font-size:24px;line-height:36px;color:#4a4f5c">Each card is a real person who answered<br>the 2025 Stack Overflow Developer Survey.</div>
-  <div id="fan"></div>
-  <div id="acard"><div class="in">
-    <div id="phc">
-      <div class="abs mono" style="left:21px;top:20px;font-size:15px;letter-spacing:.12em;color:#8a8a8a">FILE</div>
-      <div class="abs mono" id="phid" style="left:164px;top:20px;font-size:15px;color:#8a8a8a"></div>
-      <div class="abs" style="left:24px;top:58px;width:52px;height:52px;border-radius:50%;background:#eaeef2"></div>
-      <div class="abs" style="left:24px;top:132px;width:180px;height:10px;border-radius:5px;background:#eaeef2"></div>
-      <div class="abs" style="left:24px;top:156px;width:145px;height:10px;border-radius:5px;background:#eaeef2"></div>
-      <div class="abs" style="left:24px;top:180px;width:162px;height:10px;border-radius:5px;background:#eaeef2"></div>
-      <div class="abs mono" id="selL" style="left:21px;top:302px;font-size:15px;letter-spacing:.1em;color:#8a8a8a">RESPONDENT</div>
-    </div>
-    <div id="alexc">
-      <div id="ahead">
-        <div class="fl" style="top:36px">RESPONDENT FILE</div>
-        <div class="abs mono" id="aid" style="right:33px;top:36px;font-size:15px;letter-spacing:.06em;color:#8a8f98"></div>
-        <div class="abs serif" style="left:39px;top:88px;width:78px;height:78px;border-radius:50%;background:#eaeef2;text-align:center;font-size:36px;line-height:80px" id="avI">A</div>
-        <div class="abs serif" style="left:140px;top:84px;font-size:43px;line-height:56px"><span class="pn">Alex</span></div>
-        <div class="abs" style="left:141px;top:141px;font-size:18px;line-height:24px;color:#555b68">Name added for the story</div>
-        <div class="abs" style="left:39px;top:192px;width:558px;height:1.5px;background:#d0d7de"></div>
-      </div>
-      <div id="hlrow" class="abs" style="left:27px;top:364px;width:582px;height:54px;background:#fbe8da;border-left:4px solid #d05e00"></div>
-      <div class="arow"><div class="fl" style="top:232px">ROLE</div><div class="fv" id="fv0" style="top:228px"></div></div>
-      <div class="arow"><div class="fl" style="top:307px">YEARS CODING</div><div class="fv" id="fv1" style="top:303px"></div></div>
-      <div class="arow"><div class="fl" style="top:382px">LEARNED FROM</div><div class="fv" id="fv2" style="top:378px"></div></div>
-      <div class="arow"><div class="fl" style="top:457px">LANGUAGES</div><div class="fv" id="fv3" style="top:453px"></div></div>
-      <div class="arow"><div class="fl" style="top:532px">EDUCATION</div><div class="fv" id="fv4" style="top:528px"></div></div>
-      <div class="arow"><div class="fl" style="top:607px">COUNTRY</div><div class="fv" id="fv5" style="top:603px"></div></div>
-    </div>
-  </div></div>
-  <div id="meet">
-    <div class="abs serif" data-t="16.85" style="left:928px;top:300px;font-size:74px;line-height:90px;white-space:nowrap">Meet <span class="pn">Alex</span>.</div>
-    <div class="abs" data-t="17.45" style="left:930px;top:418px;font-size:24px;line-height:41px;color:#4a4f5c;white-space:nowrap"><span class="pn">Alex</span> is a <span id="pkind">developer</span> who took the 2025 Stack Overflow<br>Developer Survey.</div>
-    <div class="abs" data-t="18.3" style="left:930px;top:526px;font-size:24px;line-height:41px;color:#4a4f5c;white-space:nowrap">Like you, <span class="pn">Alex</span> <span id="phr" style="font-weight:500;color:var(--navy);padding:2px 5px;border-radius:2px"></span>.</div>
-    <div class="abs" data-t="20.6" style="left:930px;top:593px;font-size:24px;line-height:41px;color:#4a4f5c;white-space:nowrap">So where did <span class="pn">Alex</span> end up, and where might you?</div>
-  </div>
+  <div class="abs serif" id="rowT" style="left:0;width:1920px;text-align:center;top:110px;font-size:70px;line-height:88px">Your answers are now one row.</div>
+  <div class="abs" id="rowS" style="left:0;width:1920px;text-align:center;top:208px;font-size:24px;line-height:36px;color:#4a4f5c">The same three columns, next to the real 2025 answers.</div>
+  <div id="rtab" class="abs"></div>
+  <div class="abs mono" id="rowF" style="left:145px;top:930px;font-size:18px;color:var(--mute)">survey_results_public.csv · 2025 · real respondents shown with their ResponseId</div>
+  <div id="yrowm"></div>
 </div>
 
 <!-- ============ S3 RINGS ============ -->
@@ -252,14 +266,14 @@ body.pal #palBack,body.pal #pal{display:block}
     <rect x="865" y="385" width="190" height="190" rx="36" fill="none" stroke="#e8b48a" stroke-width="1.6"/>
     <rect x="907" y="427" width="106" height="106" rx="24" fill="none" stroke="#e8b48a" stroke-width="1.6"/>
   </svg>
-  <div class="abs serif" id="every" style="left:0;width:1920px;text-align:center;top:836px;font-size:52px;line-height:66px">Every file is a person. Every person becomes a point.</div>
+  <div class="abs serif" id="every" style="left:0;width:1920px;text-align:center;top:836px;font-size:52px;line-height:66px">Every row is a person. Yours is the orange one.</div>
 </div>
 
 <!-- ============ S4 FIELD ============ -->
 <div class="scene" id="s4" data-a="31.1" data-b="38.55" data-o="0.55">
-  <div class="abs serif" data-t="31.25" style="left:143px;top:83px;font-size:57.5px;line-height:63px;white-space:nowrap"><span class="pn">Alex</span> is one of about <span id="cnt">0</span> developers who<br>answered the survey.</div>
+  <div class="abs serif" data-t="31.25" style="left:143px;top:83px;font-size:57.5px;line-height:63px;white-space:nowrap">You just joined <span id="cnt">0</span> others who<br>answered the survey.</div>
   <div class="abs mono" data-t="32.9" style="right:144px;top:226px;font-size:18px;line-height:22px;color:#6b6e78;white-space:nowrap"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#b3b2ab;margin-right:8px;vertical-align:-1px"></span>1 dot ≈ 100 respondents</div>
-  <div class="abs" data-t="34.85" style="left:144px;top:960px;font-size:24px;line-height:38px;color:#4a4f5c;white-space:nowrap">Somewhere in here are people with a story a lot like yours. Let's find out who they<br>are.</div>
+  <div class="abs" data-t="34.85" style="left:144px;top:960px;font-size:24px;line-height:38px;color:#4a4f5c;white-space:nowrap">Somewhere in here are people with a story a lot like yours. Let's find out who they<br>are. <span class="mono" style="font-size:18px;color:var(--mute)">Curious about someone else? Press <b style="color:var(--navy)">+</b> at the top left.</span></div>
 </div>
 <canvas id="dots" width="1920" height="1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></canvas>
 
@@ -271,12 +285,12 @@ body.pal #palBack,body.pal #pal{display:block}
   <div id="glabels"></div>
 </div>
 
-<!-- Alex marker (shared by S3-S5) -->
+<!-- your marker (shared by S3-S5): HEAD's place in the crowd -->
 <div id="am" class="abs" style="left:0;top:0">
   <div id="amHalo" class="abs" style="border-radius:50%;background:#f2decc"></div>
   <div id="amDot" class="abs" style="border-radius:50%;background:#db5900;border:2px solid #fff"></div>
-  <div id="amTxt" class="abs mono" style="font-size:22px;line-height:28px;color:var(--navy);white-space:nowrap"><span class="pn">Alex</span></div>
-  <div id="amTag" class="tag" style="font-size:17px"><span class="hn">Alex</span></div>
+  <div id="amTxt" class="abs mono" style="font-size:22px;line-height:28px;color:var(--navy);white-space:nowrap"><span class="pn">you</span></div>
+  <div id="amTag" class="tag" style="font-size:17px"><span class="hn">you</span></div>
 </div>
 
 <!-- ============ S6 BARS ============ -->
@@ -320,7 +334,7 @@ body.pal #palBack,body.pal #pal{display:block}
     <div style="margin-top:16px;font-size:24px;line-height:36px;color:#4a4f5c">Pick a country to see how pay changes with experience there.</div>
     <div id="payChips" style="margin-top:36px;display:flex;gap:16px"></div>
   </div>
-  <div class="abs arrow" data-t="89.6" style="left:144px;top:990px">→ What can <span class="pn">Alex</span> start learning today?</div>
+  <div class="abs arrow" data-t="89.6" style="left:144px;top:990px">→ What can <span class="pn">you</span> start learning today?</div>
 </div>
 
 <!-- ============ S9 SKILLS ============ -->
@@ -353,13 +367,13 @@ body.pal #palBack,body.pal #pal{display:block}
     <div id="aiExpNote" class="abs" style="left:1440px;top:580px;font-size:21px;line-height:28px;color:#4a4f5c;width:400px"></div>
   </div>
   <div id="aiHead" class="abs serif" data-t="117.95" style="left:144px;top:927px;font-size:36px;line-height:46px;font-weight:600;white-space:nowrap"></div>
-  <div class="abs arrow" data-t="120.35" style="left:144px;top:1003px">→ How should <span class="pn">Alex</span> prepare to adapt?</div>
+  <div class="abs arrow" data-t="120.35" style="left:144px;top:1003px">→ How should <span class="pn">you</span> prepare to adapt?</div>
 </div>
 
 <!-- ============ S11 ROADMAP ============ -->
 <div class="scene" id="s11" data-a="123.0" data-b="136.15" data-o="0.55">
   <div class="chap" data-t="123.05" style="color:var(--orange)">THE AHA</div>
-  <div class="h2 serif" data-t="123.3"><span class="pn">Alex</span>'s career roadmap emerges</div>
+  <div class="h2 serif" data-t="123.3"><span class="pnp">Your</span> career roadmap emerges</div>
   <svg width="1920" height="1080" id="rmsvg"></svg>
   <div id="rmlab"></div>
   <div class="abs mono" data-t="130.15" style="left:195px;top:850px;font-size:18px;line-height:22px;letter-spacing:.12em;color:var(--chap)">STAY ADAPTABLE: AI TOOLS ALL ALONG THE WAY</div>
@@ -395,7 +409,7 @@ body.pal #palBack,body.pal #pal{display:block}
 
 <!-- ============ S13 END ============ -->
 <div class="scene" id="s13" data-a="156.9" data-b="9999">
-  <div class="abs mono" data-t="157.0" style="left:470px;top:70px;font-size:17px;color:var(--mute)">$ git log --oneline --graph <span class="bn">alex</span></div>
+  <div class="abs mono" data-t="157.0" style="left:470px;top:70px;font-size:17px;color:var(--mute)">$ git log --oneline --graph --all</div>
   <div id="glog" class="abs" style="left:470px;top:104px"></div>
   <div class="abs serif" data-t="159.2" style="left:0;width:1920px;text-align:center;top:502px;font-size:28px;line-height:46px;font-weight:600">“Start with a role you can grow into, build skills that matter today, and stay<br>ready for the technologies of tomorrow.”</div>
   <div class="abs mono" data-t="159.6" style="left:0;width:1920px;text-align:center;top:650px;font-size:16px;letter-spacing:.2em;color:#6b6e78">DEVELOPERS LIKE YOU</div>
@@ -412,13 +426,20 @@ body.pal #palBack,body.pal #pal{display:block}
 <div id="blist" aria-label="Branches"></div>
 <div id="cfgBack"></div>
 <div id="cfgPop" role="dialog" aria-label="Your branch"></div>
+<div id="xpBack"></div>
+<div id="xpPop" role="dialog" aria-label="Explore others">
+  <div class="top"><div><h3>Explore others</h3><div class="cmd" id="xpCmd">$ git checkout -b &lt;someone&gt;</div></div><div class="used" id="xpUsed"></div></div>
+  <div class="full">You have three branches open. Delete one with <b>×</b> in the branch list to explore someone else.</div>
+  <div id="xpGrid"></div>
+  <div class="foot"><span>Each card is a real person from the 2025 survey (name added). Picking one opens a branch: every orange marker follows them until you switch back to <b>you</b>.</span><span style="white-space:nowrap"><button type="button" id="xpMore">Draw 6 more</button><button type="button" id="xpClose">Close</button></span></div>
+</div>
 <div id="keys"><kbd>j</kbd><kbd>k</kbd> commits &nbsp;·&nbsp; <kbd>⌘K</kbd> command palette &nbsp;·&nbsp; hover any mark</div>
 
 <!-- country switch: one setting for every chart from chapter 1 to the end -->
 <div id="cswitch">
   <div class="lab">SHOWING</div>
   <div class="selw"><select class="sel" id="selCountry" aria-label="Whose answers the charts show"></select></div>
-  <div id="chint"><span class="pn">Alex</span>'s country · change it any time</div>
+  <div id="chint"><span class="pnp">Your</span> country · change it any time</div>
 </div>
 
 </div>
@@ -493,43 +514,62 @@ addEventListener('resize', fit); fit();
 const fades = [...document.querySelectorAll('[data-t]')].map(e => ({ e, t: +e.dataset.t, d: +(e.dataset.d || .6), dy: e.dataset.dy !== undefined ? +e.dataset.dy : 16 }));
 const scenes = [...document.querySelectorAll('.scene')].map(e => ({ e, a: +e.dataset.a, b: +e.dataset.b, o: +(e.dataset.o || .5) }));
 
-/* ================= S1 INTRO ================= */
-const rowsEl = $('rows'), badge = $('badge'), screen = $('screen'), lap = $('lapwrap');
-const decs = [2, 2, 6, 5, 4, 4, 4, 3, 4, 5, 3, 2, 5, 4, 2, 3, 3, 4, 3, 4, 3, 2, 5, 3, 4, 2, 4, 3, 5, 2, 3, 4, 3, 4, 2, 5, 3, 3, 4, 2];
-const rows = []; let mins = 9 * 60 + 41;
-for (let i = 0; i < 40; i++) {
-  const hh = Math.floor(mins / 60), mm = String(mins % 60).padStart(2, '0');
-  rows.push(el(`<div class="row" style="top:${i * 78}px"><div class="av">A${i + 1}</div><div class="n">Applicant ${String(118 + i).padStart(4, '0')}</div><div class="s">Application — Software Developer Intern, Summer 2027</div><div class="tm">${hh}:${mm}</div></div>`, rowsEl));
-  mins -= decs[i];
+/* ================= S1 SURVEY =================
+   Three of the 2025 survey's own questions: years of work (WorkExp), role (DevType, limited to the five roles
+   the heatmap covers) and country. The answers are the reader's branch "you" from the first commit on; the
+   story waits at GATE until they are added. */
+const GATE = 1.0;
+let surveyed = false;
+const HRx = DATA.heatRoles, HCx = DATA.heatBands;
+const bandOfYears = y => { y = Math.max(0, Math.round(+y || 0));
+  const i = HCx.findIndex(b => { const m = String(b).match(/(\d+)\D*(\d+)?/); const lo = +m[1], hi = /\+/.test(b) ? 1e9 : +(m[2] || m[1]); return y >= lo && y <= hi; });
+  return i < 0 ? 0 : i; };                     // 0 years counts with the first band (1–5)
+let mine = { r: 0, c: 0, loc: ALL, years: 0 };
+const svCard = $('svcard'), svPgs = [...svCard.querySelectorAll('.pg')], svBars = [...svCard.querySelectorAll('.bar3 i')];
+const svYears = $('svYears'), svCountry = $('svCountry'), svNext = $('svNext'), svBack = $('svBack');
+let svAt = 0;
+$('svRoles').innerHTML = HRx.map((r, i) => `<label class="opt"><input type="radio" name="svRole" value="${i}"${i ? '' : ' checked'}>${HEAT_DEVTYPE[r]}</label>`).join('');
+DATA.countries.slice(1).forEach(c => svCountry.add(new Option(c, c)));
+svCountry.add(new Option('Somewhere else, or rather not say', ALL));
+function svRead() {
+  const r = +(svCard.querySelector('input[name=svRole]:checked') || { value: 0 }).value;
+  return { r, c: bandOfYears(svYears.value), loc: svCountry.value, years: Math.max(0, Math.round(+svYears.value || 0)) };
 }
-function s1(t) {
-  const n = Math.round(127 * eo(P(t, 1.5, 2.8)));
-  badge.textContent = n + ' new applications';
-  rows.forEach((r, i) => { if (i < 6) { const k = eo(P(t, 1.6 + i * .17, .5)); r.style.opacity = k; r.style.transform = `translateX(${(1 - k) * 36}px)`; } else { r.style.opacity = 1; r.style.transform = ''; } });
-  const SC = [[4.85, 0], [5.35, 60], [5.85, 250], [6.35, 555], [6.85, 1110], [7.25, 1716], [7.65, 2400]];
-  let off = 0;
-  if (t > SC[0][0]) { let j = 0; while (j < SC.length - 2 && t > SC[j + 1][0]) j++; const k = cl((t - SC[j][0]) / (SC[j + 1][0] - SC[j][0])); off = lerp(SC[j][1], SC[j + 1][1], k); }
-  rowsEl.style.transform = `translateY(${-off}px)`;
-  const sp = 60 * (off - (() => { const u = t - 1 / 60; let o = 0; if (u > SC[0][0]) { let j = 0; while (j < SC.length - 2 && u > SC[j + 1][0]) j++; o = lerp(SC[j][1], SC[j + 1][1], cl((u - SC[j][0]) / (SC[j + 1][0] - SC[j][0]))); } return o; })());
-  const bl = cl((sp - 900) / 300, 0, 3);
-  rowsEl.style.filter = bl > .05 ? `blur(${bl.toFixed(2)}px)` : 'none';
+function svShow(i) {
+  svAt = i;
+  svPgs.forEach((e, j) => e.classList.toggle('on', j === i));
+  svBars.forEach((e, j) => e.classList.toggle('on', j <= i));
+  $('svStep').textContent = `Question ${i + 1} of 3`;
+  svBack.style.visibility = i ? 'visible' : 'hidden';
+  svNext.textContent = i < 2 ? 'Next' : 'Add my row';
+  svNext.classList.toggle('add', i === 2);
+  if (i === 2) { const m = svRead(); $('svCfg').textContent = `git config user.role        "${HRx[m.r]}"\ngit config user.experience  "${HCx[m.c]} years"`; }
+  const f = svPgs[i].querySelector('input:checked, input, select'); if (f) f.focus({ preventScroll: true });
+}
+svNext.addEventListener('click', () => { if (svAt < 2) svShow(svAt + 1); else submitSurvey(); });
+svBack.addEventListener('click', () => svShow(Math.max(0, svAt - 1)));
+svYears.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); svShow(1); } });
+svCountry.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitSurvey(); } });
+function submitSurvey() {
+  mine = svRead(); surveyed = true; headOn = -1;
+  setCountry(mine.loc, true);
+  applyHead(true); fillRow();
+  window.scrollTo({ top: scrollAtTime(10.5), behavior: 'smooth' });
 }
 
-/* ================= S2 PICK / ALEX CARD ================= */
-const fan = $('fan');
-/* Each card is one real 2025 respondent, chosen by the rule in scripts/build_data.py.
-   js/data.js adds: heatmap cell [row, col], "who's in the room" group, bar index in the
-   role chart (-1 = not one of the three bars), pay band index. */
-const PERSONAS = DATA.personas;
-const fanDef = [
-  { x: 602, y: 652, r: -16 }, { x: 759, y: 635, r: -8 }, { x: 918, y: 619, r: -3 },
-  { x: 1107, y: 596, r: 0 }, { x: 1245, y: 622, r: 5 }, { x: 1450, y: 645, r: 14 }];
-const deckRot = [-5, 3, -2, 0, 4, -3];
-const GATE = 12.3;          // the story waits here until a card is picked
-let picked = null;          // index into PERSONAS
-let hoverI = -1;
-const lift = fanDef.map(() => 0);
-// each unopened file shows a GitHub-style identicon: a mirrored 5×5 grid drawn from its file id
+/* ================= S2 YOUR ROW =================
+   The answers as a row of the results file, under real rows from the card pool, then the row shrinks
+   into the orange point that joins the crowd. */
+const rtab = $('rtab'), rowT = $('rowT'), rowS = $('rowS'), rowF = $('rowF'), yrowm = $('yrowm');
+const REAL = DATA.everyone.slice().sort((a, b) => a.rid - b.rid).filter((p, i, a) => i % Math.ceil(a.length / 7) === 0).slice(0, 7);
+const td = (a, b, c, d) => `<span>${a}</span><span>${b}</span><span>${c}</span><span>${d}</span>`;
+rtab.innerHTML = `<div class="tr th">${td('ResponseId', 'WorkExp', 'DevType', 'Country')}</div>`
+  + REAL.map(p => `<div class="tr rr">${td(p.rid, p.work || 'NA', p.devType, p.country)}</div>`).join('')
+  + `<div class="more">… ${nf(DATA.respondents - REAL.length)} more rows</div><div class="tr me" id="meRow"></div>`;
+const rrows = [...rtab.querySelectorAll('.rr')], rmore = rtab.querySelector('.more'), rth = rtab.querySelector('.th'), meRow = $('meRow');
+function fillRow() { meRow.innerHTML = td(`${nf(DATA.respondents + 1)} (you)`, mine.years, HEAT_DEVTYPE[HRx[mine.r]], mine.loc === ALL ? 'NA' : mine.loc); }
+fillRow();
+// identicon: a mirrored 5×5 grid drawn from a file id (used on the explore cards)
 function identicon(seed, size) {
   let h = 2166136261; for (const ch of String(seed)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
   const u = size / 5; let s = '';
@@ -539,88 +579,28 @@ function identicon(seed, size) {
   }
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" fill="#8c959f" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`;
 }
-const fcards = fanDef.map((c, i) => {
-  const e = el(`<div class="fcard"><div class="f">FILE</div><div class="id">${PERSONAS[i].id}</div><div class="ph">${identicon(PERSONAS[i].id, 35)}</div><div class="ln" style="top:132px;width:180px"></div><div class="ln" style="top:156px;width:145px"></div><div class="ln" style="top:180px;width:162px"></div><div class="r">RESPONDENT</div></div>`, fan);
-  e.addEventListener('mouseenter', () => { hoverI = i; });
-  e.addEventListener('mouseleave', () => { if (hoverI === i) hoverI = -1; });
-  e.addEventListener('click', () => pick(i));
-  return e;
-});
-const P0 = () => PERSONAS[picked === null ? 3 : picked];
-function applyPersona() {
-  const q = P0();
-  document.querySelectorAll('.pn').forEach(e => { e.textContent = q.name; });
-  $('avI').textContent = q.name[0]; $('aid').textContent = q.id; $('phid').textContent = q.id;
-  [q.role, q.years, q.learned, q.langs, q.edu, q.country].forEach((v, i) => { $('fv' + i).textContent = v; });
-  $('pkind').textContent = q.kind; $('phr').textContent = q.phrase;
-  setCountry(q.country, true);               // the story looks at the picked person's country until the reader changes it
-  applyHead(true);
-}
-function pick(i) {
-  if (!(cur > 9.9 && cur < 13.2)) return;
-  picked = i; hoverI = -1; onYou = false; applyPersona(); dirty = true;     // a new file: HEAD goes back to that person
-  window.scrollTo({ top: scrollAtTime(12.95), behavior: 'smooth' });
-}
-const acard = $('acard'), phc = $('phc'), selL = $('selL'), ahead = $('ahead'), arows = [...document.querySelectorAll('.arow')], hlrow = $('hlrow'), phr = $('phr'), meet = $('meet');
-const pickT = $('pickT'), pickS = $('pickS');
-function rectAt(e, cx, cy, w, h, rot = 0) { e.style.left = (cx - w / 2) + 'px'; e.style.top = (cy - h / 2) + 'px'; e.style.width = w + 'px'; e.style.height = h + 'px'; e.style.transform = `rotate(${rot}deg)`; }
-function deckPos(i, t) {
-  // deck enters from below, then fans out
-  const ent = eo(P(t, 7.85, .8));
-  const dk = { x: 960, y: 662 + (1 - ent) * 140, r: deckRot[i] * .6 };
-  return dk;
-}
+function rectAt(e, cx, cy, w, h) { e.style.left = (cx - w / 2) + 'px'; e.style.top = (cy - h / 2) + 'px'; e.style.width = w + 'px'; e.style.height = h + 'px'; }
 function s2(t) {
-  fade(pickT, t, 7.8, .6, 16); fade(pickS, t, 8.35, .6, 16);
-  const outK = eo(P(t, 13.25, .55));
-  if (t > 13.25) { pickT.style.opacity = Math.min(+pickT.style.opacity, 1 - outK); pickS.style.opacity = Math.min(+pickS.style.opacity, 1 - outK); }
-  const ent = eo(P(t, 7.85, .8)), entO = P(t, 7.85, .55);
-  const si = picked === null ? 3 : picked, chosen = t >= 12.35;
-  const poses = fcards.map((e, i) => {
-    const c = fanDef[i], dk = deckPos(i, t);
-    const k = eio(P(t, 8.95 + (i === 3 ? 0 : Math.abs(i - 2.5) * .05), 1.15));
-    const x = lerp(dk.x, c.x, k), y = lerp(dk.y + i * -2 - (i === 3 ? 6 : 0), c.y, k) - lift[i], r = lerp(dk.r, c.r, k);
-    rectAt(e, x, y + outK * 40, 252, 342, r);
-    e.style.opacity = (chosen && i === si) ? 0 : entO * (1 - outK);
-    e.style.zIndex = i === hoverI ? 12 : i === 3 ? 10 : i;
-    e.style.boxShadow = lift[i] > .5 ? `0 ${14 + lift[i]}px ${28 + lift[i]}px rgba(31,35,40,.12)` : '';
-    return { x, y, r };
-  });
-  fan.style.pointerEvents = t > 9.9 && t < 13.2 ? 'auto' : 'none';
-  // selected card
-  const sp = poses[si];
-  let cx = sp.x, cy = sp.y, w = 252, h = 342, rad = 14, rot = sp.r;
-  if (t >= 13.95 && t < 24.9) {
-    const k = eio(P(t, 13.95, 1.5));
-    cx = lerp(sp.x, 465, k); cy = lerp(fanDef[si].y, 540, k); w = lerp(252, 630, k); h = lerp(342, 704, k); rad = lerp(14, 22, k); rot = lerp(fanDef[si].r, 0, k);
-  }
-  if (t >= 24.9) { // morph into point
-    const K = [[24.9, 465, 540, 630, 704, 22], [25.7, 700, 513, 450, 486, 26], [26.2, 960, 480, 268, 268, 30], [26.7, 960, 480, 192, 192, 24], [27.15, 960, 480, 28, 28, 14]];
+  const out = 1 - eo(P(t, 24.3, .55));
+  fade(rowT, t, 7.8, .6, 16); fade(rowS, t, 8.3, .6, 16);
+  rowT.style.opacity *= out; rowS.style.opacity *= out;
+  rtab.style.borderColor = `rgba(208,215,222,${out})`; rtab.style.background = `rgba(255,255,255,${out})`; op(rth, eo(P(t, 8.4, .5)) * out);
+  rrows.forEach((e, i) => { const k = eo(P(t, 8.5 + i * .12, .45)); e.style.opacity = k * out; e.style.transform = `translateX(${(1 - k) * 24}px)`; });
+  op(rmore, eo(P(t, 9.4, .4)) * out); op(rowF, eo(P(t, 9.6, .5)) * out);
+  const mk = eo(P(t, 9.7, .6));
+  meRow.style.opacity = t < 24.9 ? mk : 0; meRow.style.transform = `translateY(${(1 - mk) * 30}px)`;
+  // the row becomes the point: same orange, from the row's own box to a 28px dot at the centre
+  if (t >= 24.9 && t <= 27.15) {
+    const x0 = rtab.offsetLeft + meRow.offsetLeft, y0 = rtab.offsetTop + meRow.offsetTop, w0 = meRow.offsetWidth, h0 = meRow.offsetHeight;
+    const K = [[24.9, x0 + w0 / 2, y0 + h0 / 2, w0, h0, 0], [25.7, 960, 520, 640, 52, 10], [26.2, 960, 480, 220, 44, 22], [26.7, 960, 480, 64, 64, 32], [27.15, 960, 480, 28, 28, 14]];
     let j = 0; while (j < K.length - 2 && t > K[j + 1][0]) j++;
     const A = K[j], B = K[j + 1], k = eio(P(t, A[0], B[0] - A[0]));
-    cx = lerp(A[1], B[1], k); cy = lerp(A[2], B[2], k); w = lerp(A[3], B[3], k); h = lerp(A[4], B[4], k); rad = lerp(A[5], B[5], k);
-  }
-  rectAt(acard, cx, cy, w, h, t >= 24.9 ? 0 : rot);
-  acard.style.borderRadius = rad + 'px';
-  const sel = eo(P(t, 12.35, .35));
-  const bw = lerp(1.5, 3, sel);
-  acard.style.border = `${bw}px solid ${sel > .01 ? `rgb(${lerp(230, 208, sel)},${lerp(225, 94, sel)},${lerp(218, 0, sel)})` : '#d0d7de'}`;
-  acard.style.boxShadow = `0 14px 28px rgba(31,35,40,.08), 0 0 ${40 * sel}px rgba(212,93,0,${.16 * sel})`;
-  acard.style.opacity = chosen && t <= 27.15 ? 1 : 0;
-  acard.style.zIndex = 20;
-  // fill change for point morph
-  const f1 = eo(P(t, 26.25, .45)), f2 = eo(P(t, 26.8, .35));
-  acard.style.background = t < 26.25 ? '#fff' : `rgb(${lerp(lerp(255, 236, f1), 219, f2)},${lerp(lerp(255, 184, f1), 89, f2)},${lerp(lerp(255, 140, f1), 0, f2)})`;
-  // contents
-  phc.style.opacity = 1 - P(t, 13.55, .45);
-  selL.textContent = t >= 12.35 ? 'SELECTED' : 'RESPONDENT';
-  selL.style.color = t >= 12.35 ? '#d05e00' : '#8a8a8a';
-  const cOut = 1 - P(t, 24.75, .4);
-  ahead.style.opacity = fade(ahead, t, 14.75, .55) * cOut;
-  arows.forEach((r, i) => { r.style.opacity = eo(P(t, 15.25 + i * .25, .5)) * cOut; });
-  hlrow.style.opacity = eo(P(t, 19.95, .45)) * cOut;
-  phr.style.background = `rgba(249,228,203,${eo(P(t, 19.95, .45))})`;
-  meet.style.opacity = 1 - P(t, 24.45, .45);
+    rectAt(yrowm, lerp(A[1], B[1], k), lerp(A[2], B[2], k), lerp(A[3], B[3], k), lerp(A[4], B[4], k));
+    yrowm.style.borderRadius = lerp(A[5], B[5], k) + 'px';
+    const f = eo(P(t, 24.9, .5));
+    yrowm.style.background = `rgb(${lerp(255, 219, f)},${lerp(241, 89, f)},${lerp(229, 0, f)})`;
+    yrowm.style.opacity = 1;
+  } else yrowm.style.opacity = 0;
 }
 
 /* ================= S3 RINGS + ALEX MARKER ================= */
@@ -691,7 +671,7 @@ function s45(t) {
     ctx.beginPath(); ctx.arc(x, y, t > 40.5 ? lerp(5, 5.5, P(t, 40.5, .8)) : 5, 0, 6.2832); ctx.fill();
   }
   ctx.globalAlpha = 1;
-  $('cnt').textContent = fmt(DATA.aboutN * eo(P(t, 31.75, 3.1)));
+  $('cnt').textContent = fmt(DATA.respondents * eo(P(t, 31.75, 3.1)));
 }
 const gl = $('glabels');
 const gls = ['Full-stack', 'Back-end', 'Student', 'Front-end', 'Other / not stated'].map((s, g) => el(`<div class="abs mono" style="left:${GX(g) - 120}px;width:240px;text-align:center;top:918px;font-size:19px;line-height:24px;color:#555a66">${s}</div>`, gl));
@@ -711,7 +691,7 @@ const B = bdef.map(([lab, key, y], i) => {
 });
 function scopeS6(s) { $('otherPct').textContent = '~' + Math.round(s.bars.other) + '%'; }
 const bRing = el(`<div class="abs" style="left:1298px;top:338px;width:21px;height:21px;border-radius:50%;border:2.5px solid #fff"></div>`, bars);
-const bTag = el(`<div class="tag" style="left:1281px;top:273px"><span class="hn">Alex</span></div>`, bars);
+const bTag = el(`<div class="tag" style="left:1281px;top:273px"><span class="hn">you</span></div>`, bars);
 function s6(t) {
   const out = eo(P(t, 60.15, .55));
   B.forEach(b => {
@@ -777,7 +757,7 @@ const box1 = el(`<div class="box" style="left:${hx(HC[0]) - 7}px;top:${hy(HR[0])
 const box2 = el(`<div class="box" style="top:${hy('Architect') - 6}px;width:${hx.bandwidth() + 12}px;height:${hy.bandwidth() + 12}px"></div>`, heat);
 const hRing = el(`<div class="abs" style="left:553px;top:307px;width:22px;height:22px;border-radius:50%;border:2.5px solid #fff"></div>`, heat);
 const hRingDot = el(`<div class="abs" style="left:553px;top:307px;width:22px;height:22px;border-radius:50%;background:#e07a2a;border:2.5px solid #fff;opacity:0"></div>`, heat);
-const hTag = el(`<div class="tag" style="left:579px;top:268px"><span class="hn">Alex</span></div>`, heat);
+const hTag = el(`<div class="tag" style="left:579px;top:268px"><span class="hn">you</span></div>`, heat);
 const cap1 = $('cap1'), cap2 = $('cap2');
 function scopeS7(s) {
   const H = s.heat, fe = H.pct[HR.indexOf('Front-end')][0], fs = H.pct[HR.indexOf('Full-stack')][0];
@@ -857,7 +837,7 @@ const PP = ppSel.nodes().map((node, i) => {
 });
 let pPeak = 0, pLast = PXL.length - 1;        // band with the highest median; last band with 30+ answers
 const pAH = sv('circle', { r: 19, fill: '#f2decc' }, payG.node()), pAD = sv('circle', { r: 9, fill: '#db5900', stroke: '#fff', 'stroke-width': 2 }, payG.node());
-const pTag = el(`<div class="tag" style="left:0;top:0"><span class="hn">Alex</span></div>`, $('s8'));
+const pTag = el(`<div class="tag" style="left:0;top:0"><span class="hn">you</span></div>`, $('s8'));
 const pn1 = $('pn1'), pn2 = $('pn2'), payKey = $('payKey'), payAll = $('payAll');
 DATA.countries.slice(1).forEach(c => el(`<button class="chip" type="button">${c}</button>`, $('payChips')).addEventListener('click', () => setCountry(c, false)));
 function scopeS8(s) {
@@ -1067,12 +1047,12 @@ const RLB = [
   [1149, 657, 'Develop expertise', 'JS · SQL · Python → Rust · Go'],
   [1530, 311, 'Advanced role', 'e.g. solution architect']].map(([x, y, h, s]) => el(`<div class="abs" style="left:${x}px;top:${y}px;white-space:nowrap"><div class="serif" style="font-size:32px;line-height:36px">${h}</div><div class="mono" style="font-size:19px;line-height:24px;color:#6b6e78;margin-top:10px;letter-spacing:.02em">${s}</div></div>`, rmlab));
 const rAH = sv('circle', { r: 19, fill: '#f2decc' }, rm), rAD = sv('circle', { r: 9, fill: '#db5900', stroke: '#fff', 'stroke-width': 2 }, rm);
-const rTag = el(`<div class="tag"><span class="hn">Alex</span></div>`, $('s11'));
+const rTag = el(`<div class="tag"><span class="hn">you</span></div>`, $('s11'));
 function s11(t) {
   rGray.setAttribute('opacity', eo(P(t, 123.75, .6)));
   const k = eio(P(t, 124.65, 4.7)), L = RL * k;
   rDark.setAttribute('stroke-dashoffset', RL - L);
-  const p = rDark.getPointAtLength(onYou ? Math.min(L, MS[stageOf(mine.c)].L) : L);     // on your branch HEAD stops at your stage
+  const p = rDark.getPointAtLength(headOn < 0 ? Math.min(L, MS[stageOf(mine.c)].L) : L);     // on your branch HEAD stops at your stage
   const ak = eo(P(t, 124.25, .45));
   [rAH, rAD].forEach(c => { c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('opacity', ak); });
   rTag.style.left = (p.x - rTag.offsetWidth / 2) + 'px'; rTag.style.top = (p.y - 62) + 'px';
@@ -1089,13 +1069,13 @@ function invE(y) { let lo = 0, hi = 1; for (let n = 0; n < 30; n++) { const m = 
 /* ================= S12 SEE WHERE YOU ARE =================
    The reader in two charts they have already seen. Page 1: their role among the five roles (bars as in
    chapter 1, same scale). Page 2: their cell in the heatmap (as in chapter 2, same colours). Both start at
-   the picked card and follow the country switch. */
+   your survey answers (or HEAD's branch) and follow the country switch. */
 const pbig = $('pbig'), pdesc = $('pdesc'), selExp = $('selExp'), yrole = $('yrole');
 HC.forEach((c, i) => selExp.add(new Option(c + ' years', i)));
 const NOUN = ['full-stack developers', 'back-end developers', 'front-end developers', 'architects', 'enterprise / desktop developers'];
 const RANK = ['', 'most common', '2nd most common', '3rd most common', '4th most common', 'least common'];
 let youR = 0, youC = 0;                      // the role row and experience column the last section shows (HEAD's)
-let mine = null, onYou = false, forkAt = -1;   // the reader's own branch: {r, c} once filled in; HEAD on it; the commit it starts from
+let explored = [], headOn = -1;   // branches opened with "+" ({p: persona, fork: commit index}, three at most); HEAD: -1 = you
 // page 1: five bars in heatmap order, so a role sits in the same row on both pages
 const ybars = $('ybars'), YW = 820, YY = i => 345 + i * 96;
 const YB = HR.map((r, i) => ({
@@ -1173,9 +1153,9 @@ function s12b(t) {                           // page 2: your experience
    chapter's message, so it is stable between visits. */
 const sha = msg => { let h = 2166136261; for (const c of msg) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).padStart(8, '0').slice(0, 7); };
 const COMMITS = [
-  { t: 0, id: 's1', msg: 'init: the other side of the inbox' },
-  { t: 7.7, id: 's2', msg: 'pick: one respondent file' },
-  { t: 25.3, id: 's3', msg: 'every file is a person' },
+  { t: 0, id: 's1', msg: 'survey: answer three questions' },
+  { t: 7.7, id: 's2', msg: 'add: your answers, one row' },
+  { t: 25.3, id: 's3', msg: `join: you and ${nf(DATA.respondents)} others` },
   { t: 39.8, id: 's5', msg: "ch1: who's in the room" },
   { t: 48.0, id: 's6', msg: 'ch1: where developers work' },
   { t: 60.9, id: 's7', msg: 'ch2: find your peers' },
@@ -1189,7 +1169,6 @@ const COMMITS = [
 // a commit opens on its first composed frame (the first hold after it), never on the blank between two scenes
 function settle(c) {
   if (c.t === 0) return 0;
-  if (picked === null && c.t < GATE) return GATE;
   const nx = COMMITS[COMMITS.indexOf(c) + 1];
   const h = HOLDS.find(([a]) => a >= c.t && (!nx || a < nx.t));
   return h ? h[0] + .05 : c.t + 1.5;
@@ -1200,7 +1179,7 @@ document.querySelectorAll('.chap').forEach(e => {
   const scene = e.closest('.scene'), c = COMMITS.filter(c => c.id === scene.id || (scene.id === 's12b' && c.id === 's12'))[0] || COMMITS[0];
   const label = chapName[e.textContent.trim()] || e.textContent.trim().toLowerCase();
   e.style.color = '';
-  e.innerHTML = `<span class="sha">commit ${c.sha}</span> · ${label}<span class="ref">HEAD → <span class="hn">Alex</span></span>`;
+  e.innerHTML = `<span class="sha">commit ${c.sha}</span> · ${label}<span class="ref">HEAD → <span class="hn">you</span></span>`;
 });
 // the "→" lines become the next checkout
 const NEXT = { s6: 'ch2', s7: 'ch3', s8: 'ch4', s10: 'roadmap', s11: 'your-turn', s12: 'experience' };
@@ -1211,25 +1190,27 @@ document.querySelectorAll('.arrow').forEach(e => {
 
 // the rail: a vertical commit graph down the left edge
 const rail = $('rail'), railTip = $('railTip');
-const RX = 64, RY0 = 150, RY1 = 930;
+const RX = 64, RY0 = 176, RY1 = 930;        // the rail starts below the branch list (you, +, up to three branches)
 const ry = i => RY0 + (RY1 - RY0) * i / (COMMITS.length - 1);
 const railBase = sv('line', { x1: RX, x2: RX, y1: RY0, y2: RY1, stroke: '#d0d7de', 'stroke-width': 2 }, rail);
 const railDone = sv('line', { x1: RX, x2: RX, y1: RY0, y2: RY0, stroke: '#1f2328', 'stroke-width': 2.5 }, rail);
-// the reader's own branch, drawn once they fill in the git config card (see BRANCHES)
-const RXY = RX + 30;
-const youPath = sv('path', { fill: 'none', stroke: '#d45d00', 'stroke-width': 2.5, 'stroke-linecap': 'round', opacity: 0 }, rail);
+// branches opened with "+": one lane each, to the right of the main line (see BRANCHES)
+const LX = k => RX + 17 * (k + 1);
+const lanes = [0, 1, 2].map(k => ({ path: sv('path', { fill: 'none', stroke: '#8c959f', 'stroke-width': 2.5, 'stroke-linecap': 'round', opacity: 0 }, rail) }));
 const nodes = COMMITS.map((c, i) => {
   const g = sv('g', { class: 'node' }, rail);
   sv('circle', { cx: RX, cy: ry(i), r: 12, fill: 'transparent' }, g);           // a larger hit area
   const dot = sv('circle', { cx: RX, cy: ry(i), r: 5, fill: '#fff', stroke: '#1f2328', 'stroke-width': 2.5 }, g);
   g.addEventListener('mouseenter', () => { railTip.innerHTML = `<span class="sha">${c.sha}</span>${c.msg}`; railTip.style.left = '96px'; railTip.style.top = (ry(i) - 13) + 'px'; railTip.style.opacity = 1; });
   g.addEventListener('mouseleave', () => { railTip.style.opacity = 0; });
-  g.addEventListener('click', () => { if (picked !== null || c.t <= GATE) window.scrollTo({ top: scrollAtTime(settle(c)), behavior: 'smooth' }); });
+  g.addEventListener('click', () => { if (surveyed || c.t <= GATE) window.scrollTo({ top: scrollAtTime(settle(c)), behavior: 'smooth' }); });
   return { c, dot, y: ry(i) };
 });
-const youNode = sv('g', { class: 'node', opacity: 0 }, rail);           // your config commit, on your lane
-sv('circle', { cx: RXY, cy: 0, r: 12, fill: 'transparent' }, youNode);
-sv('circle', { cx: RXY, cy: 0, r: 5, fill: '#fff', stroke: '#d45d00', 'stroke-width': 2.5 }, youNode);
+lanes.forEach((ln, k) => {                                              // each branch's one commit: that person's file
+  ln.node = sv('g', { class: 'node', opacity: 0 }, rail);
+  sv('circle', { cx: LX(k), cy: 0, r: 12, fill: 'transparent' }, ln.node);
+  ln.dot = sv('circle', { cx: LX(k), cy: 0, r: 5, fill: '#fff', stroke: '#8c959f', 'stroke-width': 2.5 }, ln.node);
+});
 const headG = sv('g', {}, rail);
 const headDot = sv('circle', { cx: RX, r: 8, fill: '#d45d00', stroke: '#fff', 'stroke-width': 2.5 }, headG);
 const headTxt = sv('text', { x: RX + 16, 'font-family': 'JetBrains Mono', 'font-size': 13, 'font-weight': 700, fill: '#d45d00' }, headG);
@@ -1239,13 +1220,13 @@ function railRender(t) {
   const a = COMMITS[i], b = COMMITS[Math.min(i + 1, COMMITS.length - 1)];
   const f = b === a ? 0 : cl((t - a.t) / (b.t - a.t));
   const y = lerp(ry(i), ry(Math.min(i + 1, COMMITS.length - 1)), eio(f));
-  const hX = lerp(RX, RXY, onYou ? laneK(y) : 0);                   // on your branch HEAD rides the second lane
+  const hX = headOn < 0 ? RX : lerp(RX, LX(headOn), laneK(headOn, y));   // on an explored branch HEAD rides its lane
   headDot.setAttribute('cy', y); headDot.setAttribute('cx', hX); headTxt.setAttribute('y', y + 4.5); headTxt.setAttribute('x', hX + 16);
   railDone.setAttribute('y2', y);
   nodes.forEach((n, j) => n.dot.setAttribute('fill', j <= i ? '#1f2328' : '#fff'));
   const vis = 1 - P(t, 156.5, .8);                                  // the ending draws its own graph
   rail.style.opacity = vis; railTip.style.visibility = vis > .5 ? 'visible' : 'hidden';
-  const bv = vis * (t > GATE + .5 ? 1 : 0);                        // past the cards, a branch to switch from exists
+  const bv = vis * (surveyed && t > 31.1 ? 1 : 0);                 // from "you just joined" on: the branch list and its "+"
   blist.style.opacity = bv; blist.style.pointerEvents = bv > .5 ? 'auto' : 'none';
 }
 
@@ -1263,58 +1244,68 @@ RLB.forEach((e, i) => {
 });
 
 // the ending: the story's own log, newest first, with the numbers of the scope on screen.
-// Once the reader has a branch it merges here, and its commit carries their own numbers.
+// "you" is the main line from the first commit; each explored person is a side branch at the commit where they were opened.
 const glog = $('glog');
 function youLines() {
   const v = S1, r = mine.r, c = mine.c, where = whereIn();
-  const lines = [`config: ${HR[r]} · ${HC[c]} years · ${country === ALL ? 'all respondents' : country}`];
+  const lines = [`you: ${HR[r]} · ${HC[c]} years · ${mine.loc === ALL ? 'all respondents' : mine.loc}`];
   lines.push((v.heat.shown[r] ? `${Math.round(v.heat.pct[r][c])}% of ${NOUN[r]}${where} are at your stage; ` : '') + `${v.bars.roles[r].toFixed(1)}% of respondents${v.heat.shown[r] ? '' : where} are ${NOUN[r]}`);
   if (v.pay) { const ix = payBandsOf(c).filter(i => v.pay[i].shown); if (ix.length) lines.push(`median pay at ${ix.map(i => PXL[i]).join(' / ')} years${where}: ${ix.map(i => kfmt(v.pay[i].median / 1000)).join(' / ')}`); }
   return lines;
+}
+function branchLine(b) {                     // one explored person, with their number from the same tables
+  const p = b.p, v = S1, where = whereIn();
+  if (p.heat && v.heat.shown[p.heat[0]]) return `${HR[p.heat[0]]} · ${HC[p.heat[1]]} years · ${Math.round(v.heat.pct[p.heat[0]][p.heat[1]])}% of ${NOUN[p.heat[0]]}${where} are at that stage`;
+  return `${p.role} · ${p.work === '' ? 'no' : p.work} years of work · ${p.country}`;
 }
 function glogLines() {
   const v = S1, pct = x => Math.round(x) + '%', place = country === ALL ? 'all respondents' : country;
   const fe = v.heat.pct[HR.indexOf('Front-end')][0], fs = v.heat.pct[HR.indexOf('Full-stack')][0];
   const up = v.langs.filter(d => d.want > d.used).map(d => d.name), down = v.langs.filter(d => d.want < d.used).map(d => d.name);
   const pay = v.pay ? (() => { const m = v.pay.map(d => d.median / 1000); const top = d3.maxIndex(m.slice(0, v.pay.map(d => d.shown).lastIndexOf(true) + 1)); return `median pay $${Math.round(m[0])}K → $${Math.round(m[top])}K by ${PXL[top]} years`; })() : 'pay: one country at a time';
-  const pn = P0().name.toLowerCase();
+  const yl = youLines();
+  const ref = (name, on) => `<span class="ref">${on ? 'HEAD → ' : ''}${name}</span>`;
   const main = [
-    [COMMITS[10], 'you: see where you are'],
+    [COMMITS[11], `(${ref('you', headOn < 0)}, tag: v1.0) where do we stand?`],
+    [COMMITS[10], yl[0]],
     [COMMITS[9], 'aha: start in front-end or full-stack, grow toward architect'],
     [COMMITS[8], `ch5: AI use ${pct(v.ai.use[0])} → ${pct(v.ai.use[2])}, trust ${pct(v.ai.trust[0])} → ${pct(v.ai.trust[2])}`],
     [COMMITS[7], `ch4: + ${up.join(', ')}   − ${down.slice(0, 3).join(', ')}${down.length > 3 ? ' …' : ''}`],
     [COMMITS[6], `ch3: ${pay}`],
     [COMMITS[5], `ch2: first 1–5 years: ${pct(fe)} of front-end, ${pct(fs)} of full-stack`],
     [COMMITS[4], `ch1: full-stack is the most common role (${v.bars.fs.toFixed(1)}%) · ${place}`],
-    [COMMITS[0], 'init: the other side of the inbox']
+    [COMMITS[2], COMMITS[2].msg],
+    [COMMITS[0], COMMITS[0].msg]
   ];
-  if (forkAt < 0) return [{ g: '* ', c: COMMITS[11], m: `(<span class="ref">HEAD → ${pn}</span>, tag: v1.0) where do we stand?` }, ...main.map(([c, m]) => ({ g: '* ', c, m })), { cta: true }];
-  const yl = youLines();
-  const out = [
-    { g: '*   ', c: COMMITS[11], m: `(<span class="ref">HEAD → ${pn}</span>, tag: v1.0) Merge branch 'you'` },
-    { g: '|\\  ' },
-    { g: '| * ', c: { t: -1, sha: sha('you: ' + yl.join(' ')) }, m: `(<span class="ref">you</span>) ${yl[0]}`, you: true },
-    ...yl.slice(1).map(x => ({ g: '| |         ', text: x }))
-  ];
-  let joined = false;
+  const out = [];
   main.forEach(([c, m]) => {
-    if (COMMITS.indexOf(c) > forkAt) out.push({ g: '* | ', c, m });
-    else { if (!joined) { out.push({ g: '|/  ' }); joined = true; } out.push({ g: '* ', c, m }); }
+    const ci = COMMITS.indexOf(c);
+    explored.forEach((b, k) => { if (b.fork === ci) {
+      out.push({ g: '| * ', c: { t: -1, sha: sha(b.p.id) }, m: `(${ref(b.p.name.toLowerCase(), headOn === k)}) ${branchLine(b)}`, br: k });
+      out.push({ g: '|/  ' });
+    } });
+    out.push({ g: '* ', c, m });
+    if (ci === 10) yl.slice(1, explored.length ? 2 : 3).forEach(x => out.push({ g: '|         ', text: x }));
   });
+  if (explored.length < 3) out.push({ cta: true });
   return out;
 }
 let glogEls = null, glogKey = '';
 function s13(t) {
-  const key = [country, picked, forkAt, onYou, mine && mine.r, mine && mine.c].join('|');
+  const key = [country, headOn, explored.map(b => b.p.id + b.fork).join(','), mine.r, mine.c, mine.loc].join('|');
   if (key !== glogKey) {
     glogKey = key;
-    glog.innerHTML = glogLines().map(l => l.cta ? `<div class="lrow cta" data-cta="1"><span class="g">$ </span>git checkout -b you  <span class="g"># fill in your own role, experience and country</span></div>`
-      : l.c ? `<div class="lrow"${l.you ? ' data-you="1"' : ` data-t="${l.c.t}"`}><span class="g">${l.g}</span><span class="sha">${l.c.sha}</span> ${l.m}</div>`
+    glog.innerHTML = glogLines().map(l => l.cta ? `<div class="lrow cta" data-cta="1"><span class="g">$ </span>git checkout -b &lt;someone&gt;  <span class="g"># explore others: press +</span></div>`
+      : l.c ? `<div class="lrow"${l.br !== undefined ? ` data-br="${l.br}"` : ` data-t="${l.c.t}"`}><span class="g">${l.g}</span><span class="sha">${l.c.sha}</span> ${l.m}</div>`
       : l.text ? `<div class="lrow" data-you="1"><span class="g">${l.g}</span>${l.text}</div>`
       : `<div><span class="g">${l.g}</span></div>`).join('');
     glogEls = [...glog.children];
+    const lh = Math.min(27, 380 / glogEls.length);                     // the log ends above the quote however many branches it shows
+    glog.style.lineHeight = lh + 'px'; glog.style.fontSize = (19 * lh / 27) + 'px';
     glogEls.forEach(e => {
-      if (e.dataset.cta || e.dataset.you) e.addEventListener('click', openCfg);
+      if (e.dataset.cta) e.addEventListener('click', openXp);
+      else if (e.dataset.you) e.addEventListener('click', openCfg);
+      else if (e.dataset.br) e.addEventListener('click', () => checkoutBranch(+e.dataset.br));
       else if (e.dataset.t) e.addEventListener('click', () => window.scrollTo({ top: scrollAtTime(+e.dataset.t + .2), behavior: 'smooth' }));
     });
   }
@@ -1324,40 +1315,55 @@ function s13(t) {
 
 
 /* ================= BRANCHES =================
-   The story runs on the picked respondent's branch. Filling in the git config card (Your turn, or "+ you" on the
-   rail at any time) creates the reader's own branch "you" at the commit they are on. While HEAD is on it, the
-   orange marker in every chapter shows the reader's place instead: the crowd, the bars, the heatmap cell, the
-   pay band and the roadmap stop. The branch list on the rail moves HEAD back and forth; at the end the branch
-   merges, and its commit in the log carries the reader's own numbers. */
+   "you" is the main line: the survey answers, from the first commit. The "+" in the branch list opens a draw
+   of six real respondents; picking one runs "git checkout -b <name>" at the commit the reader is on. While HEAD
+   is on a branch, the orange marker in every chapter shows that person (the crowd, the bars, the heatmap cell,
+   the pay band) and the charts switch to their country. Three branches at most; × deletes one. The git config
+   card holds the survey answers: editing it moves "you" and checks it out. */
 const span = s => { const m = String(s).match(/(\d+)\D*(\d+)?/); return [+m[1], /\+/.test(s) ? 1e9 : +(m[2] || m[1])]; };
 const payBandsOf = c => { const [a, b] = span(HC[c]); return DATA.payBands.map((p, i) => [span(p), i]).filter(([[lo, hi]]) => lo <= b && hi >= a).map(x => x[1]); };
 const payIdx = c => { const ix = payBandsOf(c); return ix.length ? d3.mean(ix) : 0; };      // 1–5 years sits between the 1–2 and 3–5 pay bands
 const stageOf = c => { const y = span(HC[c])[0]; return y < 6 ? 0 : y < 11 ? 1 : y < 21 ? 2 : 3; };   // the roadmap's four stops, by years of work
 const commitAt = t => { let i = 0; while (i < COMMITS.length - 1 && t >= COMMITS[i + 1].t) i++; return i; };
+const MAXB = 3;
 function head() {                            // whose place the orange markers show
-  if (!onYou) return P0();
+  if (headOn >= 0) return explored[headOn].p;
   const dv = HEAT_DEVTYPE[HR[mine.r]], room = ROOM_ROLES.indexOf(dv);
-  return { name: 'you', room: room < 0 ? ROOM_ROLES.length : room, bar: BAR_ROLES.indexOf(dv), heat: [mine.r, mine.c], pay: payIdx(mine.c) };
+  return { name: 'you', you: true, country: mine.loc, room: room < 0 ? ROOM_ROLES.length : room, bar: BAR_ROLES.indexOf(dv), heat: [mine.r, mine.c], pay: payIdx(mine.c) };
 }
+const headName = () => headOn < 0 ? 'you' : explored[headOn].p.name.toLowerCase();
 function applyHead(instant) {
-  document.querySelectorAll('.hn').forEach(e => { e.textContent = onYou ? 'you' : P0().name; });
-  document.querySelectorAll('.bn').forEach(e => { e.textContent = P0().name.toLowerCase(); });
   const h = head();
+  document.querySelectorAll('.hn, .pn').forEach(e => { e.textContent = h.name; });
+  document.querySelectorAll('.pnp').forEach(e => { e.textContent = h.you ? 'Your' : h.name + '’s'; });
   setLocator(h.heat ? h.heat[0] : 0, h.heat ? h.heat[1] : 0, instant);
   drawBranches(); dirty = true;
 }
-function editYou(ch) {                       // any edit of the config card, or a click on "this is me", is a commit on your branch
-  if (!mine) mine = { r: youR, c: youC };
+function editYou(ch) {                       // an edit of the config card, or a click on "this is me": amend "you" and check it out
   if (ch.r !== undefined) mine.r = ch.r;
-  if (ch.c !== undefined) mine.c = ch.c;
-  if (forkAt < 0) forkAt = Math.max(2, Math.min(COMMITS.length - 2, commitAt(cur)));    // git checkout -b you, here
-  onYou = true;
-  if (ch.loc !== undefined) setCountry(ch.loc, false);
+  if (ch.c !== undefined) { mine.c = ch.c; mine.years = span(HC[ch.c])[0]; }
+  if (ch.loc !== undefined) mine.loc = ch.loc;
+  headOn = -1; setCountry(mine.loc, false);
+  fillRow(); applyHead(false);
+}
+function checkoutBranch(k) {                 // -1 = you
+  if (k >= explored.length) return;
+  headOn = k;
+  setCountry(k < 0 ? mine.loc : explored[k].p.country, false);
   applyHead(false);
 }
-function checkout(toYou) {
-  if (toYou && forkAt < 0) { openCfg(); return; }
-  onYou = toYou; applyHead(false);
+const checkout = toYou => checkoutBranch(toYou ? -1 : Math.max(0, explored.length - 1));
+function explore(p) {
+  if (explored.length >= MAXB) return;
+  const k = explored.findIndex(b => b.p.id === p.id);
+  if (k >= 0) { checkoutBranch(k); closeXp(); return; }
+  explored.push({ p, fork: Math.max(2, Math.min(COMMITS.length - 2, commitAt(cur))) });     // git checkout -b <name>, here
+  closeXp(); checkoutBranch(explored.length - 1);
+}
+function deleteBranch(k) {
+  explored.splice(k, 1);
+  if (headOn === k) { headOn = -1; setCountry(mine.loc, false); } else if (headOn > k) headOn--;
+  applyHead(false); if (document.body.classList.contains('xp')) xpDraw();
 }
 // the config card: one in Your turn, one as a popover from anywhere
 const CFG_ROWS = [['role', 'user.role', HR.map((r, i) => [i, r])], ['exp', 'user.experience', HC.map((c, i) => [i, c + ' years'])], ['loc', 'user.location', DATA.countries.map(c => [c, c])]];
@@ -1371,62 +1377,91 @@ cfgPop.firstChild.insertAdjacentHTML('beforeend', '<button type="button" class="
 document.querySelectorAll('[data-cfg]').forEach(s => s.addEventListener('change', () => {
   const k = s.dataset.cfg; editYou(k === 'role' ? { r: +s.value } : k === 'exp' ? { c: +s.value } : { loc: s.value });
 }));
-[cfgHere, cfgPop].forEach(e => e.addEventListener('click', ev => { if (ev.target.closest('[data-go]')) checkout(true); }));
+[cfgHere, cfgPop].forEach(e => e.addEventListener('click', ev => { if (ev.target.closest('[data-go]')) checkoutBranch(-1); }));
 function syncCfg() {
-  const m = mine || { r: youR, c: youC }, pn = P0().name;
-  document.querySelectorAll('[data-cfg]').forEach(s => { s.value = s.dataset.cfg === 'role' ? m.r : s.dataset.cfg === 'exp' ? m.c : country; });
-  $('expLab').textContent = forkAt >= 0 && !onYou ? 'YOUR EXPERIENCE · BRANCH YOU' : 'YOUR EXPERIENCE';   // the select is your config, the chart is HEAD's
-  document.querySelectorAll('[data-cfgst]').forEach(e => { e.innerHTML = forkAt < 0 ? '$ git checkout -b you' : `On branch <b>${onYou ? 'you' : pn.toLowerCase()}</b>`; });
+  document.querySelectorAll('[data-cfg]').forEach(s => { s.value = s.dataset.cfg === 'role' ? mine.r : s.dataset.cfg === 'exp' ? mine.c : mine.loc; });
+  $('expLab').textContent = headOn >= 0 ? 'YOUR EXPERIENCE · BRANCH YOU' : 'YOUR EXPERIENCE';   // the select is your config, the chart is HEAD's
+  document.querySelectorAll('[data-cfgst]').forEach(e => { e.innerHTML = `On branch <b>${headName()}</b>`; });
   document.querySelectorAll('[data-cfgn]').forEach(e => {
-    e.innerHTML = forkAt < 0 ? 'Fill these in to start your own branch. From then on, the orange marker in every chapter shows where you stand.'
-      : onYou ? `Go back to any chapter: the orange marker is you now. Switch to <b>${pn.toLowerCase()}</b> on the rail to compare.`
-      : `The charts follow ${pn}.<br><button type="button" data-go="1">git checkout you</button>`;
+    e.innerHTML = headOn < 0 ? 'Your answers from the survey. Change any of them and the orange marker in every chapter moves with you.'
+      : `The charts follow ${explored[headOn].p.name}.<br><button type="button" data-go="1">git checkout you</button>`;
   });
 }
-function openCfg() { syncCfg(); document.body.classList.add('cfg'); hideCard(); cfgPop.querySelector('select').focus(); keysUsed(); }
+function openCfg() { syncCfg(); closeXp(); document.body.classList.add('cfg'); hideCard(); cfgPop.querySelector('select').focus(); keysUsed(); }
 function closeCfg() { document.body.classList.remove('cfg'); }
 $('cfgBack').addEventListener('click', closeCfg);
 cfgPop.querySelector('.cfgx').addEventListener('click', closeCfg);
-// on the rail: your lane, your config commit, and the branch list (git branch)
-const laneD = () => Math.min(28, (ry(COMMITS.length - 1) - ry(forkAt)) / 2.5);
-function laneK(y) {
-  if (forkAt < 0) return 0;
-  const y0 = ry(forkAt), y1 = ry(COMMITS.length - 1), d = laneD();
-  return y <= y0 || y >= y1 ? 0 : eio(Math.min(cl((y - y0) / d), cl((y1 - y) / d)));
+// "+": explore others. Six real respondents per draw; picking one makes a branch.
+const xpPop = $('xpPop'), xpGrid = $('xpGrid');
+let xpSeed = DATA.cardSeed;
+function xpDraw() {
+  const full = explored.length >= MAXB;
+  xpPop.classList.toggle('isfull', full);
+  $('xpUsed').innerHTML = `branches <b>${explored.length}</b> / ${MAXB}`;
+  xpGrid.innerHTML = DATA.drawPeople(xpSeed).map((p, i) => {
+    const on = explored.some(b => b.p.id === p.id);
+    return `<button type="button" class="xcard" data-i="${i}"${full && !on ? ' disabled' : ''}><div class="hd"><span>FILE</span><span>${p.id}</span></div><div class="ph">${identicon(p.id, 35)}</div>`
+      + `<div class="nm">${p.name}</div><div class="ds">${p.role}<br>${p.work === '' ? 'No' : p.work} years of work · ${p.country}</div>${on ? '<span class="on">on a branch</span>' : ''}</button>`;
+  }).join('');
+  const people = DATA.drawPeople(xpSeed);
+  [...xpGrid.children].forEach((e, i) => e.addEventListener('click', () => explore(people[i])));
+  $('xpMore').disabled = full;
+}
+function openXp() { closeCfg(); hideCard(); xpDraw(); document.body.classList.add('xp'); const f = xpGrid.querySelector('.xcard:not([disabled])') || $('xpClose'); f.focus(); keysUsed(); }
+function closeXp() { document.body.classList.remove('xp'); }
+$('xpBack').addEventListener('click', closeXp);
+$('xpClose').addEventListener('click', closeXp);
+$('xpMore').addEventListener('click', () => { xpSeed = (xpSeed + 0x9E3779B9) >>> 0; xpDraw(); });
+// on the rail: one lane per branch, from the commit it was opened at
+const laneD = k => Math.min(28, (ry(COMMITS.length - 1) - ry(explored[k].fork)) / 2.5);
+function laneK(k, y) {
+  const y0 = ry(explored[k].fork);
+  return y <= y0 ? 0 : eio(cl((y - y0) / laneD(k)));
 }
 const blist = $('blist');
 function drawBranches() {
   const last = nodes.length - 1;
-  nodes[last].dot.setAttribute('r', forkAt >= 0 ? 6.5 : 5);               // the end becomes a merge commit
-  if (forkAt < 0) { youPath.setAttribute('opacity', 0); youNode.setAttribute('opacity', 0); youNode.style.pointerEvents = 'none'; }
-  else {
-    const y0 = ry(forkAt), y1 = ry(last), d = laneD();
-    youPath.setAttribute('d', `M${RX},${y0} C${RX},${y0 + d * .6} ${RXY},${y0 + d * .4} ${RXY},${y0 + d} L${RXY},${y1 - d} C${RXY},${y1 - d * .4} ${RX},${y1 - d * .6} ${RX},${y1}`);
-    youPath.setAttribute('opacity', 1);
-    youNode.setAttribute('transform', `translate(0,${y0 + d + Math.min(16, (y1 - y0 - 2 * d) / 2)})`);
-    youNode.setAttribute('opacity', 1); youNode.style.pointerEvents = 'auto';
-  }
-  const pn = P0().name.toLowerCase();
-  blist.innerHTML = `<button type="button" data-b="p" class="${onYou ? '' : 'cur'}">${onYou ? '  ' : '* '}${pn}</button>`
-    + (forkAt < 0 ? '<button type="button" data-b="new">+ you</button>' : `<button type="button" data-b="you" class="${onYou ? 'cur' : ''}">${onYou ? '* ' : '  '}you</button>`);
+  lanes.forEach((ln, k) => {
+    const b = explored[k];
+    if (!b) { ln.path.setAttribute('opacity', 0); ln.node.setAttribute('opacity', 0); ln.node.style.pointerEvents = 'none'; return; }
+    const y0 = ry(b.fork), y1 = ry(last), d = laneD(k), x = LX(k), col = headOn === k ? '#d45d00' : '#8c959f';
+    ln.path.setAttribute('d', `M${RX},${y0} C${RX},${y0 + d * .6} ${x},${y0 + d * .4} ${x},${y0 + d} L${x},${y1}`);
+    ln.path.setAttribute('stroke', col); ln.path.setAttribute('opacity', 1);
+    ln.dot.setAttribute('stroke', col);
+    ln.node.setAttribute('transform', `translate(0,${y0 + d + Math.min(16, (y1 - y0 - d) / 2)})`);
+    ln.node.setAttribute('opacity', 1); ln.node.style.pointerEvents = 'auto';
+  });
+  const n = explored.length;
+  blist.innerHTML = `<div><button type="button" data-b="-1" class="${headOn < 0 ? 'cur' : ''}">${headOn < 0 ? '* ' : '  '}you</button>`
+    + `<button type="button" class="plus" data-b="new" aria-label="Explore others"${n >= MAXB ? ' disabled' : ''}>+</button><span class="cnt">${n}/${MAXB}</span></div>`
+    + explored.map((b, k) => `<div class="row2"><button type="button" data-b="${k}" class="${headOn === k ? 'cur' : ''}">${headOn === k ? '* ' : '  '}${b.p.name.toLowerCase()}</button><button type="button" class="del" data-del="${k}" aria-label="Delete branch ${b.p.name}">×</button></div>`).join('');
 }
-blist.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.b === 'new') openCfg(); else checkout(b.dataset.b === 'you'); });
+blist.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.dataset.del !== undefined) deleteBranch(+b.dataset.del);
+  else if (b.dataset.b === 'new') openXp();
+  else checkoutBranch(+b.dataset.b);
+});
 blist.addEventListener('mouseover', e => {
   const b = e.target.closest('button'); if (!b) return;
-  const pn = P0().name.toLowerCase();
-  railTip.innerHTML = b.dataset.b === 'new' ? '<span class="sha">git checkout -b you</span>fill in your role, experience and country'
-    : b.dataset.b === 'you' ? '<span class="sha">git checkout you</span>the orange markers show you'
-    : `<span class="sha">git checkout ${pn}</span>the orange markers show ${P0().name}`;
-  railTip.style.left = (24 + b.offsetWidth + 12) + 'px'; railTip.style.top = (82 + b.offsetTop - 2) + 'px'; railTip.style.opacity = 1;
+  const k = b.dataset.del !== undefined ? +b.dataset.del : b.dataset.b === 'new' ? null : +b.dataset.b;
+  railTip.innerHTML = b.dataset.del !== undefined ? `<span class="sha">git branch -D ${explored[k].p.name.toLowerCase()}</span>delete this branch`
+    : b.dataset.b === 'new' ? (b.disabled ? '<span class="sha">3 / 3</span>delete a branch (×) to explore someone else' : '<span class="sha">git checkout -b &lt;someone&gt;</span>explore others: draw six real respondents')
+    : k < 0 ? '<span class="sha">git checkout you</span>the orange markers show you'
+    : `<span class="sha">git checkout ${explored[k].p.name.toLowerCase()}</span>the orange markers show ${explored[k].p.name}`;
+  const r = b.getBoundingClientRect(), bx = stageBox();
+  railTip.style.left = ((r.right - bx.x) / bx.s + 12) + 'px'; railTip.style.top = ((r.top - bx.y) / bx.s - 2) + 'px'; railTip.style.opacity = 1;
 });
 blist.addEventListener('mouseout', () => { railTip.style.opacity = 0; });
-youNode.addEventListener('mouseenter', () => {
-  const m = mine || { r: youR, c: youC };
-  railTip.innerHTML = `<span class="sha">you</span>config: ${HR[m.r]} · ${HC[m.c]} years · ${country === ALL ? 'all respondents' : country}`;
-  railTip.style.left = (RXY + 24) + 'px'; railTip.style.top = (ry(forkAt) + laneD() + Math.min(16, (ry(COMMITS.length - 1) - ry(forkAt) - 2 * laneD()) / 2) - 13) + 'px'; railTip.style.opacity = 1;
+lanes.forEach((ln, k) => {
+  ln.node.addEventListener('mouseenter', () => {
+    const b = explored[k]; if (!b) return;
+    railTip.innerHTML = `<span class="sha">${b.p.name.toLowerCase()}</span>${b.p.id} · ${b.p.role} · ${b.p.country}`;
+    railTip.style.left = (LX(k) + 24) + 'px'; railTip.style.top = (ry(b.fork) + laneD(k) + Math.min(16, (ry(COMMITS.length - 1) - ry(b.fork) - laneD(k)) / 2) - 13) + 'px'; railTip.style.opacity = 1;
+  });
+  ln.node.addEventListener('mouseleave', () => { railTip.style.opacity = 0; });
+  ln.node.addEventListener('click', () => checkoutBranch(k));
 });
-youNode.addEventListener('mouseleave', () => { railTip.style.opacity = 0; });
-youNode.addEventListener('click', openCfg);
 
 
 /* ================= INTERACTION =================
@@ -1547,13 +1582,9 @@ const stopCard = i => () => {
   return card(`${STOP_SHA[3]} · evidence: chapter 2`, `${HC[archPeak]} years`, `where architects peak (${Math.round(H.pct[archRow][archPeak])}%, ${scopeName()}) · click to open`);
 };
 // stops 2 and 4 carry their label above, so their card opens below
-const stopCardH = i => () => stopCard(i)() + (onYou && stageOf(mine.c) === i ? `<div class="n" style="color:#ffb77a">HEAD → you: ${HC[mine.c]} years puts you at this stop</div>` : '');
+const stopCardH = i => () => stopCard(i)() + (headOn < 0 && stageOf(mine.c) === i ? `<div class="n" style="color:#ffb77a">HEAD → you: ${HC[mine.c]} years puts you at this stop</div>` : '');
 msG.forEach((g, i) => hot(g, stopCardH(i), openStop(i), i % 2 === 1));
 RLB.forEach((e, i) => { e.addEventListener('mouseenter', () => showCard(msG[i], stopCardH(i)(), i % 2 === 1)); e.addEventListener('mouseleave', hideCard); });
-
-// the cards can be picked with the keyboard
-fcards.forEach((e, i) => { e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', `Respondent file ${PERSONAS[i].id}`);
-  e.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(i); } }); });
 
 // j / k (and ← / →): the next or previous commit
 function goCommit(dir) {
@@ -1561,7 +1592,7 @@ function goCommit(dir) {
   const list = COMMITS.map(settle);
   const target = dir > 0 ? list.find(x => x > t + .3) : [...list].reverse().find(x => x < t - .3);
   if (target === undefined) return;
-  if (dir > 0 && picked === null && target > GATE) return;
+  if (dir > 0 && !surveyed && target > GATE) return;
   window.scrollTo({ top: scrollAtTime(target), behavior: 'smooth' });
   keysUsed();
 }
@@ -1573,14 +1604,13 @@ function keysUsed() { if (!keysSeen) { keysSeen = true; keysEl.style.opacity = .
 const pal = $('pal'), palIn = $('palIn'), palList = $('palList');
 let palItems = [], palSel = 0;
 function palAll() {
-  const items = COMMITS.map(c => ({ sha: c.sha, label: c.msg, kind: 'commit', run: () => { if (picked !== null || c.t <= GATE) window.scrollTo({ top: scrollAtTime(settle(c)) }); } }));
+  const items = COMMITS.map(c => ({ sha: c.sha, label: c.msg, kind: 'commit', run: () => { if (surveyed || c.t <= GATE) window.scrollTo({ top: scrollAtTime(settle(c)) }); } }));
   DATA.countries.forEach(c => items.push({ sha: '', label: `show: ${c}`, kind: 'country', run: () => setCountry(c, false) }));
-  if (forkAt < 0) items.push({ sha: '', label: 'git checkout -b you: fill in your role, experience and country', kind: 'branch', run: openCfg });
-  else {
-    items.push({ sha: '', label: `git checkout ${onYou ? P0().name.toLowerCase() : 'you'}`, kind: 'branch', run: () => checkout(!onYou) });
-    items.push({ sha: '', label: 'git config: edit your role, experience and country', kind: 'branch', run: openCfg });
-  }
-  items.push({ sha: '', label: 'pick another respondent file', kind: 'action', run: () => { picked = null; window.scrollTo({ top: scrollAtTime(10.5) }); } });
+  if (!surveyed) return items;
+  if (headOn >= 0) items.push({ sha: '', label: 'git checkout you', kind: 'branch', run: () => checkoutBranch(-1) });
+  explored.forEach((b, k) => { if (k !== headOn) items.push({ sha: '', label: `git checkout ${b.p.name.toLowerCase()}`, kind: 'branch', run: () => checkoutBranch(k) }); });
+  if (explored.length < MAXB) items.push({ sha: '', label: 'git checkout -b <someone>: explore others', kind: 'branch', run: openXp });
+  items.push({ sha: '', label: 'git config: edit your role, experience and country', kind: 'branch', run: openCfg });
   return items;
 }
 function palDraw() {
@@ -1603,6 +1633,7 @@ palIn.addEventListener('keydown', e => {
 $('palBack').addEventListener('click', palClose);
 addEventListener('keydown', e => {
   if (document.body.classList.contains('cfg')) { if (e.key === 'Escape') closeCfg(); return; }
+  if (document.body.classList.contains('xp')) { if (e.key === 'Escape') closeXp(); return; }
   const inField = e.target.closest && e.target.closest('input, select, textarea');
   if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); document.body.classList.contains('pal') ? palClose() : palOpen(); return; }
   if (inField || document.body.classList.contains('pal')) return;
@@ -1620,11 +1651,8 @@ function render(t) {
     s.e.style.display = vis ? 'block' : 'none';
     if (vis) s.e.style.opacity = 1 - P(t, s.b, s.o);
   }
-  // intro blur on exit
-  $('s1').style.filter = t > 6.85 ? `blur(${(P(t, 6.85, .45) * 3).toFixed(2)}px)` : 'none';
   for (const f of fades) fade(f.e, t, f.t, f.d, f.dy);
-  if (t < 7.8) s1(t);
-  if (t > 7.6 && t < 27.3) s2(t); else { $('acard').style.opacity = 0; }
+  if (t > 7.6 && t < 27.3) s2(t); else yrowm.style.opacity = 0;
   s3(t);
   s45(t);
   if (t > 39 && t < 48) s5(t);
@@ -1640,27 +1668,28 @@ function render(t) {
   railRender(t);
   if (Math.abs(t - lastHcT) > 1.2) { hideCard(); lastHcT = t; }
   if (!(t > 93 && t < 107.5) && ldet.classList.contains('on')) { ldet.classList.remove('on'); sn1.style.visibility = sn2.style.visibility = ''; }
-  keysEl.style.opacity = (keysSeen ? .35 : 1) * (t > 12.5 && t < 156.5 ? 1 : 0);
+  keysEl.style.opacity = (keysSeen ? .35 : 1) * (surveyed && t > 9 && t < 156.5 ? 1 : 0);
   // country switch: from the chapter 1 bars to the end of the last section; the hint shows on its first appearance
   const sw = eo(P(t, 48.3, .5)) * (1 - P(t, 156.0, .6));
   cswitch.style.opacity = sw; cswitch.style.visibility = sw > 0 ? 'visible' : 'hidden'; cswitch.style.pointerEvents = sw > .5 ? 'auto' : 'none';
-  chint.style.opacity = country === P0().country ? eo(P(t, 48.8, .5)) * (1 - P(t, 58.6, .6)) : 0;
+  chint.style.opacity = country !== ALL && country === head().country ? eo(P(t, 48.8, .5)) * (1 - P(t, 58.6, .6)) : 0;
 }
 const END = 163;
 let lastHcT = 0;
 window.__render = render;
+window.__seek = tm => window.scrollTo(0, scrollAtTime(tm));       // for checking one moment by scrolling there
 /* ---------- scroll-driven timeline ----------
    Scroll position maps to story time. Passages where the video only holds
    still get less scroll distance than passages where things move. */
 const INTRO = 0;                   // nothing plays on its own: time starts at 0 and only scrolling advances it
 const PX_PER_SEC = 130;            // scroll pixels for one second of animated time
-const HOLDS = [[16.9, 20], [21, 24.4], [28.3, 29.4], [35.5, 38.5], [42, 47], [54, 56], [56.6, 60], [66.2, 69.4], [70.4, 73.4], [74.6, 76], [85.6, 86.4], [87.2, 89.5], [90, 91.8], [98, 99.4], [100.4, 102.2], [103.2, 105.2], [106.2, 106.8], [119, 120.2], [120.8, 122], [132.4, 136], [142.5, 145.4], [152.4, 155.4], [159.5, 163]];
+const HOLDS = [[2.8, 7.6, .04], [10.4, 24.2, .06], [28.3, 29.4], [35.5, 38.5], [42, 47], [54, 56], [56.6, 60], [66.2, 69.4], [70.4, 73.4], [74.6, 76], [85.6, 86.4], [87.2, 89.5], [90, 91.8], [98, 99.4], [100.4, 102.2], [103.2, 105.2], [106.2, 106.8], [119, 120.2], [120.8, 122], [132.4, 136], [142.5, 145.4], [152.4, 155.4], [159.5, 163]];
 const HOLD_W = .35;
 const STEP = .05, N = Math.round((END - INTRO) / STEP);
 const cum = new Float64Array(N + 1);
 for (let i = 0; i < N; i++) {
   const tm = INTRO + (i + .5) * STEP;
-  const w = HOLDS.some(([a, b]) => tm >= a && tm < b) ? HOLD_W : 1;
+  const h = HOLDS.find(([a, b]) => tm >= a && tm < b), w = h ? (h[2] || HOLD_W) : 1;   // a third number: a lighter hold over an empty stretch
   cum[i + 1] = cum[i] + w * STEP * PX_PER_SEC;
 }
 const TOTAL = cum[N];
@@ -1677,10 +1706,9 @@ function scrollAtTime(tm) {
   const x = cl((tm - INTRO) / STEP, 0, N), i = Math.min(N - 1, Math.floor(x));
   return cum[i] + (x - i) * (cum[i + 1] - cum[i]);
 }
-addEventListener('scroll', () => { if (picked === null && scrollY > scrollAtTime(GATE) + 2) scrollTo(0, scrollAtTime(GATE)); }, { passive: true });
+addEventListener('scroll', () => { if (!surveyed && still === null && scrollY > scrollAtTime(GATE) + 2) scrollTo(0, scrollAtTime(GATE)); }, { passive: true });
 function uiTick() {
   let moving = false;
-  lift.forEach((v, i) => { const g = i === hoverI ? 16 : 0; lift[i] += (g - v) * .2; if (Math.abs(g - lift[i]) < .05) lift[i] = g; else moving = true; });
   locAnim += (locTarget - locAnim) * .12; if (Math.abs(locTarget - locAnim) < .02) locAnim = locTarget; else moving = true;
   if (tk < 1) { tk = Math.min(1, (performance.now() - tStart) / TWEEN_MS); V = tk < 1 ? mixv(S0, S1, eio(tk)) : S1; moving = true; }
   return moving;
@@ -1690,7 +1718,7 @@ let cur = timeAtScroll(window.scrollY), last = -1, lastNow = performance.now();
 function frame() {
   // ?t= holds one moment, but the loop keeps running so the switch and menus still animate there
   let target = still !== null ? +still : timeAtScroll(window.scrollY);
-  if (picked === null && still === null) target = Math.min(target, GATE);
+  if (!surveyed && still === null) target = Math.min(target, GATE);
   // ease toward the scroll target so wheel steps feel smooth
   // a wheel notch plays over a few dozen frames; a long jump arrives within a second (draft 2)
   const now = performance.now(), dt = Math.min(.1, (now - lastNow) / 1000); lastNow = now;
@@ -1701,7 +1729,7 @@ function frame() {
   if (cur !== last || dirty || ui) { render(cur); last = cur; dirty = false; }
   requestAnimationFrame(frame);
 }
-addEventListener('resize', sizeSpacer); sizeSpacer(); fit(); applyPersona();
+addEventListener('resize', sizeSpacer); sizeSpacer(); fit(); applyHead(true);
 const params = new URLSearchParams(location.search);
 const still = params.get('t');
 const askC = (params.get('country') || '').toLowerCase();      // e.g. ?t=88&country=India, for checking one scope
