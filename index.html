@@ -49,11 +49,10 @@ svg text[font-family="Inter"]{font-family:var(--sans)}
 svg{position:absolute;left:0;top:0;overflow:visible}
 b{font-weight:600;color:var(--navy)}
 /* survey: the reader answers three of the survey's own questions; the answers become their row */
-#svcard{left:560px;top:190px;width:800px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:46px 56px 42px;box-shadow:0 14px 34px rgba(31,35,40,.06)}
-#svcard .step{font:500 17px/22px var(--mono);color:var(--mute)}
+#svcard{left:560px;top:222px;width:800px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:46px 56px 42px;box-shadow:0 14px 34px rgba(31,35,40,.06)}
 #svcard .pg{display:none}
 #svcard .pg.on{display:block}
-#svcard .bar3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 26px}
+#svcard .bar3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 30px}
 #svcard .bar3 i{display:block;height:5px;border-radius:3px;background:#eaeef2}
 #svcard .bar3 i.on{background:var(--navy)}
 #svcard .q{font:700 32px/42px var(--sans);letter-spacing:-.015em;color:var(--navy)}
@@ -223,14 +222,13 @@ body.pal #palBack,body.pal #pal{display:block}
 
 <!-- ============ S1 SURVEY: the reader answers three of the survey's own questions ============ -->
 <div class="scene" id="s1" data-a="-1" data-b="2.2" data-o="0.5">
-  <div class="abs mono" style="left:0;width:1920px;text-align:center;top:92px;font-size:17px;letter-spacing:.2em;color:#6b6e78">DEVELOPERS LIKE YOU · STACK OVERFLOW DEVELOPER SURVEY 2025</div>
-  <div class="abs serif" style="left:0;width:1920px;text-align:center;top:124px;font-size:44px;line-height:52px">Before the data, take the survey.</div>
+  <div class="abs mono" style="left:0;width:1920px;text-align:center;top:92px;font-size:17px;letter-spacing:.2em;color:#6b6e78">DEVELOPERS LIKE YOU</div>
+  <div class="abs serif" style="left:0;width:1920px;text-align:center;top:124px;font-size:44px;line-height:52px">Take the survey. Win a UofT gift card.*</div>
   <form id="svcard" class="abs" autocomplete="off" onsubmit="return false">
-    <div class="step" id="svStep">Question 1 of 3</div>
     <div class="bar3"><i class="on"></i><i></i><i></i></div>
     <div class="pg on" data-pg="0">
       <div class="q">How many years of working experience do you have?</div>
-      <div class="hint">Full- or part-time, paid or unpaid. 0 is fine if you haven't started yet.</div>
+      <div class="hint">0 is fine.</div>
       <input id="svYears" type="number" min="0" max="60" step="1" inputmode="numeric" placeholder="0" aria-label="Years of working experience">
     </div>
     <div class="pg" data-pg="1">
@@ -246,7 +244,7 @@ body.pal #palBack,body.pal #pal{display:block}
     </div>
     <div class="nav"><button type="button" class="back" id="svBack" style="visibility:hidden">Back</button><span class="note" id="svNote"></span><button type="button" class="go" id="svNext">Next</button></div>
   </form>
-  <div id="svfoot" class="abs">Three questions from the 2025 survey. Your answers stay on this page and are not sent anywhere.</div>
+  <div id="svfoot" class="abs">*You win a mirror.</div>
 </div>
 
 <!-- ============ S2 YOUR ROW: the answers become one row of the results file ============ -->
@@ -528,7 +526,6 @@ function svShow(i) {
   svAt = i;
   svPgs.forEach((e, j) => e.classList.toggle('on', j === i));
   svBars.forEach((e, j) => e.classList.toggle('on', j <= i));
-  $('svStep').textContent = `Question ${i + 1} of 3`;
   svBack.style.visibility = i ? 'visible' : 'hidden';
   svNext.textContent = i < 2 ? 'Next' : 'Add my row';
   svNext.classList.toggle('add', i === 2);
