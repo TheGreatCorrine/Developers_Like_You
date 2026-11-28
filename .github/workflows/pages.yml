@@ -1,6 +1,10 @@
 # Publishes the site to GitHub Pages after every push to main.
 # The site has no build step, so this only copies the repository's files.
 # One-time setup by the repository owner: Settings > Pages > Source: "GitHub Actions".
+#
+# Two jobs: "build" uploads the site files, then "deploy" publishes that upload.
+# If "deploy" fails, use "Re-run failed jobs". It publishes the same upload again.
+# Do not use "Re-run all jobs": a second upload in the same run makes "deploy" fail.
 name: Deploy to GitHub Pages
 
 on:
@@ -9,7 +13,7 @@ on:
   # Adds a "Run workflow" button on the Actions tab for a manual redeploy.
   workflow_dispatch:
 
-# The least access the job needs: read the code, publish to Pages.
+# The least access the jobs need: read the code, publish to Pages.
 permissions:
   contents: read
   pages: write
@@ -21,11 +25,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
@@ -36,6 +37,15 @@ jobs:
         with:
           # Whole repository. .git, .github and other dot-files are left out.
           path: .
+
+  deploy:
+    # Starts only after "build" has finished its upload.
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Publish
         id: deployment
         uses: actions/deploy-pages@v5
