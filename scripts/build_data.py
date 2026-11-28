@@ -4,6 +4,8 @@ Input : data/raw/results_{2023,2024,2025}.csv  (official StackExchange/Survey ar
 Output: data/*.csv  (small, chart-ready tables loaded by the site with d3.csv)
 
 Year rule: the AI trend uses 2023-2025. Every other table uses 2025 only.
+Scope rule: the tables behind the story charts have one block for all respondents and one per country in
+COUNTRIES (pay: countries only, because pay in USD is not comparable across countries).
 Definitions, denominators and caveats for each table are in data/PROVENANCE.md.
 
 Run from the prototype folder:  python scripts/build_data.py
@@ -28,11 +30,19 @@ COUNTRIES = {
     "Germany": "Germany",
     "India": "India",
 }
-ALL_COUNTRIES = "All countries"
+ALL_COUNTRIES = "All respondents"   # includes the 28% of 2025 respondents who gave no country
+Z95 = 1.96                          # two-sided 95% normal interval
 
 
 def load(year, cols):
     return pd.read_csv(RAW / f"results_{year}.csv", usecols=cols, low_memory=False)
+
+
+def scopes(d):
+    """(order, label, rows): all respondents first, then one block per country in COUNTRIES order."""
+    yield 0, ALL_COUNTRIES, d
+    for i, (full, short) in enumerate(COUNTRIES.items(), start=1):
+        yield i, short, d[d.Country == full]
 
 
 def work_years(s):
@@ -46,11 +56,13 @@ def split_multi(s):
 
 # ---------------------------------------------------------------- 1. role shares (2025)
 def role_shares():
-    d = load(YEAR, ["DevType"])
-    ans = d["DevType"].dropna()
-    rows = [dict(year=YEAR, role=role, n=int(n), answered_n=len(ans), respondents_n=len(d),
-                 pct_of_answered=100 * n / len(ans), pct_of_all=100 * n / len(d))
-            for role, n in ans.value_counts().items()]
+    d = load(YEAR, ["DevType", "Country"])
+    rows = []
+    for c_i, country, s in scopes(d):
+        ans = s["DevType"].dropna()
+        rows += [dict(country=country, country_order=c_i, year=YEAR, role=role, n=int(n), answered_n=len(ans),
+                      respondents_n=len(s), pct_of_answered=100 * n / len(ans), pct_of_all=100 * n / len(s))
+                 for role, n in ans.value_counts().items()]
     df = pd.DataFrame(rows)
     df.to_csv(OUT / "role_share_2025.csv", index=False)
     return df
@@ -77,16 +89,15 @@ def band_of(x):
 
 def heatmap():
     """Within each role, the share of respondents in each WorkExp band. One block for all
-    respondents and one per country offered in the peer locator."""
+    respondents and one per country."""
     d = load(YEAR, ["DevType", "WorkExp", "Country"])
     d = d[d["DevType"].isin(ROLE_MAP)].copy()
     d["exp"] = work_years(d["WorkExp"])
     d = d.dropna(subset=["exp"])
     d["band"] = d["exp"].apply(band_of)
     d["role"] = d["DevType"].map(ROLE_MAP)
-    blocks = [(ALL_COUNTRIES, d)] + [(short, d[d.Country == full]) for full, short in COUNTRIES.items()]
     rows = []
-    for c_i, (country, block) in enumerate(blocks):
+    for c_i, country, block in scopes(d):
         for r_i, role in enumerate(ROLE_MAP.values()):
             sub = block[block.role == role]
             for b_i, (_, _, lab) in enumerate(BANDS):
@@ -110,13 +121,12 @@ def pay():
     d = d.dropna(subset=["exp", "ConvertedCompYearly"])
     d = d[d.ConvertedCompYearly > 0]
     rows = []
-    for full in ["United States of America", "Canada"]:
-        c = d[d.Country == full]
+    for c_i, country, c in list(scopes(d))[1:]:          # countries only: USD pay is not comparable across countries
         for i, (lo, hi, lab) in enumerate(PAY_BANDS):
             v = c[(c.exp > lo) & (c.exp <= hi)]["ConvertedCompYearly"]
             q1, med, q3 = np.percentile(v, [25, 50, 75]) if len(v) else (np.nan,) * 3
-            rows.append(dict(country=COUNTRIES[full], band=lab, band_order=i, n=len(v), q1=q1, median=med, q3=q3,
-                             displayed=len(v) >= MIN_N))
+            rows.append(dict(country=country, country_order=c_i, band=lab, band_order=i, n=len(v), q1=q1, median=med,
+                             q3=q3, displayed=len(v) >= MIN_N))
     df = pd.DataFrame(rows)
     df.to_csv(OUT / "pay_by_experience_2025.csv", index=False)
     return df
@@ -128,13 +138,16 @@ LANGS = ["Python", "SQL", "HTML/CSS", "JavaScript", "TypeScript", "Rust", "Bash/
 
 def languages():
     """Both percentages use the same people: respondents who answered both language questions."""
-    d = load(YEAR, ["LanguageHaveWorkedWith", "LanguageWantToWorkWith"])
-    base = d[d.LanguageHaveWorkedWith.notna() & d.LanguageWantToWorkWith.notna()]
-    used = split_multi(base.LanguageHaveWorkedWith).explode().value_counts()
-    want = split_multi(base.LanguageWantToWorkWith).explode().value_counts()
-    rows = [dict(language=l.replace(" (all shells)", ""), used_n=int(used.get(l, 0)), want_n=int(want.get(l, 0)),
-                 used_pct=100 * used.get(l, 0) / len(base), want_pct=100 * want.get(l, 0) / len(base),
-                 denominator_n=len(base)) for l in LANGS]
+    d = load(YEAR, ["LanguageHaveWorkedWith", "LanguageWantToWorkWith", "Country"])
+    both = d[d.LanguageHaveWorkedWith.notna() & d.LanguageWantToWorkWith.notna()]
+    rows = []
+    for c_i, country, base in scopes(both):
+        used = split_multi(base.LanguageHaveWorkedWith).explode().value_counts()
+        want = split_multi(base.LanguageWantToWorkWith).explode().value_counts()
+        rows += [dict(country=country, country_order=c_i, language=l.replace(" (all shells)", ""),
+                      used_n=int(used.get(l, 0)), want_n=int(want.get(l, 0)),
+                      used_pct=100 * used.get(l, 0) / len(base), want_pct=100 * want.get(l, 0) / len(base),
+                      denominator_n=len(base)) for l in LANGS]
     df = pd.DataFrame(rows)
     df.to_csv(OUT / "languages_2025.csv", index=False)
     return df
@@ -148,29 +161,38 @@ def ai_trends():
     rows = []
     for year in TREND_YEARS:
         f = TRUST_FIELD[year]
-        d = load(year, ["AISelect", f])
-        ans = d[d.AISelect.notna()]
-        users = ans[ans.AISelect.str.startswith("Yes")]
-        t = users[f].dropna()
-        trust = t.isin(["Somewhat trust", "Highly trust"]).sum()
-        rows.append(dict(year=year, respondents_n=len(d), use_answered_n=len(ans), users_n=len(users),
-                         adoption_pct=100 * len(users) / len(ans), trust_answered_n=len(t),
-                         trust_pct=100 * trust / len(t), trust_field=f))
-    df = pd.DataFrame(rows)
+        for c_i, country, d in scopes(load(year, ["AISelect", f, "Country"])):
+            ans = d[d.AISelect.notna()]
+            users = ans[ans.AISelect.str.startswith("Yes")]
+            t = users[f].dropna()
+            trust = t.isin(["Somewhat trust", "Highly trust"]).sum()
+            rows.append(dict(country=country, country_order=c_i, year=year, respondents_n=len(d),
+                             use_answered_n=len(ans), users_n=len(users), adoption_pct=100 * len(users) / len(ans),
+                             trust_answered_n=len(t), trust_pct=100 * trust / len(t), trust_field=f))
+    df = pd.DataFrame(rows).sort_values(["country_order", "year"])
     df.to_csv(OUT / "ai_trends.csv", index=False)
     return df
 
 
 # ---------------------------------------------------------------- 6. AI use by experience (2025)
 def ai_by_experience():
-    d = load(YEAR, ["MainBranch", "WorkExp", "AISelect"])
+    """AI use, 1-5 vs 6+ years of work. gap_* is the difference (1-5 minus 6+) in points with a 95% interval
+    (difference of two independent proportions, normal approximation); the page only says one group uses AI
+    more when the interval does not include zero."""
+    d = load(YEAR, ["MainBranch", "WorkExp", "AISelect", "Country"])
     d = d[(d.MainBranch == PRO) & d.AISelect.notna()].copy()
     d["exp"] = work_years(d["WorkExp"])
     d = d.dropna(subset=["exp"])
     rows = []
-    for lab, m in [("1–5 years", d.exp <= 5), ("6+ years", d.exp > 5)]:
-        s = d[m]
-        rows.append(dict(group=lab, n=len(s), use_pct=100 * s.AISelect.str.startswith("Yes").mean()))
+    for c_i, country, s in scopes(d):
+        groups = [(lab, s[m]) for lab, m in [("1–5 years", s.exp <= 5), ("6+ years", s.exp > 5)]]
+        p = [g.AISelect.str.startswith("Yes").mean() for _, g in groups]
+        n = [len(g) for _, g in groups]
+        gap = 100 * (p[0] - p[1])
+        half = 100 * Z95 * np.sqrt(p[0] * (1 - p[0]) / n[0] + p[1] * (1 - p[1]) / n[1])
+        for (lab, _), n_i, p_i in zip(groups, n, p):
+            rows.append(dict(country=country, country_order=c_i, group=lab, n=n_i, use_pct=100 * p_i,
+                             gap_pts=gap, gap_lo=gap - half, gap_hi=gap + half))
     df = pd.DataFrame(rows)
     df.to_csv(OUT / "ai_use_by_experience_2025.csv", index=False)
     return df
@@ -213,51 +235,71 @@ def languages_by_experience():
     return df
 
 
-# ---------------------------------------------------------------- 9. story cards: six real respondents (2025)
+# ---------------------------------------------------------------- 9. story cards: real respondents (2025)
 SCHOOL = "School (i.e., University, College, etc)"
 COURSES = "Online Courses or Certification (includes all media types)"
 BOOKS = "Books / Physical media"
 VIDEOS = "Videos (not associated with specific online course or certification)"
-# Each card is the lowest ResponseId that fits its rule. Only the name is added by us.
-#   exp  = WorkExp range, inclusive (None = not required)
-#   edu  = start of the EdLevel answer (None = any)
-#   learn = a learning source the respondent selected for the past year; it is the one shown on the card
-STORY_CARDS = [
-    dict(name="Maya", role="Developer, front-end", country="India", exp=(3, 5), edu="Bachelor", learn=COURSES, main=None),
-    dict(name="Sam", role="Developer, back-end", country="Germany", exp=(6, 10), edu="Master", learn=SCHOOL, main=None),
-    dict(name="Priya", role="Architect, software or solutions", country="United States of America", exp=(21, 30), edu="Master", learn=BOOKS, main=None),
-    dict(name="Alex", role="Developer, full-stack", country="Canada", exp=(1, 2), edu="Bachelor", learn=SCHOOL, main=PRO),
-    dict(name="Jordan", role="Developer, desktop or enterprise applications", country="United Kingdom of Great Britain and Northern Ireland", exp=(11, 15), edu="Bachelor", learn=VIDEOS, main=None),
-    dict(name="Lee", role="Student", country="Canada", exp=None, edu=None, learn=SCHOOL, main=None),
-]
+LEARN_ORDER = [SCHOOL, COURSES, BOOKS, VIDEOS]   # the card shows the first of these the person selected
 CARD_FIELDS = ["DevType", "YearsCode", "LearnCode", "LanguageHaveWorkedWith", "EdLevel", "Country"]
+# Alex, the story's main person, is always the centre card (slot 3): the lowest ResponseId that fits this rule.
+ALEX = dict(name="Alex", role="Developer, full-stack", country="Canada", exp=(1, 2), edu="Bachelor", learn=SCHOOL)
+# The other five cards are drawn on the page from a pool: one slot per role, in fan order.
+POOL_SLOTS = {0: "Developer, front-end", 1: "Developer, back-end", 2: "Architect, software or solutions",
+              4: "Developer, desktop or enterprise applications", 5: "Student"}
+POOL_PER_CELL = 4      # lowest ResponseIds per role x country: 5 roles x 5 countries x 4 = 100 people
+# Names added for the story (nothing else is added). Short, so they fit the layout; not matched to countries.
+POOL_NAMES = [
+    "Maya", "Sam", "Priya", "Jordan", "Lee", "Noor", "Kai", "Ravi", "Lena", "Omar",
+    "Mei", "Tomas", "Ines", "Arjun", "Sofia", "Yuki", "Leo", "Amara", "Felix", "Hana",
+    "Diego", "Zara", "Ivan", "Nia", "Theo", "Anya", "Malik", "Elena", "Kofi", "Lina",
+    "Mateo", "Asha", "Jonas", "Rosa", "Hugo", "Sana", "Ben", "Iris", "Raj", "Clara",
+    "Emil", "Dana", "Tariq", "Nora", "Luca", "Mina", "Erik", "Aisha", "Paulo", "Ada",
+    "Karim", "Lia", "Oscar", "Riya", "Finn", "Esme", "Jae", "Talia", "Nikhil", "Greta",
+    "Ali", "June", "Marco", "Selin", "Rohan", "Ella", "Dev", "Aiko", "Pablo", "Vera",
+    "Kiran", "Maeve", "Ilya", "Rana", "Jamal", "Lucia", "Tom", "Freya", "Ahmed", "Ana",
+    "Nils", "Meera", "Cole", "Yara", "Mario", "Hiro", "Leila", "Owen", "Sara", "Bilal",
+    "Rhea", "Kamal", "Ruth", "Anil", "Elif", "Pedro", "Lotte", "Sunil", "Ivy", "Gabe",
+]
+assert len(set(POOL_NAMES)) == len(POOL_NAMES) == 100 and max(map(len, POOL_NAMES)) <= 6 and "Alex" not in POOL_NAMES
 
 
 def story_cards():
+    """Alex (fixed) plus a pool of 100 real respondents for the five other cards. For each pool role and each
+    country in COUNTRIES, the POOL_PER_CELL lowest ResponseIds that have all six card fields, selected at least
+    one of the four learning sources, and (developer roles) are developers by profession with a WorkExp.
+    Nobody is picked by hand; the page draws one per slot."""
     d = load(YEAR, ["ResponseId", "MainBranch", "WorkExp"] + CARD_FIELDS)
     d["exp"] = work_years(d["WorkExp"])
-    complete = d.dropna(subset=CARD_FIELDS)
-    rows = []
-    for i, c in enumerate(STORY_CARDS):
-        m = (complete.DevType == c["role"]) & (complete.Country == c["country"])
-        m &= complete.LearnCode.str.split(";").apply(lambda picks: c["learn"] in picks)
-        if c["exp"]:
-            m &= complete.exp.between(*c["exp"])
-        if c["edu"]:
-            m &= complete.EdLevel.str.startswith(c["edu"])
-        if c["main"]:
-            m &= complete.MainBranch == c["main"]
-        found = complete[m].sort_values("ResponseId")
-        r = found.iloc[0]
+    complete = d.dropna(subset=CARD_FIELDS).sort_values("ResponseId")
+    picks = complete.LearnCode.str.split(";")
+
+    def card(r, slot, name, pool, learn, candidates_n):
         has_exp = not pd.isna(r.exp)
-        rows.append(dict(card_order=i, name=c["name"], response_id=int(r.ResponseId), candidates_n=len(found),
-                         main_branch=r.MainBranch, dev_type=r.DevType,
-                         work_exp=int(r.exp) if has_exp else "", years_code=int(float(r.YearsCode)),
-                         learn_featured=c["learn"], learn_selected_n=len(r.LearnCode.split(";")),
-                         languages=r.LanguageHaveWorkedWith, ed_level=r.EdLevel, country=r.Country,
-                         # where this person sits in the heatmap and the pay chart (same bands as those tables)
-                         heat_role=ROLE_MAP.get(r.DevType, ""), heat_band=band_of(r.exp) if has_exp else "",
-                         pay_band=next((lab for lo, hi, lab in PAY_BANDS if lo < r.exp <= hi), "") if has_exp else ""))
+        return dict(slot=slot, pool=pool, name=name, response_id=int(r.ResponseId), candidates_n=candidates_n,
+                    main_branch=r.MainBranch, dev_type=r.DevType,
+                    work_exp=int(r.exp) if has_exp else "", years_code=int(float(r.YearsCode)),
+                    learn_featured=learn, learn_selected_n=len(r.LearnCode.split(";")),
+                    languages=r.LanguageHaveWorkedWith, ed_level=r.EdLevel, country=r.Country,
+                    # where this person sits in the heatmap and the pay chart (same bands as those tables)
+                    heat_role=ROLE_MAP.get(r.DevType, ""), heat_band=band_of(r.exp) if has_exp else "",
+                    pay_band=next((lab for lo, hi, lab in PAY_BANDS if lo < r.exp <= hi), "") if has_exp else "")
+
+    m = ((complete.DevType == ALEX["role"]) & (complete.Country == ALEX["country"]) & (complete.MainBranch == PRO)
+         & picks.apply(lambda p: ALEX["learn"] in p) & complete.exp.between(*ALEX["exp"])
+         & complete.EdLevel.str.startswith(ALEX["edu"]))
+    rows = [card(complete[m].iloc[0], 3, ALEX["name"], 0, ALEX["learn"], int(m.sum()))]
+
+    learnt = picks.apply(lambda p: next((s for s in LEARN_ORDER if s in p), None))
+    names = iter(POOL_NAMES)                     # each name used once
+    for slot, role in POOL_SLOTS.items():
+        m = (complete.DevType == role) & learnt.notna()
+        if role != "Student":
+            m &= (complete.MainBranch == PRO) & complete.exp.notna()
+        for full in COUNTRIES:
+            found = complete[m & (complete.Country == full)]
+            for _, r in found.head(POOL_PER_CELL).iterrows():
+                rows.append(card(r, slot, next(names), 1, learnt[r.name], len(found)))
     df = pd.DataFrame(rows)
     df.to_csv(OUT / "story_cards_2025.csv", index=False)
     return df
