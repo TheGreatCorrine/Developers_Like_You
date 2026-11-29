@@ -339,7 +339,8 @@ body.pal #palBack,body.pal #pal{display:block}
   <div class="h2 serif" data-t="48.25">Where do developers actually work?</div>
   <div class="sub" data-t="48.65"><span class="scope" data-scope="bars"></span> · SHARE OF RESPONDENTS WHO REPORTED A ROLE</div>
   <div id="bars"></div>
-  <div class="abs" data-t="50.6" style="left:450px;top:703px;font-size:21px;line-height:28px;color:#6b6e78">The other <span id="otherPct"></span> are spread across many smaller roles.</div>
+  <div class="abs" data-t="50.6" style="left:450px;top:732px;font-size:21px;line-height:28px;color:#6b6e78">The other <span id="otherPct"></span> are spread across many smaller roles.</div>
+  <div id="brole" class="abs" style="left:1450px;top:330px;width:326px;font-size:22px;line-height:32px;color:#4a4f5c"></div>
   <div class="abs serif" data-t="53.45" style="left:144px;top:806px;font-size:42px;line-height:52px;font-weight:600;white-space:nowrap">Full-stack is the most common reported role. But are roles distributed<br>differently across <span style="color:var(--orange)">career stages</span>?</div>
   <div class="abs arrow" data-t="56.15" style="left:144px;top:960px">→ Compare roles with experience.</div>
 </div>
@@ -352,6 +353,9 @@ body.pal #palBack,body.pal #pal{display:block}
   <div id="heat"></div>
   <div id="cap1" class="abs" style="left:144px;top:891px;font-size:24px;line-height:30px;color:#4a4f5c;white-space:nowrap"></div>
   <div id="cap2" class="abs" style="left:144px;top:891px;font-size:24px;line-height:30px;color:#4a4f5c;white-space:nowrap"></div>
+  <div id="cap3" class="abs" style="left:144px;top:852px;width:1630px;display:flex;align-items:center;gap:30px">
+    <div id="c3big" class="serif" style="font-size:88px;line-height:96px;color:var(--orange);font-weight:500;white-space:nowrap"></div>
+    <div id="c3txt" style="font-size:24px;line-height:34px;color:#4a4f5c;max-width:1100px"></div></div>
   <div class="abs arrow" data-t="74.0" style="left:144px;top:977px">→ What does gaining experience bring?</div>
 </div>
 
@@ -689,40 +693,69 @@ $('crowdN').textContent = nf(DATA.respondents);
 
 /* ================= S6 BARS ================= */
 const bars = $('bars');
-const bdef = [['Full-stack', 'fs', 347], ['Back-end', 'be', 473], ['Student', 'st', 599]];
+/* six roles: the three most common, plus the rest of the five roles a reader can pick in the survey, so every
+   reader (and every person they explore) has a bar. Sorted by share in the scope on screen; rows slide when it changes. */
+const BROLES = [['Full-stack', 'Developer, full-stack', 'full-stack developers'], ['Back-end', 'Developer, back-end', 'back-end developers'], ['Student', 'Student', 'students'],
+  ['Front-end', 'Developer, front-end', 'front-end developers'], ['Architect', 'Architect, software or solutions', 'architects'],
+  ['Enterprise / desktop', 'Developer, desktop or enterprise applications', 'enterprise / desktop developers']];
+const bval = (s, dv) => dv === 'Developer, full-stack' ? s.bars.fs : dv === 'Developer, back-end' ? s.bars.be : dv === 'Student' ? s.bars.st
+  : s.bars.roles[DATA.heatRoles.findIndex(r => HEAT_DEVTYPE[r] === dv)];
+const BY0 = 318, BDY = 76, BTW = 800;          // first bar's centre, row step, track width
+const bdef = BROLES.map(([lab, dv], i) => [lab, dv, BY0 + i * BDY]);
+const brow = new Map();                         // role -> row, by share in the current scope
 const BMAX = d3.max([...SCOPES.values()], s => s.bars.fs) * 1.017;     // one axis for every scope
 const B = bdef.map(([lab, key, y], i) => {
-  const L = el(`<div class="abs" style="left:145px;top:${y - 15}px;font-size:24px;line-height:30px;color:var(--navy)">${lab}</div>`, bars);
-  const tr = el(`<div class="abs" style="left:450px;top:${y - 29}px;width:906px;height:60px;background:#eaeef2;border-radius:4px"></div>`, bars);
-  const br = el(`<div class="abs" style="left:450px;top:${y - 29}px;height:60px;width:0;background:${i ? 'var(--navy)' : 'var(--orange)'};border-radius:4px"></div>`, bars);
-  const nv = el(`<div class="abs serif" style="top:${y - 24}px;font-size:37px;line-height:48px">0%</div>`, bars);
-  return { L, tr, br, nv, key, i };
+  const L = el(`<div class="abs" style="left:145px;top:${y - 15}px;font-size:24px;line-height:30px;color:var(--navy);white-space:nowrap">${lab}</div>`, bars);
+  const tr = el(`<div class="abs" style="left:450px;top:${y - 24}px;width:${BTW}px;height:48px;background:#eaeef2;border-radius:4px"></div>`, bars);
+  const br = el(`<div class="abs" style="left:450px;top:${y - 24}px;height:48px;width:0;background:var(--navy);border-radius:4px"></div>`, bars);
+  const nv = el(`<div class="abs serif" style="top:${y - 20}px;font-size:32px;line-height:40px">0%</div>`, bars);
+  [L, tr, br, nv].forEach(e => { e.style.transition = 'top .45s cubic-bezier(.4,0,.2,1)'; });
+  return { L, tr, br, nv, key, i, y };
 });
-function scopeS6(s) { $('otherPct').textContent = '~' + Math.round(s.bars.other) + '%'; }
+function orderBars(s) {
+  BROLES.map(r => r[1]).sort((a, b) => bval(s, b) - bval(s, a)).forEach((dv, row) => brow.set(dv, row));
+  B.forEach(b => { const y = BY0 + brow.get(b.key) * BDY, dy = y - b.y; b.y = y;
+    [b.L, b.tr, b.br, b.nv].forEach(e => { e.style.top = (parseFloat(e.style.top) + dy) + 'px'; }); });
+}
+const headDev = () => { const h = head(); return h.you ? HEAT_DEVTYPE[HR[mine.r]] : h.devType; };
+function scopeS6(s) { orderBars(s); $('otherPct').textContent = '~' + Math.round(100 - d3.sum(BROLES, r => bval(s, r[1]))) + '%'; }
 const bRing = el(`<div class="abs" style="left:1298px;top:338px;width:21px;height:21px;border-radius:50%;border:2.5px solid #fff"></div>`, bars);
 const bTag = el(`<div class="tag" style="left:1281px;top:273px"><span class="hn">you</span></div>`, bars);
+const brole = $('brole');
+const RANK6 = ['', 'most common', '2nd most common', '3rd most common', '4th most common', '5th most common', 'least common'];
 function s6(t) {
   const out = eo(P(t, 60.15, .55));
   B.forEach(b => {
     fade(b.L, t, 48.85 + b.i * .15, .5); fade(b.tr, t, 48.85 + b.i * .15, .5);
     const k = eo(P(t, 49.6 + b.i * .34, 1.25)) * (1 - out);
-    const v = V.bars[b.key];
-    const w = v / BMAX * 906 * k;
+    const v = bval(V, b.key);
+    const w = v / BMAX * BTW * k;
     b.br.style.width = w + 'px';
     b.br.style.opacity = P(t, 49.5 + b.i * .34, .1);
     b.nv.style.left = (450 + Math.max(w, 0) + 21) + 'px';
     const val = v * k;
     b.nv.textContent = val.toFixed(1) + '%';
     b.nv.style.opacity = P(t, 49.5 + b.i * .34, .3) * (k < .05 ? .4 : 1);
-    b.br.style.background = b.i === head().bar ? 'var(--orange)' : 'var(--navy)';
+    b.br.style.background = b.key === headDev() ? 'var(--orange)' : 'var(--navy)';
   });
-  const pb = head().bar;
+  const pb = B.findIndex(b => b.key === headDev());
   if (pb >= 0) {
-    const bx = ez('bx', 450 + V.bars[B[pb].key] / BMAX * 906 - 33), by = ez('by', bdef[pb][2]);
+    const bx = ez('bx', 450 + bval(V, B[pb].key) / BMAX * BTW - 33), by = ez('by', B[pb].y);     // #20's six-bar geometry; glides after an edit (#17)
     bRing.style.left = (bx - 10.5) + 'px'; bRing.style.top = (by - 9) + 'px'; bRing.style.display = 'block';
-    bTag.style.left = (bx - 27) + 'px'; bTag.style.top = (by - 74) + 'px';
+    bTag.style.left = (bx + 33 + 21 + B[pb].nv.offsetWidth + 14) + 'px'; bTag.style.top = (by - 15) + 'px';     // right of the value
   } else { bRing.style.display = 'none'; bTag.style.left = '1050px'; bTag.style.top = '700px'; }
   fade(bRing, t, 50.7, .4); fade(bTag, t, 50.7, .4, 8);
+  // beside the bars: HEAD's role, its share and rank (was the first page of "Your turn")
+  if (pb >= 0) {
+    const v = bval(V, B[pb].key), rank = 1 + B.filter(b => bval(V, b.key) > v).length, h = head();
+    const key = [country, B[pb].key, h.name].join('|');
+    if (brole.dataset.k !== key) {
+      brole.dataset.k = key;
+      brole.innerHTML = `<div class="serif" style="font-size:30px;line-height:38px;color:var(--navy)"><span style="color:var(--orange)">${v.toFixed(1)}%</span> of respondents${whereIn()} who reported a role are ${BROLES[pb][2]}.</div>`
+        + `<div style="margin-top:12px">The ${RANK6[rank]} of these six roles.</div>`;
+    }
+    fade(brole, t, 51.4, .5, 10);
+  } else brole.style.opacity = 0;
 }
 
 /* ================= S7 HEATMAP ================= */
@@ -763,6 +796,7 @@ const G1 = heatGrid(heat), hl = G1.rows, cells = G1.cells, hcl = G1.cols, hax = 
 const archRow = HR.indexOf('Architect');
 let archPeak = 0;             // band where architects peak in the selected scope
 const box1 = el(`<div class="box" style="left:${hx(HC[0]) - 7}px;top:${hy(HR[0]) - 6}px;width:${hx.bandwidth() + 14}px;height:${hy.range()[1] - hy.range()[0] + 6}px"></div>`, heat);
+const box3 = el(`<div class="box" style="width:${hx.bandwidth() + 12}px;height:${hy.bandwidth() + 12}px"></div>`, heat);   // third beat: your cell
 const box2 = el(`<div class="box" style="top:${hy('Architect') - 6}px;width:${hx.bandwidth() + 12}px;height:${hy.bandwidth() + 12}px"></div>`, heat);
 const hRing = el(`<div class="abs" style="left:553px;top:307px;width:22px;height:22px;border-radius:50%;border:2.5px solid #fff"></div>`, heat);
 const hRingDot = el(`<div class="abs" style="left:553px;top:307px;width:22px;height:22px;border-radius:50%;background:#e07a2a;border:2.5px solid #fff;opacity:0"></div>`, heat);
@@ -784,6 +818,7 @@ function s7(t) {
   hcl.forEach((e, j) => fade(e, t, 62.1 + j * .2, .5)); fade(hax, t, 63.0, .5);
   const ph1 = eo(P(t, 65.45, .45)) * (1 - eo(P(t, 69.4, .45)));
   const ph2 = eo(P(t, 69.4, .45)) * (1 - eo(P(t, 73.45, .45)));
+  const hh = head().heat, ph3 = hh ? eo(P(t, 73.6, .45)) : 0;          // third beat: where HEAD stands (was "Your peers")
   cells.forEach(o => {
     const st = 62.0 + o.j * .17 + o.i * .03;
     const k = eo(P(t, st, .5));
@@ -792,10 +827,12 @@ function s7(t) {
     let dim = 1;
     if (!(o.j === 0)) dim = Math.min(dim, 1 - .74 * ph1);
     if (!(o.i === archRow && o.j === archPeak)) dim = Math.min(dim, 1 - .74 * ph2);
+    if (!(hh && o.i === hh[0] && o.j === hh[1])) dim = Math.min(dim, 1 - .74 * ph3);
     o.c.style.opacity = k * dim * (shown ? 1 : .35);
     o.c.style.transform = `scale(${lerp(.92, 1, k)})`;
   });
-  op(box1, ph1); op(box2, ph2);
+  op(box1, ph1); op(box2, ph2); op(box3, ph3);
+  if (hh) { box3.style.left = (hx(HC[hh[1]]) - 6) + 'px'; box3.style.top = (hy(HR[hh[0]]) - 6) + 'px'; }
   const hc = head().heat;
   if (hc) {
     const x0 = ez('hx', hx(HC[hc[1]])), y0 = ez('hy', hy(HR[hc[0]]));
@@ -807,7 +844,19 @@ function s7(t) {
   } else { [hRing, hRingDot, hTag].forEach(e => { e.style.display = 'none'; }); }
   cap1.style.opacity = eo(P(t, 65.7, .5)) * (1 - P(t, 69.3, .4));
   cap2.style.opacity = eo(P(t, 69.75, .5)) * (1 - P(t, 73.35, .4));
+  if (hh) {
+    const key = [country, hh[0], hh[1]].join('|');
+    if (cap3.dataset.k !== key) {
+      cap3.dataset.k = key;
+      const shown = V.heat.shown[hh[0]];
+      c3big.textContent = shown ? Math.round(S1.heat.pct[hh[0]][hh[1]]) + '%' : '';
+      c3txt.textContent = descFor(hh[0], hh[1]);
+    }
+  }
+  cap3.style.opacity = eo(P(t, 73.85, .5));
+  cap3.style.transform = `translateY(${(1 - eo(P(t, 73.85, .5))) * 12}px)`;
 }
+const cap3 = $('cap3'), c3big = $('c3big'), c3txt = $('c3txt');
 
 /* ================= S8 PAY ================= */
 const ps = $('paysvg');
@@ -1078,6 +1127,18 @@ function invE(y) { let lo = 0, hi = 1; for (let n = 0; n < 30; n++) { const m = 
 /* ================= THE READER =================
    Nouns for the five heatmap roles (hover cards, the log, the edit panel) and the branches the reader has open. */
 const NOUN = ['full-stack developers', 'back-end developers', 'front-end developers', 'architects', 'enterprise / desktop developers'];
+// the scope as words, and the sentence under a heatmap cell (chapter 2's last beat; formerly "Your peers, by experience")
+const whereIn = () => country === ALL ? '' : ' in ' + (/^United/.test(country) ? 'the ' : '') + country;
+function descFor(r, c) {                     // the location is the story-wide country setting
+  const blk = S1.heat, n = blk.n[r], row = blk.pct[r].map(Math.round);
+  const where = whereIn();
+  if (!blk.shown[r]) return `Only ${nf(n)} ${NOUN[r]}${where} answered, too few to show a share.`;
+  const v = row[c];
+  const span = c === 0 ? 'are in their first 1–5 years' : c === 7 ? 'have 50+ years of professional experience' : `have ${HC[c]} years of professional experience`;
+  const fixed = country === ALL ? { '0,0': 'Plenty of peers start here.', '2,0': 'The most early-career role.', '3,0': 'A role most people grow into later.' }[r + ',' + c] : null;
+  const tail = fixed || (v === Math.max(...row) ? 'The most common stage for this role.' : v >= 15 ? 'A common stage for this role.' : v >= 5 ? 'A smaller group of peers.' : 'Very few peers are at this stage.');
+  return `of ${NOUN[r]}${where} ${span}. ${tail} Based on ${nf(n)} survey answers.`;
+}
 let explored = [], headOn = -1;   // branches opened with "+" ({p: persona, fork: commit index}, three at most); HEAD: -1 = you
 
 
@@ -1367,7 +1428,7 @@ function youOn(m, id, sc) {                  // the reader's number on the chart
 let edBase = null, edChap = -1, edMoved = false;
 // where the panel sits: top right by default; bottom right where the reader's marker can reach the top right
 const ED_S = .84;                            // the panel's scale (as #content's): its size on the stage is offsetWidth/Height × ED_S
-const ED_AT = { s8: [1540, 600], s10: [1540, 600], s11: [1540, 600], s13: [1540, 600] };
+const ED_AT = { s6: [1540, 600], s8: [1540, 600], s10: [1540, 600], s11: [1540, 600], s13: [1540, 600] };   // s6: below the role line beside the bars
 function edPlace() {
   if (edMoved) return;                       // the reader moved it: it stays there
   const [l, t] = ED_AT[COMMITS[commitAt(cur)].id] || [1540, 250];
