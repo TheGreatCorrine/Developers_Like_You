@@ -1273,6 +1273,9 @@ function railRender(t) {
   const f = b === a ? 0 : cl((t - a.t) / (b.t - a.t));
   const y = lerp(ry(i), ry(Math.min(i + 1, COMMITS.length - 1)), eio(f));
   const hX = headOn < 0 ? RX : lerp(RX, LX(headOn), laneK(headOn, y));   // on an explored branch HEAD rides its lane
+  const pk = (performance.now() - pulseAt) / 450;                    // the page has settled on a rest: HEAD clicks into its tick
+  headPulse.setAttribute('cx', hX); headPulse.setAttribute('cy', y); headPulse.setAttribute('r', 8 + 14 * eo(cl(pk))); headPulse.setAttribute('opacity', pk < 1 ? .6 * (1 - pk) : 0);
+  if (snapT !== null && Math.abs(t + .15 - snapT) < .02) { pulseAt = performance.now(); snapT = null; }
   headDot.setAttribute('cy', y); headDot.setAttribute('cx', hX); headTxt.setAttribute('y', y + 4.5); headTxt.setAttribute('x', hX + 16);
   railDone.setAttribute('y2', y);
   nodes.forEach((n, j) => { n.dot.setAttribute('fill', j <= i ? '#1f2328' : '#fff'); n.lab.setAttribute('class', 'lab' + (j === i ? ' on' : j < i ? ' done' : '')); });
@@ -1749,7 +1752,7 @@ window.__seek = tm => window.scrollTo(0, scrollAtTime(tm));       // for checkin
    still get less scroll distance than passages where things move. */
 const INTRO = 0;                   // nothing plays on its own: time starts at 0 and only scrolling advances it
 const PX_PER_SEC = 130;            // scroll pixels for one second of animated time
-const HOLDS = [[2.8, 7.6, .04], [10.4, 24.2, .06], [27.3, 30.4, .04], [35.5, 38.5], [42, 47], [54, 56], [56.6, 60], [66.2, 69.4], [70.4, 73.4], [74.6, 76], [85.6, 86.4], [87.2, 89.5], [90, 91.8], [98, 99.4], [100.4, 102.2], [103.2, 105.2], [106.2, 106.8], [119, 120.2], [120.8, 122], [132.4, 136], [142.5, 145.4], [152.4, 155.4], [159.5, 163]];
+const HOLDS = [[2.8, 7.6, .04], [10.4, 24.2, .06], [27.3, 30.4, .04], [35.5, 38.5], [42, 47], [54, 56], [56.6, 60], [66.2, 69.4], [70.4, 73.4], [74.6, 76], [85.6, 86.4], [87.2, 89.5], [90, 91.8], [98, 99.4], [100.4, 102.2], [103.2, 105.2], [106.2, 106.8], [119, 120.2], [120.8, 122], [132.4, 136], [142.5, 145.4], [152.4, 155.4], [161.3, 163]];   // the ending rests once its credits have faded in (160.5 + .6, plus the 0.15 s render offset)
 const HOLD_W = .35;
 const STEP = .05, N = Math.round((END - INTRO) / STEP);
 const cum = new Float64Array(N + 1);
@@ -1773,9 +1776,38 @@ function scrollAtTime(tm) {
   return cum[i] + (x - i) * (cum[i + 1] - cum[i]);
 }
 addEventListener('scroll', () => { if (!surveyed && still === null && scrollY > scrollAtTime(GATE) + 2) scrollTo(0, scrollAtTime(GATE)); }, { passive: true });
+/* ---------- snapping ----------
+   The story rests on its composed frames (HOLDS: everything drawn, nothing moving). When the reader stops
+   scrolling in between, the page goes on to the next rest in the direction they were scrolling, so no chart is
+   left half drawn or half way into the next page. A new wheel or touch cancels it. The rail marks every rest
+   with a small tick, and HEAD clicks into it when the page settles. */
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const railY = t => { let i = 0; while (i < COMMITS.length - 1 && t >= COMMITS[i + 1].t) i++; const j = Math.min(i + 1, COMMITS.length - 1), a = COMMITS[i], b = COMMITS[j]; return lerp(ry(i), ry(j), eio(b === a ? 0 : cl((t - a.t) / (b.t - a.t)))); };
+HOLDS.forEach(([a]) => { const y = railY(a + .05); rail.insertBefore(sv('line', { x1: RX - 5, x2: RX + 5, y1: y, y2: y, stroke: '#c4cbd3', 'stroke-width': 1.5 }), railDone); });
+const headPulse = sv('circle', { cx: RX, r: 8, fill: 'none', stroke: '#d45d00', 'stroke-width': 2, opacity: 0 });
+headG.insertBefore(headPulse, headDot);
+let pulseAt = -1e9, snapT = null, snapTimer = 0, lastSY = scrollY, scrollDir = 1;
+function restFor(t, dir) {                   // the rest to settle on, or null when the page already rests
+  if (t <= GATE + .01 || t >= END - .01 || HOLDS.some(([a, b]) => t >= a - .03 && t <= b + .03)) return null;
+  if (dir > 0) { const h = HOLDS.find(([a]) => a > t); return h ? h[0] + .05 : null; }
+  for (let i = HOLDS.length - 1; i >= 0; i--) if (HOLDS[i][1] < t) return HOLDS[i][1] - .05;
+  return null;
+}
+function snapNow() {
+  if (still !== null || !surveyed || document.body.classList.contains('pal') || document.body.classList.contains('xp') || document.body.classList.contains('cfg')) return;
+  const to = restFor(timeAtScroll(scrollY), scrollDir);
+  if (to === null) return;
+  snapT = to;
+  window.scrollTo({ top: scrollAtTime(to), behavior: REDUCED ? 'auto' : 'smooth' });
+}
+addEventListener('scroll', () => {
+  const d = scrollY - lastSY; if (Math.abs(d) > .5) scrollDir = Math.sign(d); lastSY = scrollY;
+  clearTimeout(snapTimer); snapTimer = setTimeout(snapNow, 170);       // after the wheel, the trackpad's glide or a touch has stopped
+}, { passive: true });
 function uiTick() {
   let moving = false;
   locAnim += (locTarget - locAnim) * .12; if (Math.abs(locTarget - locAnim) < .02) locAnim = locTarget; else moving = true;
+  if (performance.now() < pulseAt + 460) moving = true;               // the HEAD detent pulse
   if (tk < 1) { tk = Math.min(1, (performance.now() - tStart) / TWEEN_MS); V = tk < 1 ? mixv(S0, S1, eio(tk)) : S1; moving = true; }
   return moving;
 }
