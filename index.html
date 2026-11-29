@@ -1858,13 +1858,14 @@ addEventListener('scroll', () => { if (!surveyed && still === null && scrollY > 
    - whatever moves plays at the tempo it was written for (TEMPO); the still stretches between cues pass quickly
      (DEAD); letting go while scrolling up rewinds the transition at REWIND;
    - a long jump flies through the chapters in between (warp: a touch of motion blur, HEAD trailing on the rail)
-     and slows down for the last transition, which plays at TEMPO;
+     and slows down for the last transition, which plays at SEEK_TEMPO;
    - the scroll bar follows the picture, and any wheel, touch, scrollbar drag or key hands control straight back
      to the reader, from the picture on screen.
    Before this, a stop half way through a transition was finished by a smooth scroll: 5–10 s of written motion
    in under a second. The rail marks every rest with a small tick, and HEAD clicks into it when the page settles. */
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TEMPO = 1, DEAD = 6, REWIND = 2;        // story seconds per second: written motion, still stretches, going back
+const SEEK_TEMPO = 1.5;                       // a jump's last transition: the reader asked to get somewhere, so a little brisker
 const B_ZONE = 60, TAU = .08;                 // braking (story s/s²) into slower stretches and the stop; picking up speed
 const railY = t => { let i = 0; while (i < COMMITS.length - 1 && t >= COMMITS[i + 1].t) i++; const j = Math.min(i + 1, COMMITS.length - 1), a = COMMITS[i], b = COMMITS[j]; return lerp(ry(i), ry(j), eio(b === a ? 0 : cl((t - a.t) / (b.t - a.t)))); };
 HOLDS.forEach(([a]) => { const y = railY(a + .05); rail.insertBefore(sv('line', { x1: RX - 5, x2: RX + 5, y1: y, y2: y, stroke: '#c4cbd3', 'stroke-width': 1.5 }), railDone); });
@@ -1925,10 +1926,10 @@ function play(to, kind) {                     // kind: 'snap' (let go), 'beat' (
   if (dir > 0) { lo = from; for (const [, b] of HOLDS) if (b < to - .06 && b > lo) lo = b; }
   else if (kind !== 'seek') { const h = HOLDS.find(([a]) => a > to + .06); hi = h ? Math.min(from, h[0]) : from; }
   const W = Math.max(.2, dir > 0 ? lo - from : from - hi), warp = Math.max(10, W / .9);
-  PB = { to, dir, lo, hi, warp, Bw: Math.max(B_ZONE, 2 * warp * warp / W), vel: dir * Math.max(0, dir * curVel) };
+  PB = { to, dir, lo, hi, warp, tempo: kind === 'seek' ? SEEK_TEMPO : TEMPO, Bw: Math.max(B_ZONE, 2 * warp * warp / W), vel: dir * Math.max(0, dir * curVel) };
 }
 function speedAt(p, x) {
-  if (p.hi > p.lo && x >= p.lo - 1e-6 && x <= p.hi + 1e-6) return (moves(x) ? TEMPO : DEAD) * (p.dir < 0 ? REWIND : 1);
+  if (p.hi > p.lo && x >= p.lo - 1e-6 && x <= p.hi + 1e-6) return (moves(x) ? p.tempo : DEAD) * (p.dir < 0 ? REWIND : 1);
   return moves(x) ? p.warp : 4 * p.warp;       // flying: a still stretch is not worth even the warp
 }
 function stepPlay(dt) {
