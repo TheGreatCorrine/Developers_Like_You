@@ -9,10 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* The story is a repository: Alex's career is a branch, each chapter a commit, the reader is HEAD.
+  /* The story is a repository: the reader's answers are the main line "you", each chapter a commit, the reader is HEAD.
      bg      #ffffff  a clean working tree (no cream: the page has no mood of its own)
      navy    #1f2328  text and neutral marks (the ink of a commit message)
-     orange  #d45d00  Alex / you: HEAD. The one colour from Prototype 1 that keeps its meaning
+     orange  #d45d00  HEAD (you, or a person you explore). The one colour from Prototype 1 that keeps its meaning
      blue    #0969da  what people do now: worked with, use AI, the heatmap's scale
      green   #1a7f37  + more people want it than use it (a diff's added line)
      red     #cf222e  - fewer people want it than use it (a diff's removed line)
@@ -107,7 +107,7 @@ body.xp #xpBack,body.xp #xpPop{display:block}
 .xcard .ph{width:46px;height:46px;border-radius:9px;background:#f6f8fa;border:1px solid #d0d7de;display:grid;place-items:center;margin:14px 0 12px}
 .xcard .nm{font:700 24px/30px var(--sans)}
 .xcard .ds{font:400 19px/27px var(--sans);color:#4a4f5c;margin-top:4px}
-.xcard .on{position:absolute;right:18px;bottom:16px;font:600 14px var(--mono);color:var(--orange)}
+.xcard .on{display:block;margin-top:8px;font:600 14px var(--mono);color:var(--orange)}
 #xpPop .foot{display:flex;justify-content:space-between;align-items:center;font:400 17px/24px var(--sans);color:var(--mute)}
 #xpPop .foot button{font:500 18px var(--sans);min-height:46px;padding:0 20px;border-radius:8px;border:1px solid var(--rule);background:#fff;color:var(--navy);cursor:pointer;margin-left:10px}
 #xpPop .full{display:none;margin:22px 0;padding:16px 20px;border-radius:10px;background:#fff8f2;border:1.5px solid rgba(212,93,0,.5);font:400 20px/30px var(--sans);color:#3d444d}
@@ -184,7 +184,7 @@ body.xp #xpBack,body.xp #xpPop{display:block}
 #cfgPop .cfgcard{box-shadow:0 24px 70px rgba(31,35,40,.35)}
 #cfgPop .cfgx{position:absolute;right:18px;top:16px}
 body.cfg #cfgBack,body.cfg #cfgPop{display:block}
-#blist{position:absolute;left:20px;top:82px;z-index:41;font:500 14px/22px var(--mono);opacity:0}
+#blist{position:absolute;left:20px;top:46px;z-index:41;font:500 14px/22px var(--mono);opacity:0}
 #blist button{display:block;border:0;background:none;padding:0 4px;margin:0;font:inherit;color:var(--mute);cursor:pointer;text-align:left;white-space:pre;border-radius:4px}
 #blist button:hover,#blist button:focus-visible{background:var(--tint);color:var(--navy);outline:none}
 #blist button.cur{color:var(--orange);font-weight:700}
@@ -874,7 +874,7 @@ function s8(t) {
     p.node.setAttribute('opacity', d[3] ? 1 : .35);
   });
   pClip.setAttribute('width', 1500 * eio(P(t, 81.85, .8)));
-  // Alex along median line
+  // HEAD along the median line
   const s0 = head().pay, s1e = s0 < pPeak ? pPeak : s0;
   const s = lerp(s0, s1e, eio(P(t, 82.75, 2.4 * Math.max(.4, (s1e - s0) / 4))));
   const last = PXL.length - 1, j = Math.min(last - 1, Math.floor(s)), f = s - j, j2 = Math.min(last, j + 1);
@@ -1134,7 +1134,7 @@ function s12b(t) {                           // page 2: your experience
 
 
 /* ================= THE REPOSITORY =================
-   Alex's career is a branch, each chapter a commit, the reader is HEAD. A short hash is derived from the
+   The reader's answers are the main line "you", each chapter a commit, the reader is HEAD. A short hash is derived from the
    chapter's message, so it is stable between visits. */
 const sha = msg => { let h = 2166136261; for (const c of msg) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).padStart(8, '0').slice(0, 7); };
 const COMMITS = [
@@ -1232,17 +1232,21 @@ RLB.forEach((e, i) => {
 // the ending: the story's own log, newest first, with the numbers of the scope on screen.
 // "you" is the main line from the first commit; each explored person is a side branch at the commit where they were opened.
 const glog = $('glog');
+// a person's line in the log uses that person's country, whatever scope the charts show at the time
+const whereOf = c => c === ALL ? '' : ' in ' + (/^United/.test(c) ? 'the ' : '') + c;
+const scopeOf = c => SCOPES.get(c) || SCOPES.get(ALL);
+const yearsOfWork = w => w === '' ? 'no years of work' : `${w} year${+w === 1 ? '' : 's'} of work`;
 function youLines() {
-  const v = S1, r = mine.r, c = mine.c, where = whereIn();
+  const v = scopeOf(mine.loc), r = mine.r, c = mine.c, where = whereOf(mine.loc);
   const lines = [`you: ${HR[r]} · ${HC[c]} years · ${mine.loc === ALL ? 'all respondents' : mine.loc}`];
   lines.push((v.heat.shown[r] ? `${Math.round(v.heat.pct[r][c])}% of ${NOUN[r]}${where} are at your stage; ` : '') + `${v.bars.roles[r].toFixed(1)}% of respondents${v.heat.shown[r] ? '' : where} are ${NOUN[r]}`);
   if (v.pay) { const ix = payBandsOf(c).filter(i => v.pay[i].shown); if (ix.length) lines.push(`median pay at ${ix.map(i => PXL[i]).join(' / ')} years${where}: ${ix.map(i => kfmt(v.pay[i].median / 1000)).join(' / ')}`); }
   return lines;
 }
 function branchLine(b) {                     // one explored person, with their number from the same tables
-  const p = b.p, v = S1, where = whereIn();
+  const p = b.p, v = scopeOf(p.country), where = whereOf(SCOPES.has(p.country) ? p.country : ALL);
   if (p.heat && v.heat.shown[p.heat[0]]) return `${HR[p.heat[0]]} · ${HC[p.heat[1]]} years · ${Math.round(v.heat.pct[p.heat[0]][p.heat[1]])}% of ${NOUN[p.heat[0]]}${where} are at that stage`;
-  return `${p.role} · ${p.work === '' ? 'no' : p.work} years of work · ${p.country}`;
+  return `${p.role} · ${yearsOfWork(p.work)} · ${p.country}`;
 }
 function glogLines() {
   const v = S1, pct = x => Math.round(x) + '%', place = country === ALL ? 'all respondents' : country;
@@ -1387,7 +1391,7 @@ function xpDraw() {
   xpGrid.innerHTML = DATA.drawPeople(xpSeed).map((p, i) => {
     const on = explored.some(b => b.p.id === p.id);
     return `<button type="button" class="xcard" data-i="${i}"${full && !on ? ' disabled' : ''}><div class="hd"><span>FILE</span><span>${p.id}</span></div><div class="ph">${identicon(p.id, 35)}</div>`
-      + `<div class="nm">${p.name}</div><div class="ds">${p.role}<br>${p.work === '' ? 'No' : p.work} years of work · ${p.country}</div>${on ? '<span class="on">on a branch</span>' : ''}</button>`;
+      + `<div class="nm">${p.name}</div><div class="ds">${p.role}<br>${p.work === '' ? 'No years of work' : yearsOfWork(p.work)} · ${p.country}</div>${on ? '<span class="on">on a branch</span>' : ''}</button>`;
   }).join('');
   const people = DATA.drawPeople(xpSeed);
   [...xpGrid.children].forEach((e, i) => e.addEventListener('click', () => explore(people[i])));
@@ -1719,7 +1723,7 @@ function frame() {
   if (cur !== last || dirty || ui) { render(cur); last = cur; dirty = false; }
   requestAnimationFrame(frame);
 }
-addEventListener('resize', sizeSpacer); sizeSpacer(); fit(); applyHead(true);
+addEventListener('resize', sizeSpacer); sizeSpacer(); fit(); setCountry(mine.loc, true); applyHead(true);     // scope lines from the default answers until the survey sets them
 const params = new URLSearchParams(location.search);
 const still = params.get('t');
 const askC = (params.get('country') || '').toLowerCase();      // e.g. ?t=88&country=India, for checking one scope
