@@ -1,6 +1,6 @@
 # Survey opening and "+ explore others"
 
-Branch: `feat/survey-opening`, built on `feat/git-story-polish`. Only the flow changes; colours, type, charts and the
+Branch: `feat/survey-opening`, built on `feat/git-story-polish`. (Later: "Your turn" was removed and the git config card became an edit panel available anywhere; see `ux-snap-edit.md`.) Only the flow changes; colours, type, charts and the
 git-repository framing stay as they were. No landscape.
 
 ## New opening (replaces inbox → pick a card → meet Alex → "every file is a person")

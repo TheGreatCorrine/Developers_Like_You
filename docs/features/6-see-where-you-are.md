@@ -3,6 +3,7 @@
 - Issue: [#6](https://github.com/TheGreatCorrine/Developers_Like_You/issues/6)
 - Branch: `feat/6-see-where-you-are`, on top of `feat/4-country-scope` (the pages follow the country switch from #4)
 - Status: implemented and checked locally; not pushed
+- Later: the section was removed in `docs/features/ux-snap-edit.md` (the survey opening shows "you" in every chapter)
 
 ## Goal
 

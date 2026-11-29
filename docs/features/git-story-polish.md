@@ -3,6 +3,7 @@
 - Issue: none yet (proposed in the pull request for this branch)
 - Branch: `feat/git-story-polish`, on `main` after #11; includes the work of #7, #8 and #9
 - Status: implemented and checked locally and on a preview; not merged
+- Later: "Your turn" and its fill-in card were replaced by an edit panel available anywhere (`docs/features/ux-snap-edit.md`)
 
 ## Goal
 
