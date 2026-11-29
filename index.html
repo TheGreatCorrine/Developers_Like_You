@@ -227,7 +227,8 @@ body.cfg #cfgPop{display:block;animation:edin .24s cubic-bezier(.2,.8,.2,1)}
 .tag{cursor:pointer}
 .tag:hover{filter:brightness(1.1)}
 .chap .ref{cursor:pointer}
-#blist .edit{display:inline-block;width:22px;height:22px;padding:0;margin-left:2px;text-align:center;color:var(--mute);font:500 15px/22px var(--sans)}
+#blist .edit{display:inline-block;width:22px;height:22px;padding:0;margin-left:2px;text-align:center;color:var(--mute);font:500 15px/22px var(--sans);transform:scaleX(-1)}   /* the pencil faces left, at you */
+#blist .edit.on{color:var(--orange);background:#fff1e5}   /* the edit panel is open: a second click closes it */
 /* heatmap legend, GitHub contribution style */
 .hleg{position:absolute;right:0;top:0;display:flex;align-items:center;gap:6px;letter-spacing:0;font-size:15px;color:#8a8d95}
 .hleg i{display:block;width:18px;height:18px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(31,35,40,.08)}
@@ -1404,8 +1405,10 @@ function openCfg() {
   closeXp(); hideCard(); edBase = { ...mine, sc: country }; edChap = -1;
   document.body.classList.add('cfg'); edSync(); $('edY').focus({ preventScroll: true }); keysUsed();
   if (edMoved) { cfgPop.style.left = cl(cfgPop.offsetLeft, 0, 1920 - cfgPop.offsetWidth * ED_S) + 'px'; cfgPop.style.top = cl(cfgPop.offsetTop, 0, 1072 - cfgPop.offsetHeight * ED_S) + 'px'; }
+  edPen();
 }
-function closeCfg() { document.body.classList.remove('cfg'); }
+function closeCfg() { document.body.classList.remove('cfg'); edPen(); }
+function edPen() { const e = blist.querySelector('[data-edit]'); if (e) { e.classList.toggle('on', cfgOpen()); e.setAttribute('aria-pressed', String(cfgOpen())); } }
 // each chapter's commit line opens the panel too (the HEAD tags on the charts: see INTERACTION)
 document.querySelectorAll('.chap .ref').forEach(e => { e.title = 'Edit your answers (git config --edit · e)'; e.addEventListener('click', openCfg); });
 // "+": explore others. Six real respondents per draw; picking one makes a branch.
@@ -1454,7 +1457,7 @@ function drawBranches() {
   });
   const n = explored.length;
   nodes.forEach(nd => nd.lab.setAttribute('x', RX + 22 + 17 * n));     // chapter names clear the branch lanes
-  blist.innerHTML = `<div><button type="button" data-b="-1" class="${headOn < 0 ? 'cur' : ''}">${headOn < 0 ? '* ' : '  '}you</button><button type="button" class="edit" data-edit="1" aria-label="Edit your answers">✎</button></div>`          // you (✎ edits your answers), then the people you explore, then +
+  blist.innerHTML = `<div><button type="button" data-b="-1" class="${headOn < 0 ? 'cur' : ''}">${headOn < 0 ? '* ' : '  '}you</button><button type="button" class="edit${cfgOpen() ? ' on' : ''}" data-edit="1" aria-label="Edit your answers" aria-pressed="${cfgOpen()}">✎</button></div>`          // you (✎ edits your answers), then the people you explore, then +
     + explored.map((b, k) => `<div class="row2"><button type="button" data-b="${k}" class="${headOn === k ? 'cur' : ''}">${headOn === k ? '* ' : '  '}${b.p.name.toLowerCase()}</button><button type="button" class="del" data-del="${k}" aria-label="Delete branch ${b.p.name}">×</button></div>`).join('')
     + `<div><button type="button" class="plus" data-b="new" aria-label="Explore others"${n >= MAXB ? ' disabled' : ''}>+</button><span class="cnt">${n}/${MAXB}</span></div>`;
   const pl = blist.querySelector('.plus');                            // the tip sits on the + row, just right of it
@@ -1464,7 +1467,7 @@ function drawBranches() {
 }
 blist.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
-  if (b.dataset.edit) openCfg();
+  if (b.dataset.edit) { cfgOpen() ? closeCfg() : openCfg(); }
   else if (b.dataset.del !== undefined) deleteBranch(+b.dataset.del);
   else if (b.dataset.b === 'new') openXp();
   else checkoutBranch(+b.dataset.b);
@@ -1472,7 +1475,7 @@ blist.addEventListener('click', e => {
 blist.addEventListener('mouseover', e => {
   const b = e.target.closest('button'); if (!b) return;
   const k = b.dataset.del !== undefined ? +b.dataset.del : b.dataset.b === 'new' || b.dataset.edit ? null : +b.dataset.b;
-  railTip.innerHTML = b.dataset.edit ? '<span class="sha">git config --edit</span>change your answers (e)'
+  railTip.innerHTML = b.dataset.edit ? (cfgOpen() ? '<span class="sha">git config --edit</span>close the panel' : '<span class="sha">git config --edit</span>change your answers (e)')
     : b.dataset.del !== undefined ? `<span class="sha">git branch -D ${explored[k].p.name.toLowerCase()}</span>delete this branch`
     : b.dataset.b === 'new' ? (b.disabled ? '<span class="sha">3 / 3</span>delete a branch (×) to explore someone else' : '<span class="sha">git checkout -b &lt;someone&gt;</span>explore others: draw six real respondents')
     : k < 0 ? '<span class="sha">git checkout you</span>the orange markers show you'
