@@ -12,7 +12,7 @@ The page loads its data with `d3.csv`, which browsers block on `file://`. From t
 
 Add `?t=64` to the URL to jump to a moment on the story timeline (in seconds), and `&country=India` to start with one scope (`All`, `Canada`, `United States`, `United Kingdom`, `Germany`, `India`).
 
-On the page: hover or focus any mark for its value and base; `j`/`k` step through chapters; `Ctrl/⌘ K` opens a command palette; every chart marks where you stand from your survey answers (edit them with "git config" in the command palette, or click your lines in the ending's log); press `+` in the branch list at the top left to explore up to three other real respondents as branches.
+On the page: hover or focus any mark for its value and base; `j`/`k` step through chapters; `Ctrl/⌘ K` opens a command palette; every chart marks where you stand from your survey answers (edit them with "git config" in the command palette, or click your lines in the ending's log); press `+` in the branch list at the top left to explore up to three other real respondents as branches; the two buttons at the top right switch between a light and a dark page and open colours for red-green, blue-yellow and greyscale colour blindness (`docs/features/display-settings.md`).
 
 ## Folder layout
     index.html                 story page (layout, scroll timeline, all scenes)
