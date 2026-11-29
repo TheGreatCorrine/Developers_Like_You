@@ -1,7 +1,7 @@
 # Directed playback: the page settles on whole frames, at the story's tempo
 
 - Issue: none yet (proposed in the pull request for this branch)
-- Branch: `feat/scroll-snap`, on `main` after #21. Split from #17 (with dropping "Your turn", now #21, and editing "you" from anywhere, #23).
+- Branch: `feat/scroll-snap`, on `main` after #23 and #25. Split from #17, with dropping "Your turn" (#21) and editing "you" from anywhere (#23), both merged.
 - Status: implemented and checked locally in headless Edge; not merged
 
 ## Goal

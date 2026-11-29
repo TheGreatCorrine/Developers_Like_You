@@ -40,7 +40,7 @@ svg text[font-family="Inter"]{font-family:var(--sans)}
 .chap .sha{color:#9a6700;font-weight:600}
 .chap .ref{color:var(--orange);font-weight:600;border:1.5px solid currentColor;border-radius:12px;padding:0 9px;margin-left:10px;font-size:15px}
 .h2{position:absolute;left:142px;top:116px;font-size:70px;line-height:86px;white-space:nowrap}
-.sub{position:absolute;left:145px;top:220px;font:400 17px/22px var(--mono);letter-spacing:.06em;color:var(--mute);white-space:nowrap}
+.sub{position:absolute;left:145px;top:220px;font:400 17px/22px var(--mono);letter-spacing:.06em;color:var(--mute);white-space:normal;max-width:1380px}   /* wraps before the country menu at its right */
 .arrow{font:400 20px/28px var(--mono);color:var(--mute);letter-spacing:0}
 .arrow .cmd{color:var(--navy);font-weight:600;margin-right:14px}
 .arrow .cmd::before{content:"$ ";color:var(--mute2)}
@@ -125,11 +125,12 @@ body.xp #xpBack,body.xp #xpPop{display:block}
 /* scope: which respondents a chart shows (first part of each subtitle) */
 .sub .scope{color:var(--navy);font-weight:500}
 /* country switch, top right; it scopes every chart from chapter 1 to the end */
-#cswitch{position:absolute;right:144px;top:80px;width:420px;height:130px;z-index:30;opacity:0;transform:scale(.84);transform-origin:-346px 460px}   /* follows the content column */
+#cswitch{position:absolute;right:144px;top:189px;width:420px;height:130px;z-index:30;opacity:0;transform:scale(.84);transform-origin:-346px 351px}   /* follows the content column; on the scope line, below the title */
+#cswitch .lab,#chint{display:none!important}     /* above the menu they would sit level with the title again */
 #cswitch .lab{position:absolute;right:0;top:0;font:500 15px/20px var(--mono);letter-spacing:.2em;color:var(--mute)}
-#cswitch .selw{top:28px;right:0;width:252px;height:48px}
-#cswitch .selw:after{line-height:48px;right:16px;font-size:14px}
-#cswitch .sel{font-size:20px;padding:0 40px 0 16px}
+#cswitch .selw{top:28px;right:0;width:220px;height:38px}
+#cswitch .selw:after{line-height:38px;right:16px;font-size:14px}
+#cswitch .sel{font-size:17px;height:38px;padding:0 40px 0 14px}
 #chint{position:absolute;right:0;top:88px;font:400 15px/20px var(--mono);letter-spacing:.04em;color:var(--mute);white-space:nowrap}
 .chip{font:500 21px/50px var(--sans);padding:0 24px;border:1.5px solid #d0d7de;border-radius:26px;background:#fff;color:var(--navy);cursor:pointer;transition:border-color .2s,background .2s}
 .chip:hover,.chip:focus-visible{border-color:rgba(212,93,0,.8);background:#fff7f0;outline:none}
@@ -147,7 +148,7 @@ body.xp #xpBack,body.xp #xpPop{display:block}
 #hc .n{font:400 15px/21px var(--mono);color:#c9d1d9;margin-top:4px}
 #hc::after{content:"";position:absolute;left:var(--ax,50%);bottom:-7px;width:14px;height:14px;background:#1f2328;transform:translateX(-50%) rotate(45deg);border-radius:2px}
 /* decorations never take the pointer from the marks under them */
-.box,.tag,#am,#hRing,#rmsvg>circle,#bars>.abs[style*="border-radius:50%"],#heat>.abs,#rmlab .mono{pointer-events:none}
+.box,#am,#hRing,#rmsvg>circle,#bars>.abs[style*="border-radius:50%"],#heat>.abs,#rmlab .mono{pointer-events:none}
 .hot{cursor:pointer}
 .hot:focus{outline:none}
 .hot:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
@@ -164,7 +165,7 @@ body.xp #xpBack,body.xp #xpPop{display:block}
 #ldet .lab{font:500 17px/22px var(--sans);display:flex;justify-content:space-between}
 #ldet .note{font:400 14px/20px var(--mono);color:var(--mute);margin-top:6px}
 #ldet .x{position:absolute;right:14px;top:10px;font:400 22px var(--sans);color:var(--mute);cursor:pointer;background:none;border:0}
-/* your branch: the git config card (Your turn, and anywhere as a popover) and the branch list on the rail */
+/* your branch: the git config edit panel and the branch list on the rail */
 .cfgcard{position:relative;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:18px 22px 20px;box-shadow:0 10px 30px rgba(31,35,40,.08)}
 .cfgst{font:500 15px/20px var(--mono);color:var(--mute)}
 .cfgst b{color:var(--orange);font-weight:700}
@@ -179,16 +180,62 @@ body.xp #xpBack,body.xp #xpPop{display:block}
 .cfgn{margin-top:14px;font-size:16px;line-height:23px;color:#4a4f5c}
 .cfgn button,.cfgx{font:600 15px/22px var(--mono);color:var(--orange);background:#fff;border:1.5px solid currentColor;border-radius:999px;padding:2px 12px;cursor:pointer}
 .cfgn button{margin-top:10px}
-#cfgBack{position:absolute;inset:0;z-index:91;background:transparent;display:none}
-#cfgPop{position:absolute;left:1436px;top:222px;width:440px;z-index:92;display:none}     /* beside the chart, so its marker can be seen moving */
-#cfgPop .cfgcard{box-shadow:0 24px 70px rgba(31,35,40,.35)}
-#cfgPop .cfgx{position:absolute;right:18px;top:16px}
-body.cfg #cfgBack,body.cfg #cfgPop{display:block}
+/* the edit panel: git config --edit from anywhere. It floats beside the chart and never covers the page. */
+#cfgPop{position:absolute;left:1540px;top:250px;width:440px;z-index:92;display:none;transform:scale(.84);transform-origin:0 0}   /* at the column's scale, in the right gutter */
+#cfgPop .cfgcard{box-shadow:0 24px 70px rgba(31,35,40,.28);padding:12px 20px 18px}
+body.cfg #cfgPop{display:block;animation:edin .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes edin{from{opacity:0;transform:translateY(-10px) scale(.82)}to{opacity:1;transform:scale(.84)}}
+.edh{display:flex;justify-content:space-between;align-items:center;cursor:grab;margin:0 -8px;padding:4px 8px;border-radius:6px;user-select:none}
+.edh:hover{background:var(--tint)}
+.edh:active{cursor:grabbing}
+.edx{border:0;background:none;font:400 26px/24px var(--sans);color:var(--mute);cursor:pointer;padding:0 2px}
+.edx:hover{color:var(--navy)}
+.edcmd{font:600 17px/24px var(--mono);color:var(--navy);margin:4px 0 2px}
+.edrow{margin-top:16px}
+.edl{display:flex;justify-content:space-between;align-items:baseline;font:500 14px/18px var(--mono);color:var(--mute);margin-bottom:8px}
+.edl b{font:700 17px var(--sans);color:var(--orange);letter-spacing:-.01em}
+.edl b small{font:500 14px var(--mono);color:var(--mute);margin-left:6px}
+.edyr{position:relative;height:28px}
+#edY{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;position:relative;z-index:1;--f:0}
+#edY::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--orange) calc(11px + (100% - 22px) * var(--f)),#e1e6eb 0)}
+#edY::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#d45d00;border:3px solid #fff;box-shadow:0 1px 5px rgba(31,35,40,.35);transition:transform .12s}
+#edY:active::-webkit-slider-thumb{transform:scale(1.15)}
+#edY::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--orange) calc(11px + (100% - 22px) * var(--f)),#e1e6eb 0)}
+#edY::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#d45d00;border:3px solid #fff}
+#edY:focus{outline:none}
+#edY:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 5px rgba(212,93,0,.22)}
+.edticks{position:absolute;left:11px;right:11px;top:9px;height:10px;pointer-events:none;z-index:2}
+.edticks i{position:absolute;top:0;width:2px;height:10px;border-radius:1px;background:#fff;transform:translateX(-50%)}
+.edsc{position:relative;height:16px;margin:4px 11px 0;font:500 12px var(--mono);color:var(--mute2)}
+.edsc span{position:absolute;top:0;transform:translateX(-50%)}
+.edchips{display:flex;flex-wrap:wrap;gap:6px}
+.edchips button{font:500 15px/20px var(--sans);color:var(--navy);background:#fff;border:1.5px solid var(--rule);border-radius:999px;padding:4px 12px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.edchips button:hover{border-color:#8c959f}
+.edchips button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+#cfgPop .cfgw{height:44px}
+#cfgPop .cfgw:after{line-height:44px}
+#cfgPop .cfgs{font-size:18px}
+.eddiff{margin-top:18px;padding:10px 12px 11px;border-radius:8px;background:var(--tint);border:1px solid var(--rule);font:400 14px/20px var(--mono);color:var(--navy);min-height:70px}
+.edh2{font:600 13px/18px var(--mono);color:var(--mute);margin-bottom:5px}
+.edm,.edp{margin:2px -6px;padding:1px 6px;border-radius:4px}
+.edm{color:#cf222e;background:#ffebe9}
+.edp{color:#1a7f37;background:#dafbe1;animation:edp .5s ease-out}
+@keyframes edp{from{background:#aceebb}to{background:#dafbe1}}
+.edhint{color:var(--mute);margin-top:4px;font-size:13px}
+/* after an edit, a marker's last place stays for a moment as a grey ghost */
+.ghost{pointer-events:none!important;filter:grayscale(1);transition:opacity 1.3s ease-out}
+.tag.ghost{background:#8c959f}
 #blist{position:absolute;left:68px;top:46px;z-index:41;font:500 14px/22px var(--mono);opacity:0}
 #blist button{display:block;border:0;background:none;padding:0 4px;margin:0;font:inherit;color:var(--mute);cursor:pointer;text-align:left;white-space:pre;border-radius:4px}
 #blist button:hover,#blist button:focus-visible{background:var(--tint);color:var(--navy);outline:none}
 #blist button.cur{color:var(--orange);font-weight:700}
 #glog .cta{color:var(--orange)} #glog .cta:hover{text-decoration:underline}
+/* HEAD tags open the edit panel */
+.tag{cursor:pointer}
+.tag:hover{filter:brightness(1.1)}
+.chap .ref{cursor:pointer}
+#blist .edit{display:inline-block;width:22px;height:22px;padding:0;margin-left:2px;text-align:center;color:var(--mute);font:500 15px/22px var(--sans);transform:scaleX(-1)}   /* the pencil faces left, at you */
+#blist .edit.on{color:var(--orange);background:#fff1e5}   /* the edit panel is open: a second click closes it */
 /* heatmap legend, GitHub contribution style */
 .hleg{position:absolute;right:0;top:0;display:flex;align-items:center;gap:6px;letter-spacing:0;font-size:15px;color:#8a8d95}
 .hleg i{display:block;width:18px;height:18px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(31,35,40,.08)}
@@ -410,7 +457,6 @@ body.pal #palBack,body.pal #pal{display:block}
 <div id="railTip"></div>
 <div id="hc" role="status" aria-live="polite"></div>
 <div id="blist" aria-label="Branches"></div>
-<div id="cfgBack"></div>
 <div id="cfgPop" role="dialog" aria-label="Your branch"></div>
 <div id="tour" role="status"><i class="ar"></i>Press <b>+</b> to meet a real developer like you.</div>
 <div id="xpBack"></div>
@@ -476,6 +522,7 @@ function setCountry(c, instant) {
   tk = instant ? 1 : 0; tStart = performance.now(); country = c;
   selCountry.value = c;
   applyScope();
+  if (document.body.classList.contains('cfg')) edSync();     // the edit panel's diff follows the scope on screen
   dirty = true;
 }
 function applyScope() {                        // text that depends on the scope; marks ease in each frame
@@ -600,7 +647,7 @@ function s3(t) {
   // marker
   let x = 960, y = 480, r = 14, hr = 28;
   if (t > 30.5) { const k = eio(P(t, 30.5, 1.0)); x = lerp(960, 918, k); y = lerp(480, 615, k); r = lerp(14, 9, k); hr = lerp(28, 18, k); }
-  if (t > 39.5) { const ag = alexSlot(), k = eio(P(t, 39.6, 1.8)); x = lerp(918, ag.x, k); y = lerp(615, ag.y, k); r = lerp(9, 8.5, k); hr = lerp(18, 17, k); }
+  if (t > 39.5) { const ag0 = alexSlot(), ag = { x: ez('amx', ag0.x), y: ez('amy', ag0.y) }, k = eio(P(t, 39.6, 1.8)); x = lerp(918, ag.x, k); y = lerp(615, ag.y, k); r = lerp(9, 8.5, k); hr = lerp(18, 17, k); }
   const vis = t >= 27.1 && t < 47.8 ? 1 - P(t, 47.15, .55) : 0;
   am.style.opacity = vis;
   am.style.display = vis > 0 ? 'block' : 'none';
@@ -708,7 +755,7 @@ function s6(t) {
   });
   const pb = B.findIndex(b => b.key === headDev());
   if (pb >= 0) {
-    const bx = 450 + bval(V, B[pb].key) / BMAX * BTW - 33, by = B[pb].y;
+    const bx = ez('bx', 450 + bval(V, B[pb].key) / BMAX * BTW - 33), by = ez('by', B[pb].y);
     bRing.style.left = (bx - 10.5) + 'px'; bRing.style.top = (by - 9) + 'px'; bRing.style.display = 'block';
     bTag.style.left = (bx + 33 + 21 + B[pb].nv.offsetWidth + 14) + 'px'; bTag.style.top = (by - 15) + 'px';     // right of the value
   } else { bRing.style.display = 'none'; bTag.style.left = '1050px'; bTag.style.top = '700px'; }
@@ -803,7 +850,7 @@ function s7(t) {
   if (hh) { box3.style.left = (hx(HC[hh[1]]) - 6) + 'px'; box3.style.top = (hy(HR[hh[0]]) - 6) + 'px'; }
   const hc = head().heat;
   if (hc) {
-    const x0 = hx(HC[hc[1]]), y0 = hy(HR[hc[0]]);
+    const x0 = ez('hx', hx(HC[hc[1]])), y0 = ez('hy', hy(HR[hc[0]]));
     [hRing, hRingDot].forEach(e => { e.style.left = (x0 + 118) + 'px'; e.style.top = (y0 + 7) + 'px'; e.style.display = 'block'; });
     hTag.style.left = (x0 + 144) + 'px'; hTag.style.top = (y0 - 32) + 'px'; hTag.style.display = 'block';
     hRingDot.style.background = hcol(V.heat.pct[hc[0]][hc[1]]);
@@ -917,7 +964,7 @@ function s8(t) {
   pClip.setAttribute('width', 1500 * eio(P(t, 81.85, .8)));
   // HEAD along the median line
   const s0 = head().pay, s1e = s0 < pPeak ? pPeak : s0;
-  const s = lerp(s0, s1e, eio(P(t, 82.75, 2.4 * Math.max(.4, (s1e - s0) / 4))));
+  const s = ez('ps', lerp(s0, s1e, eio(P(t, 82.75, 2.4 * Math.max(.4, (s1e - s0) / 4)))));
   const last = PXL.length - 1, j = Math.min(last - 1, Math.floor(s)), f = s - j, j2 = Math.min(last, j + 1);
   const ax = lerp(PX(j), PX(j2), f), ay = lerp(PY(PD[j][0]), PY(PD[j2][0]), f);
   const ak = eo(P(t, 81.6, .4));
@@ -1078,7 +1125,7 @@ function s11(t) {
   rGray.setAttribute('opacity', eo(P(t, 123.75, .6)));
   const k = eio(P(t, 124.65, 4.7)), L = RL * k;
   rDark.setAttribute('stroke-dashoffset', RL - L);
-  const p = rDark.getPointAtLength(headOn < 0 ? Math.min(L, MS[stageOf(mine.c)].L) : L);     // on your branch HEAD stops at your stage
+  const p = rDark.getPointAtLength(ez('rl', headOn < 0 ? Math.min(L, MS[stageOf(mine.c)].L) : L));     // on your branch HEAD stops at your stage
   const ak = eo(P(t, 124.25, .45));
   [rAH, rAD].forEach(c => { c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('opacity', ak); });
   rTag.style.left = (p.x - rTag.offsetWidth / 2) + 'px'; rTag.style.top = (p.y - 62) + 'px';
@@ -1274,7 +1321,8 @@ function glogLines() {
     out.push({ g: '* ', c, m });
     if (ci === 10) yl.slice(0, explored.length ? 2 : 3).forEach(x => out.push({ g: '|         ', text: x }));   // your answers and numbers, under the tip
   });
-  if (explored.length < 3) out.push({ cta: true });
+  out.push({ cta: 'cfg' });
+  if (explored.length < 3) out.push({ cta: 'xp' });
   return out;
 }
 let glogEls = null, glogKey = '';
@@ -1282,7 +1330,8 @@ function s13(t) {
   const key = [country, headOn, explored.map(b => b.p.id + b.fork).join(','), mine.r, mine.c, mine.loc].join('|');
   if (key !== glogKey) {
     glogKey = key;
-    glog.innerHTML = glogLines().map(l => l.cta ? `<div class="lrow cta" data-cta="1"><span class="g">$ </span>git checkout -b &lt;someone&gt;  <span class="g"># explore others: press +</span></div>`
+    glog.innerHTML = glogLines().map(l => l.cta === 'cfg' ? `<div class="lrow cta" data-edit-cta="1"><span class="g">$ </span>git config --edit  <span class="g"># change your answers: press e</span></div>`
+      : l.cta ? `<div class="lrow cta" data-cta="1"><span class="g">$ </span>git checkout -b &lt;someone&gt;  <span class="g"># explore others: press +</span></div>`
       : l.c ? `<div class="lrow"${l.br !== undefined ? ` data-br="${l.br}"` : ` data-t="${l.c.t}"`}><span class="g">${l.g}</span><span class="sha">${l.c.sha}</span> ${l.m}</div>`
       : l.text ? `<div class="lrow" data-you="1"><span class="g">${l.g}</span>${l.text}</div>`
       : `<div><span class="g">${l.g}</span></div>`).join('');
@@ -1291,7 +1340,7 @@ function s13(t) {
     glog.style.lineHeight = lh + 'px'; glog.style.fontSize = (19 * lh / 27) + 'px';
     glogEls.forEach(e => {
       if (e.dataset.cta) e.addEventListener('click', openXp);
-      else if (e.dataset.you) e.addEventListener('click', openCfg);
+      else if (e.dataset.editCta || e.dataset.you) e.addEventListener('click', openCfg);
       else if (e.dataset.br) e.addEventListener('click', () => checkoutBranch(+e.dataset.br));
       else if (e.dataset.t) e.addEventListener('click', () => { const c = COMMITS.find(c => c.t === +e.dataset.t); if (c) play(settle(c), 'seek'); });   // the commit's first composed frame, not the blank before it
     });
@@ -1324,14 +1373,33 @@ function applyHead(instant) {
   document.querySelectorAll('.hn, .pn').forEach(e => { e.textContent = h.name; });
   document.querySelectorAll('.pnp').forEach(e => { e.textContent = h.you ? 'Your' : h.name + '’s'; });
   setLocator(h.heat ? h.heat[0] : 0, h.heat ? h.heat[1] : 0, instant);
-  drawBranches(); dirty = true;
+  drawBranches(); edSync(); dirty = true;
 }
-function editYou(ch) {                       // an edit of the config card, or a click on "this is me": amend "you" and check it out
-  if (ch.r !== undefined) mine.r = ch.r;
+// after an edit the markers glide to their new place for a moment instead of jumping; scrolling stays exact
+let glideUntil = 0;
+const EZ = {};
+function ez(k, v) { if (!(k in EZ) || performance.now() > glideUntil) return (EZ[k] = v); return (EZ[k] += (v - EZ[k]) * .2); }
+function editYou(ch) {                       // the edit panel or "this is me": amend "you", check it out, let the markers glide
+  ghostMarks();
+  if (ch.years !== undefined) { mine.years = ch.years; mine.c = bandOfYears(ch.years); }
   if (ch.c !== undefined) { mine.c = ch.c; mine.years = span(HC[ch.c])[0]; }
+  if (ch.r !== undefined) mine.r = ch.r;
   if (ch.loc !== undefined) mine.loc = ch.loc;
+  glideUntil = performance.now() + 1000;
   headOn = -1; setCountry(mine.loc, false);
   fillRow(); applyHead(false);
+}
+let ghostAt = 0;
+function ghostMarks() {                      // the first edit of a burst leaves a grey copy of each marker on screen, which fades
+  const now = performance.now(), quiet = now - ghostAt > 700; ghostAt = now;
+  if (!quiet) return;
+  [amDot, amTag, bRing, bTag, hRing, hTag, pAD, pTag, rAD, rTag].forEach(e => {
+    if (!e.getClientRects().length || +getComputedStyle(e).opacity < .05) return;
+    const g = e.cloneNode(true); g.removeAttribute('id'); g.classList.add('ghost'); g.style.opacity = .55;
+    e.parentNode.insertBefore(g, e);
+    requestAnimationFrame(() => requestAnimationFrame(() => { g.style.opacity = 0; }));
+    setTimeout(() => g.remove(), 1500);
+  });
 }
 function checkoutBranch(k) {                 // -1 = you
   if (k >= explored.length) return;
@@ -1352,18 +1420,11 @@ function deleteBranch(k) {
   if (headOn === k) { headOn = -1; setCountry(mine.loc, false); } else if (headOn > k) headOn--;
   applyHead(false); if (document.body.classList.contains('xp')) xpDraw();
 }
-// the config card: one in Your turn, one as a popover from anywhere
+// the git config rows (CFG_ROWS) are no longer drawn as a card: the edit panel below replaces it
 const CFG_ROWS = [['role', 'user.role', HR.map((r, i) => [i, r])], ['exp', 'user.experience', HC.map((c, i) => [i, c + ' years'])], ['loc', 'user.location', DATA.countries.map(c => [c, c])]];
 const cfgHTML = () => '<div class="cfgcard"><div class="cfgst" data-cfgst></div><div class="cfgti">Make your own career plan</div>'
   + CFG_ROWS.map(([k, lab, opts]) => `<label class="cfgl"><span>git config ${lab}</span><span class="cfgw"><select class="cfgs" data-cfg="${k}">${opts.map(([v, tx]) => `<option value="${v}">${tx}</option>`).join('')}</select></span></label>`).join('')
   + '<div class="cfgn" data-cfgn></div></div>';
-const cfgPop = $('cfgPop');
-cfgPop.innerHTML = cfgHTML();
-cfgPop.firstChild.insertAdjacentHTML('beforeend', '<button type="button" class="cfgx">done</button>');
-document.querySelectorAll('[data-cfg]').forEach(s => s.addEventListener('change', () => {
-  const k = s.dataset.cfg; editYou(k === 'role' ? { r: +s.value } : k === 'exp' ? { c: +s.value } : { loc: s.value });
-}));
-[cfgPop].forEach(e => e.addEventListener('click', ev => { if (ev.target.closest('[data-go]')) checkoutBranch(-1); }));
 function syncCfg() {
   document.querySelectorAll('[data-cfg]').forEach(s => { s.value = s.dataset.cfg === 'role' ? mine.r : s.dataset.cfg === 'exp' ? mine.c : mine.loc; });
   document.querySelectorAll('[data-cfgst]').forEach(e => { e.innerHTML = `On branch <b>${headName()}</b>`; });
@@ -1372,10 +1433,85 @@ function syncCfg() {
       : `The charts follow ${explored[headOn].p.name}.<br><button type="button" data-go="1">git checkout you</button>`;
   });
 }
-function openCfg() { syncCfg(); closeXp(); document.body.classList.add('cfg'); hideCard(); cfgPop.querySelector('select').focus(); keysUsed(); }
-function closeCfg() { document.body.classList.remove('cfg'); }
-$('cfgBack').addEventListener('click', closeCfg);
-cfgPop.querySelector('.cfgx').addEventListener('click', closeCfg);
+/* the edit panel: "git config --edit" from anywhere (✎ next to you, a click on any HEAD tag, e, the palette, the
+   log). It does not cover the page or stop the story: scroll on with it open. Every change shows at once, and a
+   git diff shows what it did to the chart on screen (your answers when the panel opened, against now). */
+const cfgPop = $('cfgPop');
+const GROUPS = ['full-stack', 'back-end', 'student', 'front-end', 'other / not stated'];
+const STOPS = ['start in a common entry role', 'build experience', 'develop expertise', 'an advanced role'];
+const YMAX = 55, yPct = y => (y / YMAX * 100).toFixed(2) + '%';
+cfgPop.innerHTML = `<div class="cfgcard">
+  <div class="edh" title="Drag to move"><span class="cfgst" data-cfgst></span><button type="button" class="edx" aria-label="Close">×</button></div>
+  <div class="edcmd">$ git config --edit</div>
+  <div class="edrow"><div class="edl"><span>user.experience</span><b id="edYv"></b></div>
+    <div class="edyr"><input type="range" id="edY" min="0" max="${YMAX}" step="1" aria-label="Years of working experience"><div class="edticks">${HC.slice(1).map(b => `<i style="left:${yPct(span(b)[0])}"></i>`).join('')}</div></div>
+    <div class="edsc">${[0, 10, 20, 30, 40, 50].map(v => `<span style="left:${yPct(v)}">${v === 50 ? '50+' : v}</span>`).join('')}</div></div>
+  <div class="edrow"><div class="edl"><span>user.role</span></div><div class="edchips" id="edR">${HR.map((r, i) => `<button type="button" data-r="${i}">${r}</button>`).join('')}</div></div>
+  <div class="edrow"><div class="edl"><span>user.location</span></div><span class="cfgw"><select class="cfgs" id="edL" aria-label="Country">${DATA.countries.map(c => `<option value="${c}">${c === ALL ? 'Somewhere else, or rather not say' : c}</option>`).join('')}</select></span></div>
+  <div class="eddiff" id="edD" aria-live="polite"></div>
+</div>`;
+function youOn(m, id, sc) {                  // the reader's number on the chart of one commit, for answers m, in the scope sc the chart shows
+  const v = scopeOf(sc), w = whereOf(sc), r = m.r, c = m.c, dv = HEAT_DEVTYPE[HR[r]];
+  if (id === 's1' || id === 's2') return `your row: WorkExp ${m.years} · ${dv} · ${m.loc === ALL ? 'NA' : m.loc}`;
+  if (id === 's3' || id === 's5') { const g = ROOM_ROLES.indexOf(dv), k = g < 0 ? ROOM_ROLES.length : g; return `the ${GROUPS[k]} group: ${nf(DATA.roomCounts[k])} dots, about ${nf(DATA.roomCounts[k] * 100)} people`; }
+  if (id === 's6') return `${v.bars.roles[r].toFixed(1)}% of respondents${w} are ${NOUN[r]}`;
+  if (id === 's8') {
+    if (!v.pay) return 'pay is shown for one country at a time';
+    const ix = payBandsOf(c).filter(i => v.pay[i].shown);
+    return ix.length ? `median pay${w} at ${ix.map(i => PXL[i]).join(' / ')} years: ${ix.map(i => kfmt(v.pay[i].median / 1000)).join(' / ')}` : `too few answers${w} at ${HC[c]} years`;
+  }
+  if (id === 's9') return null;                                        // the languages chart is the same for everyone
+  if (id === 's10') { const e = v.aiExp[m.years > 5 ? 1 : 0]; return `${Math.round(e.use)}% of professional developers${w} with ${e.group} use AI tools`; }
+  if (id === 's11') { const st = stageOf(c); return `roadmap stop ${st + 1}: ${STOPS[st]} (${HC[c]} years)`; }
+  return v.heat.shown[r] ? `${Math.round(v.heat.pct[r][c])}% of ${NOUN[r]}${w} have ${HC[c]} years` : `too few ${NOUN[r]}${w} answered to show a share`;
+}
+let edBase = null, edChap = -1, edMoved = false;
+// where the panel sits: top right by default; bottom right where the reader's marker can reach the top right
+const ED_S = .84;                            // the panel's scale (as #content's): its size on the stage is offsetWidth/Height × ED_S
+const ED_AT = { s6: [1540, 600], s8: [1540, 600], s10: [1540, 600], s11: [1540, 600], s13: [1540, 600] };   // s6: below the role line beside the bars
+function edPlace() {
+  if (edMoved) return;                       // the reader moved it: it stays there
+  const [l, t] = ED_AT[COMMITS[commitAt(cur)].id] || [1540, 320];     // below the country menu, which now sits on the scope line (#25)
+  cfgPop.style.transition = 'left .45s cubic-bezier(.2,.8,.2,1), top .45s cubic-bezier(.2,.8,.2,1)';
+  cfgPop.style.left = l + 'px'; cfgPop.style.top = Math.max(12, Math.min(t, 1068 - (cfgPop.offsetHeight || 520) * ED_S)) + 'px';     // always whole on screen
+}
+const cfgOpen = () => document.body.classList.contains('cfg');
+function edSync() {
+  if (!cfgOpen()) return;
+  const y = $('edY');
+  y.value = mine.years; y.style.setProperty('--f', Math.min(1, mine.years / YMAX));
+  $('edYv').innerHTML = `${mine.years} year${mine.years === 1 ? '' : 's'}<small>${HC[mine.c]}</small>`;
+  [...$('edR').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === mine.r)));
+  $('edL').value = mine.loc;
+  cfgPop.querySelector('[data-cfgst]').innerHTML = `On branch <b>${headName()}</b>`;
+  const moved = commitAt(cur) !== edChap; edChap = commitAt(cur);
+  const c = COMMITS[edChap], a = youOn(edBase, c.id, edBase.sc), b = youOn(mine, c.id, country);
+  $('edD').innerHTML = `<div class="edh2">git diff · ${c.msg}</div>` + (b === null ? '<div>This chart is the same for everyone: no marker of yours here.</div>'
+    : a === b ? `<div>${b}</div><div class="edhint">Change an answer: the marker moves, and the diff shows here.</div>`
+    : `<div class="edm">− ${a}</div><div class="edp">+ ${b}</div>`);
+  if (moved) edPlace();                      // after the content, so the panel is measured whole
+}
+$('edY').addEventListener('input', e => editYou({ years: +e.target.value }));
+$('edR').addEventListener('click', e => { const b = e.target.closest('button'); if (b) editYou({ r: +b.dataset.r }); });
+$('edL').addEventListener('change', e => editYou({ loc: e.target.value }));
+cfgPop.querySelector('.edx').addEventListener('click', () => closeCfg());
+(() => {                                     // drag the panel by its top line, inside the stage
+  const h = cfgPop.querySelector('.edh'); let d = null;
+  h.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; edMoved = true; cfgPop.style.transition = 'none'; d = { x: e.clientX, y: e.clientY, l: cfgPop.offsetLeft, t: cfgPop.offsetTop, s: stageBox().s }; h.setPointerCapture(e.pointerId); });
+  h.addEventListener('pointermove', e => { if (!d) return; cfgPop.style.left = cl(d.l + (e.clientX - d.x) / d.s, 0, 1920 - cfgPop.offsetWidth * ED_S) + 'px'; cfgPop.style.top = cl(d.t + (e.clientY - d.y) / d.s, 0, 1072 - cfgPop.offsetHeight * ED_S) + 'px'; });
+  h.addEventListener('pointerup', () => { d = null; });
+})();
+function openCfg() {
+  if (!surveyed && still === null) return;
+  closeXp(); hideCard(); edBase = { ...mine, sc: country }; edChap = -1;
+  document.body.classList.add('cfg'); edSync(); $('edY').focus({ preventScroll: true }); keysUsed();
+  if (edMoved) { cfgPop.style.left = cl(cfgPop.offsetLeft, 0, 1920 - cfgPop.offsetWidth * ED_S) + 'px'; cfgPop.style.top = cl(cfgPop.offsetTop, 0, 1072 - cfgPop.offsetHeight * ED_S) + 'px'; }
+  edPen();
+}
+function closeCfg() { document.body.classList.remove('cfg'); edPen(); }
+function edPen() { const e = blist.querySelector('[data-edit]'); if (e) { e.classList.toggle('on', cfgOpen()); e.setAttribute('aria-pressed', String(cfgOpen())); } }
+// each chapter's commit line opens the panel too (the HEAD tags on the charts: see INTERACTION)
+document.querySelectorAll('.chap .ref').forEach(e => { e.title = 'Edit your answers (git config --edit · e)'; e.addEventListener('click', openCfg); });
 // "+": explore others. Six real respondents per draw; picking one makes a branch.
 const xpPop = $('xpPop'), xpGrid = $('xpGrid');
 let xpSeed = DATA.cardSeed;
@@ -1422,7 +1558,7 @@ function drawBranches() {
   });
   const n = explored.length;
   nodes.forEach(nd => nd.lab.setAttribute('x', RX + 22 + 17 * n));     // chapter names clear the branch lanes
-  blist.innerHTML = `<div><button type="button" data-b="-1" class="${headOn < 0 ? 'cur' : ''}">${headOn < 0 ? '* ' : '  '}you</button></div>`          // you, then the people you explore, then +
+  blist.innerHTML = `<div><button type="button" data-b="-1" class="${headOn < 0 ? 'cur' : ''}">${headOn < 0 ? '* ' : '  '}you</button><button type="button" class="edit${cfgOpen() ? ' on' : ''}" data-edit="1" aria-label="Edit your answers" aria-pressed="${cfgOpen()}">✎</button></div>`          // you, then the people you explore, then +
     + explored.map((b, k) => `<div class="row2"><button type="button" data-b="${k}" class="${headOn === k ? 'cur' : ''}">${headOn === k ? '* ' : '  '}${b.p.name.toLowerCase()}</button><button type="button" class="del" data-del="${k}" aria-label="Delete branch ${b.p.name}">×</button></div>`).join('')
     + `<div><button type="button" class="plus" data-b="new" aria-label="Explore others"${n >= MAXB ? ' disabled' : ''}>+</button><span class="cnt">${n}/${MAXB}</span></div>`;
   const pl = blist.querySelector('.plus');                            // the tip sits on the + row, just right of it
@@ -1432,14 +1568,16 @@ function drawBranches() {
 }
 blist.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
-  if (b.dataset.del !== undefined) deleteBranch(+b.dataset.del);
+  if (b.dataset.edit) { cfgOpen() ? closeCfg() : openCfg(); }
+  else if (b.dataset.del !== undefined) deleteBranch(+b.dataset.del);
   else if (b.dataset.b === 'new') openXp();
   else checkoutBranch(+b.dataset.b);
 });
 blist.addEventListener('mouseover', e => {
   const b = e.target.closest('button'); if (!b) return;
-  const k = b.dataset.del !== undefined ? +b.dataset.del : b.dataset.b === 'new' ? null : +b.dataset.b;
-  railTip.innerHTML = b.dataset.del !== undefined ? `<span class="sha">git branch -D ${explored[k].p.name.toLowerCase()}</span>delete this branch`
+  const k = b.dataset.del !== undefined ? +b.dataset.del : b.dataset.b === 'new' || b.dataset.edit ? null : +b.dataset.b;
+  railTip.innerHTML = b.dataset.edit ? (cfgOpen() ? '<span class="sha">git config --edit</span>close the panel' : '<span class="sha">git config --edit</span>change your answers (e)')
+    : b.dataset.del !== undefined ? `<span class="sha">git branch -D ${explored[k].p.name.toLowerCase()}</span>delete this branch`
     : b.dataset.b === 'new' ? (b.disabled ? '<span class="sha">3 / 3</span>delete a branch (×) to explore someone else' : '<span class="sha">git checkout -b &lt;someone&gt;</span>explore others: draw six real respondents')
     : k < 0 ? '<span class="sha">git checkout you</span>the orange markers show you'
     : `<span class="sha">git checkout ${explored[k].p.name.toLowerCase()}</span>the orange markers show ${explored[k].p.name}`;
@@ -1577,6 +1715,9 @@ const stopCardH = i => () => stopCard(i)() + (headOn < 0 && stageOf(mine.c) === 
 msG.forEach((g, i) => hot(g, stopCardH(i), openStop(i), i % 2 === 1));
 RLB.forEach((e, i) => { e.addEventListener('mouseenter', () => showCard(msG[i], stopCardH(i)(), i % 2 === 1)); e.addEventListener('mouseleave', hideCard); });
 
+// every HEAD tag on a chart opens the edit panel
+[amTag, bTag, hTag, pTag, rTag].forEach(e => hot(e, () => card(`HEAD → ${headName()}`, 'Edit your answers', 'git config --edit · or press e'), openCfg));
+
 // j / k (and ← / →): the next or previous commit
 function goCommit(dir) {
   const t = PB ? PB.to : timeAtScroll(scrollY);                   // pressed again mid-trip: one commit further
@@ -1601,7 +1742,7 @@ function palAll() {
   if (headOn >= 0) items.push({ sha: '', label: 'git checkout you', kind: 'branch', run: () => checkoutBranch(-1) });
   explored.forEach((b, k) => { if (k !== headOn) items.push({ sha: '', label: `git checkout ${b.p.name.toLowerCase()}`, kind: 'branch', run: () => checkoutBranch(k) }); });
   if (explored.length < MAXB) items.push({ sha: '', label: 'git checkout -b <someone>: explore others', kind: 'branch', run: openXp });
-  items.push({ sha: '', label: 'git config: edit your role, experience and country', kind: 'branch', run: openCfg });
+  items.push({ sha: '', label: 'git config --edit: change your answers (e)', kind: 'branch', run: openCfg });
   return items;
 }
 function palDraw() {
@@ -1623,7 +1764,7 @@ palIn.addEventListener('keydown', e => {
 });
 $('palBack').addEventListener('click', palClose);
 addEventListener('keydown', e => {
-  if (document.body.classList.contains('cfg')) { if (e.key === 'Escape') closeCfg(); return; }
+  if (cfgOpen()) { if (e.key === 'Escape') { closeCfg(); return; } if (e.target.closest && e.target.closest('#cfgPop')) return; }   // the panel never blocks the story's keys
   if (document.body.classList.contains('xp')) { if (e.key === 'Escape') closeXp(); return; }
   const inField = e.target.closest && e.target.closest('input, select, textarea');
   const isP = (e.key === 'p' || e.key === 'P') && !e.metaKey && !e.ctrlKey && !e.altKey;
@@ -1638,6 +1779,7 @@ addEventListener('keydown', e => {
     e.preventDefault(); if (surveyed) beat(e.key === 'PageUp' || e.shiftKey ? -1 : 1);
   }
   else if (isP) { e.preventDefault(); auto ? autoStop() : autoStart(); }
+  else if ((e.key === 'e' || e.key === 'E') && !e.metaKey && !e.ctrlKey && !e.altKey && surveyed) { e.preventDefault(); openCfg(); }
   else if (e.key === 'Escape') { hideCard(); ldet.classList.remove('on'); sn1.style.visibility = sn2.style.visibility = ''; }
 });
 
@@ -1665,6 +1807,8 @@ function render(t) {
   if (t > 122.9 && t < 137) s11(t);
   if (t > 136.7) s13(t);
   railRender(t);
+  if (cfgOpen() && commitAt(t + .15) !== edChap) edSync();
+  [amTag, bTag, hTag, pTag, rTag].forEach(e => { e.style.pointerEvents = +(e.style.opacity || 1) > .5 ? 'auto' : 'none'; });   // a faded tag takes no clicks
   if (Math.abs(t - lastHcT) > 1.2) { hideCard(); lastHcT = t; }
   if (!(t > 93 && t < 107.5) && ldet.classList.contains('on')) { ldet.classList.remove('on'); sn1.style.visibility = sn2.style.visibility = ''; }
   keysEl.style.opacity = (keysSeen ? .35 : 1) * (surveyed && t > 9 && t < 136.7 ? 1 : 0);
@@ -1882,6 +2026,7 @@ addEventListener('mouseup', () => { if (pressing) { pressing = false; armSnap();
 function uiTick() {
   let moving = false;
   if (performance.now() < pulseAt + 460 || trip) moving = true;      // the HEAD detent pulse, the replay label fading
+  if (performance.now() < glideUntil) moving = true;                 // a marker gliding after an edit
   if (tk < 1) { tk = Math.min(1, (performance.now() - tStart) / TWEEN_MS); V = tk < 1 ? mixv(S0, S1, eio(tk)) : S1; moving = true; }
   else if (movGen > 0 && movFor !== country) buildMotionMap();        // the scope changed what is drawn: map it again
   return moving;
