@@ -174,10 +174,10 @@ body.xp #xpBack,body.xp #xpPop{display:block}
 .cfgs:hover{border-color:#8c959f}
 .cfgs:focus-visible{border-color:var(--blue);box-shadow:0 0 0 3px rgba(9,105,218,.2)}
 /* the edit panel: git config --edit from anywhere. It floats beside the chart and never covers the page. */
-#cfgPop{position:absolute;left:1436px;top:222px;width:440px;z-index:92;display:none}
+#cfgPop{position:absolute;left:1540px;top:250px;width:440px;z-index:92;display:none;transform:scale(.84);transform-origin:0 0}   /* at the column's scale, in the right gutter */
 #cfgPop .cfgcard{box-shadow:0 24px 70px rgba(31,35,40,.28);padding:12px 20px 18px}
 body.cfg #cfgPop{display:block;animation:edin .24s cubic-bezier(.2,.8,.2,1)}
-@keyframes edin{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes edin{from{opacity:0;transform:translateY(-10px) scale(.82)}to{opacity:1;transform:scale(.84)}}
 .edh{display:flex;justify-content:space-between;align-items:center;cursor:grab;margin:0 -8px;padding:4px 8px;border-radius:6px;user-select:none}
 .edh:hover{background:var(--tint)}
 .edh:active{cursor:grabbing}
@@ -1365,12 +1365,13 @@ function youOn(m, id, sc) {                  // the reader's number on the chart
 }
 let edBase = null, edChap = -1, edMoved = false;
 // where the panel sits: top right by default; bottom right where the reader's marker can reach the top right
-const ED_AT = { s6: [1466, 430], s10: [1466, 592], s11: [1466, 592], s13: [1466, 592] };
+const ED_S = .84;                            // the panel's scale (as #content's): its size on the stage is offsetWidth/Height × ED_S
+const ED_AT = { s8: [1540, 600], s10: [1540, 600], s11: [1540, 600], s13: [1540, 600] };
 function edPlace() {
   if (edMoved) return;                       // the reader moved it: it stays there
-  const [l, t] = ED_AT[COMMITS[commitAt(cur)].id] || [1436, 222];
+  const [l, t] = ED_AT[COMMITS[commitAt(cur)].id] || [1540, 250];
   cfgPop.style.transition = 'left .45s cubic-bezier(.2,.8,.2,1), top .45s cubic-bezier(.2,.8,.2,1)';
-  cfgPop.style.left = l + 'px'; cfgPop.style.top = Math.max(12, Math.min(t, 1068 - (cfgPop.offsetHeight || 520))) + 'px';     // always whole on screen
+  cfgPop.style.left = l + 'px'; cfgPop.style.top = Math.max(12, Math.min(t, 1068 - (cfgPop.offsetHeight || 520) * ED_S)) + 'px';     // always whole on screen
 }
 const cfgOpen = () => document.body.classList.contains('cfg');
 function edSync() {
@@ -1395,14 +1396,14 @@ cfgPop.querySelector('.edx').addEventListener('click', () => closeCfg());
 (() => {                                     // drag the panel by its top line, inside the stage
   const h = cfgPop.querySelector('.edh'); let d = null;
   h.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; edMoved = true; cfgPop.style.transition = 'none'; d = { x: e.clientX, y: e.clientY, l: cfgPop.offsetLeft, t: cfgPop.offsetTop, s: stageBox().s }; h.setPointerCapture(e.pointerId); });
-  h.addEventListener('pointermove', e => { if (!d) return; cfgPop.style.left = cl(d.l + (e.clientX - d.x) / d.s, 0, 1920 - cfgPop.offsetWidth) + 'px'; cfgPop.style.top = cl(d.t + (e.clientY - d.y) / d.s, 0, 1072 - cfgPop.offsetHeight) + 'px'; });
+  h.addEventListener('pointermove', e => { if (!d) return; cfgPop.style.left = cl(d.l + (e.clientX - d.x) / d.s, 0, 1920 - cfgPop.offsetWidth * ED_S) + 'px'; cfgPop.style.top = cl(d.t + (e.clientY - d.y) / d.s, 0, 1072 - cfgPop.offsetHeight * ED_S) + 'px'; });
   h.addEventListener('pointerup', () => { d = null; });
 })();
 function openCfg() {
   if (!surveyed && still === null) return;
   closeXp(); hideCard(); edBase = { ...mine, sc: country }; edChap = -1;
   document.body.classList.add('cfg'); edSync(); $('edY').focus({ preventScroll: true }); keysUsed();
-  if (edMoved) { cfgPop.style.left = cl(cfgPop.offsetLeft, 0, 1920 - cfgPop.offsetWidth) + 'px'; cfgPop.style.top = cl(cfgPop.offsetTop, 0, 1072 - cfgPop.offsetHeight) + 'px'; }
+  if (edMoved) { cfgPop.style.left = cl(cfgPop.offsetLeft, 0, 1920 - cfgPop.offsetWidth * ED_S) + 'px'; cfgPop.style.top = cl(cfgPop.offsetTop, 0, 1072 - cfgPop.offsetHeight * ED_S) + 'px'; }
 }
 function closeCfg() { document.body.classList.remove('cfg'); }
 // each chapter's commit line opens the panel too (the HEAD tags on the charts: see INTERACTION)
