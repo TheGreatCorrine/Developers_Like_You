@@ -23,7 +23,7 @@ Three changes to how the page reads, with the charts, the numbers and the story 
 | Opening the editor | ✎ next to `you` in the branch list; a click on any `HEAD → …` tag on a chart or in a chapter's commit line; `e`; the palette (`git config --edit`); `$ git config --edit` and the "you" lines in the ending's log. |
 | The editor | A panel titled `$ git config --edit` with the survey's three answers: years of work (a slider, 0–55, with a tick where each heatmap band starts), role (five chips) and country. It has no backdrop and does not stop the story: the reader can scroll on with it open, and keys other than Esc keep working. It sits top right, or bottom right on the chapter 1 bars, chapter 5, the roadmap and the ending so the marker's range stays in view, always whole on screen; drag its top line to move it (it then stays where it was put). |
 | Live result | Every change amends `you` and checks it out (from an explored branch too). The markers glide to their new place for one second instead of jumping (crowd group, chapter 1 bar, heatmap cell, pay position, roadmap stop), a grey copy of each visible marker stays at the old place and fades, and the country scope follows the location. |
-| The diff | The panel shows `git diff · <commit>` for the chapter on screen: − the reader's number there when the panel opened, + the number now. Per chapter: your row; your crowd group and its size; your role's share of respondents; your heatmap cell; median pay at your band(s); AI use for your experience group (1–5 or 6+ years, professional developers); your roadmap stop. Chapter 4 is the same for everyone and says so. Numbers come from the same tables and the same country as the charts. |
+| The diff | The panel shows `git diff · <commit>` for the chapter on screen: − the reader's number there when the panel opened, + the number now. Per chapter: your row; your crowd group and its size; your role's share of respondents; your heatmap cell; median pay at your band(s); AI use for your experience group (1–5 or 6+ years, professional developers); your roadmap stop. Chapter 4 is the same for everyone and says so. Numbers come from the same tables as the charts and from the country on screen (the − line from the one on screen when the panel opened); switching the country refreshes the diff. |
 
 ## Acceptance
 
@@ -43,6 +43,7 @@ Page (local server, built-in browser at 1920×1080)
 - The ending's log after the edit lists "you: Architect · 21–30 years · Canada", "31% of architects in Canada are at your stage; 4.8% of respondents are architects" and "median pay at 21+ years in Canada: $101K".
 - Panel placement: top right on chapter 3, bottom right on the roadmap and the ending, bottom edge at 1068 px.
 - No console errors.
+- After review: stopping at 138 s while scrolling down settles at 141.55 s, where every element of the ending is fully shown; with the panel open, switching from Canada to India turns the diff into "− 27% … in Canada / + 52% … in India", matching the heatmap; dragging the panel down stops with its bottom edge at 1072 px.
 
 Not checked
 - Snapping and gliding at full speed in a visible window: the browser pane was in the background, which throttles animation frames and timers; snap targets were checked by logging the scroll calls.

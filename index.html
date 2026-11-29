@@ -492,6 +492,7 @@ function setCountry(c, instant) {
   tk = instant ? 1 : 0; tStart = performance.now(); country = c;
   selCountry.value = c;
   applyScope();
+  if (document.body.classList.contains('cfg')) edSync();     // the edit panel's diff follows the scope on screen
   dirty = true;
 }
 function applyScope() {                        // text that depends on the scope; marks ease in each frame
@@ -1329,8 +1330,8 @@ cfgPop.innerHTML = `<div class="cfgcard">
   <div class="edrow"><div class="edl"><span>user.location</span></div><span class="cfgw"><select class="cfgs" id="edL" aria-label="Country">${DATA.countries.map(c => `<option value="${c}">${c === ALL ? 'Somewhere else, or rather not say' : c}</option>`).join('')}</select></span></div>
   <div class="eddiff" id="edD" aria-live="polite"></div>
 </div>`;
-function youOn(m, id) {                      // the reader's number on the chart of one commit, for answers m
-  const v = scopeOf(m.loc), w = whereOf(m.loc), r = m.r, c = m.c, dv = HEAT_DEVTYPE[HR[r]];
+function youOn(m, id, sc) {                  // the reader's number on the chart of one commit, for answers m, in the scope sc the chart shows
+  const v = scopeOf(sc), w = whereOf(sc), r = m.r, c = m.c, dv = HEAT_DEVTYPE[HR[r]];
   if (id === 's1' || id === 's2') return `your row: WorkExp ${m.years} · ${dv} · ${m.loc === ALL ? 'NA' : m.loc}`;
   if (id === 's3' || id === 's5') { const g = ROOM_ROLES.indexOf(dv), k = g < 0 ? ROOM_ROLES.length : g; return `the ${GROUPS[k]} group: ${nf(DATA.roomCounts[k])} dots, about ${nf(DATA.roomCounts[k] * 100)} people`; }
   if (id === 's6') return `${v.bars.roles[r].toFixed(1)}% of respondents${w} are ${NOUN[r]}`;
@@ -1363,7 +1364,7 @@ function edSync() {
   $('edL').value = mine.loc;
   cfgPop.querySelector('[data-cfgst]').innerHTML = `On branch <b>${headName()}</b>`;
   const moved = commitAt(cur) !== edChap; edChap = commitAt(cur);
-  const c = COMMITS[edChap], a = youOn(edBase, c.id), b = youOn(mine, c.id);
+  const c = COMMITS[edChap], a = youOn(edBase, c.id, edBase.sc), b = youOn(mine, c.id, country);
   $('edD').innerHTML = `<div class="edh2">git diff · ${c.msg}</div>` + (b === null ? '<div>This chart is the same for everyone: no marker of yours here.</div>'
     : a === b ? `<div>${b}</div><div class="edhint">Change an answer: the marker moves, and the diff shows here.</div>`
     : `<div class="edm">− ${a}</div><div class="edp">+ ${b}</div>`);
@@ -1376,13 +1377,14 @@ cfgPop.querySelector('.edx').addEventListener('click', () => closeCfg());
 (() => {                                     // drag the panel by its top line, inside the stage
   const h = cfgPop.querySelector('.edh'); let d = null;
   h.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; edMoved = true; cfgPop.style.transition = 'none'; d = { x: e.clientX, y: e.clientY, l: cfgPop.offsetLeft, t: cfgPop.offsetTop, s: stageBox().s }; h.setPointerCapture(e.pointerId); });
-  h.addEventListener('pointermove', e => { if (!d) return; cfgPop.style.left = cl(d.l + (e.clientX - d.x) / d.s, 0, 1920 - cfgPop.offsetWidth) + 'px'; cfgPop.style.top = cl(d.t + (e.clientY - d.y) / d.s, 0, 1000) + 'px'; });
+  h.addEventListener('pointermove', e => { if (!d) return; cfgPop.style.left = cl(d.l + (e.clientX - d.x) / d.s, 0, 1920 - cfgPop.offsetWidth) + 'px'; cfgPop.style.top = cl(d.t + (e.clientY - d.y) / d.s, 0, 1072 - cfgPop.offsetHeight) + 'px'; });
   h.addEventListener('pointerup', () => { d = null; });
 })();
 function openCfg() {
   if (!surveyed && still === null) return;
-  closeXp(); hideCard(); edBase = { ...mine }; edChap = -1;
+  closeXp(); hideCard(); edBase = { ...mine, sc: country }; edChap = -1;
   document.body.classList.add('cfg'); edSync(); $('edY').focus({ preventScroll: true }); keysUsed();
+  if (edMoved) { cfgPop.style.left = cl(cfgPop.offsetLeft, 0, 1920 - cfgPop.offsetWidth) + 'px'; cfgPop.style.top = cl(cfgPop.offsetTop, 0, 1072 - cfgPop.offsetHeight) + 'px'; }
 }
 function closeCfg() { document.body.classList.remove('cfg'); }
 // each chapter's commit line opens the panel too (the HEAD tags on the charts: see INTERACTION)
@@ -1685,7 +1687,7 @@ window.__seek = tm => window.scrollTo(0, scrollAtTime(tm));       // for checkin
    still get less scroll distance than passages where things move. */
 const INTRO = 0;                   // nothing plays on its own: time starts at 0 and only scrolling advances it
 const PX_PER_SEC = 130;            // scroll pixels for one second of animated time
-const HOLDS = [[2.8, 7.6, .04], [10.4, 24.2, .06], [27.3, 30.4, .04], [35.5, 38.5], [42, 47], [54, 56], [56.6, 60], [66.2, 69.4], [70.4, 73.4], [74.6, 76], [85.6, 86.4], [87.2, 89.5], [90, 91.8], [98, 99.4], [100.4, 102.2], [103.2, 105.2], [106.2, 106.8], [119, 120.2], [120.8, 122], [132.4, 136], [139.7, 143.2]];
+const HOLDS = [[2.8, 7.6, .04], [10.4, 24.2, .06], [27.3, 30.4, .04], [35.5, 38.5], [42, 47], [54, 56], [56.6, 60], [66.2, 69.4], [70.4, 73.4], [74.6, 76], [85.6, 86.4], [87.2, 89.5], [90, 91.8], [98, 99.4], [100.4, 102.2], [103.2, 105.2], [106.2, 106.8], [119, 120.2], [120.8, 122], [132.4, 136], [141.5, 143.2]];   // the ending rests once its credits have faded in (140.7 + .6, plus the 0.15 s render offset)
 const HOLD_W = .35;
 const STEP = .05, N = Math.round((END - INTRO) / STEP);
 const cum = new Float64Array(N + 1);
