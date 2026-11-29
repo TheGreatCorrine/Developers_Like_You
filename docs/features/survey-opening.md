@@ -17,7 +17,7 @@ Empty stretches of the timeline get a lighter hold (`HOLDS` entries take an opti
 ## Branches
 
 * `you` is the main line from the first commit. HEAD starts on it; every orange marker (crowd, bars, heatmap cell,
-  pay band, roadmap stop) shows the survey answers. The git config card in "Your turn" is prefilled from the survey;
+  pay band, roadmap stop) shows the survey answers. The git config card (command palette, or your lines in the ending's log; "Your turn" was removed later) is prefilled from the survey;
   editing it amends `you` and checks it out.
 * The branch list (top left, from "You just joined" on) shows `* you`, a **+** with an `n/3` count, and each explored
   branch with **×**.
