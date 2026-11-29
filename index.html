@@ -836,6 +836,7 @@ function sR(t) {
   if (!rv) rvSetup();
   const big = eo(P(t, 26.0, 1.2));
   $('rvN').textContent = nf(Math.round(rv.like * big));
+  $('rvH').textContent = rv.like === 1 ? 'developer like you.' : 'developers like you.';
   rvX.clearRect(0, 0, 770, 520);
   const shown = Math.ceil(rv.nt * eo(P(t, 25.4, 1.3)));
   const C = { you: cssVar('--orange'), like: cssVar('--navy'), role: cssVar('--mute2'), rest: cssVar('--rule') };   // the theme's colours, read each frame
@@ -1659,7 +1660,7 @@ cfgPop.innerHTML = `<div class="cfgcard">
 function youOn(m, id, sc) {                  // the reader's number on the chart of one commit, for answers m, in the scope sc the chart shows
   const v = scopeOf(sc), w = whereOf(sc), r = m.r, c = m.c, dv = HEAT_DEVTYPE[HR[r]];
   if (id === 's1' || id === 's2') return `your row: WorkExp ${m.years} · ${dv} · ${m.loc === ALL ? 'NA' : m.loc}`;
-  if (id === 'sR') { const v2 = scopeOf(m.loc); return `${nf(v2.heat.cnt[r][c])} developers like you${whereOf(m.loc)}`; }
+  if (id === 'sR') { const v2 = scopeOf(m.loc); const n = v2.heat.cnt[r][c]; return `${nf(n)} developer${n === 1 ? '' : 's'} like you${whereOf(m.loc)}`; }
   if (id === 's5') { const g = ROOM_ROLES.indexOf(dv), k = g < 0 ? ROOM_ROLES.length : g; return `the ${GROUPS[k]} group: ${nf(DATA.roomCounts[k])} dots, about ${nf(DATA.roomCounts[k] * 100)} people`; }
   if (id === 's6') return `${v.bars.roles[r].toFixed(1)}% of respondents${w} are ${NOUN[r]}`;
   if (id === 's8') {
