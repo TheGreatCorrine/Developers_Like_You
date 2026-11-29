@@ -49,27 +49,18 @@ svg text[font-family="Inter"]{font-family:var(--sans)}
 svg{position:absolute;left:0;top:0;overflow:visible}
 b{font-weight:600;color:var(--navy)}
 /* survey: the reader answers three of the survey's own questions; the answers become their row */
-#svcard{left:560px;top:222px;width:800px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:46px 56px 42px;box-shadow:0 14px 34px rgba(31,35,40,.06)}
-#svcard .pg{display:none}
-#svcard .pg.on{display:block}
-#svcard .bar3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 30px}
-#svcard .bar3 i{display:block;height:5px;border-radius:3px;background:#eaeef2}
-#svcard .bar3 i.on{background:var(--navy)}
-#svcard .q{font:700 32px/42px var(--sans);letter-spacing:-.015em;color:var(--navy)}
-#svcard .hint{font:400 21px/31px var(--sans);color:var(--mute);margin:12px 0 24px}
-#svYears{width:220px;height:66px;font:500 34px var(--sans);padding:0 18px;border:1.5px solid var(--navy);border-radius:8px;color:var(--navy);outline:none}
-#svYears:focus,#svCountry:focus{box-shadow:0 0 0 3px rgba(212,93,0,.25);border-color:rgba(212,93,0,.8)}
-#svcard .opt{display:flex;align-items:center;gap:14px;min-height:50px;font:400 23px var(--sans);color:var(--navy);cursor:pointer}
-#svcard .opt input{width:21px;height:21px;accent-color:var(--navy);margin:0}
-#svCountry{width:440px;height:62px;font:400 23px var(--sans);padding:0 16px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);outline:none}
-#svcard .cfgln{margin-top:24px;padding:14px 18px;background:var(--tint);border-radius:8px;font:400 18px/28px var(--mono);color:#3d444d;white-space:pre}
-#svcard .nav{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
-#svcard .nav .note{font:400 17px var(--sans);color:var(--mute)}
-#svcard button.go{font:600 20px var(--sans);min-height:56px;padding:0 30px;border-radius:8px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
-#svcard button.go.add{background:var(--orange);border-color:var(--orange)}
-#svcard button.back{font:500 19px var(--sans);background:none;border:0;color:var(--mute);cursor:pointer;text-decoration:underline;padding:8px}
-#svcard button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-#svfoot{left:560px;top:930px;width:800px;font:400 18px/26px var(--sans);color:var(--mute);text-align:center}
+/* survey: one sentence with three blanks, the same three questions the survey asked; each blank is a menu, empty at first */
+#svs{left:230px;top:300px;width:1460px;font-size:84px;line-height:128px;letter-spacing:-.02em;color:var(--navy)}
+#svs .blank{position:relative;display:inline-block;vertical-align:baseline;margin:0 6px}
+#svs select{-webkit-appearance:none;appearance:none;border:0;border-bottom:5px solid var(--orange);border-radius:0;background:transparent;
+  font:800 84px/1.12 var(--sans);letter-spacing:-.02em;color:var(--orange);padding:0 44px 2px 8px;cursor:pointer;outline:none}
+#svs select:focus-visible{background:#fff4ec}
+#svs select option{font:400 20px var(--sans);color:var(--navy)}
+#svs .blank::after{content:"\25BE";position:absolute;right:10px;bottom:20px;font:400 32px/1 var(--sans);color:var(--orange);opacity:.55;pointer-events:none}
+#svGo{left:230px;top:770px;font:700 26px var(--sans);height:72px;padding:0 34px;border:0;border-radius:2px;background:var(--navy);color:#fff;cursor:pointer;transition:opacity .2s}
+#svGo[disabled]{opacity:.25;cursor:default}
+#svGo:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+#svHint{left:500px;top:792px;font:400 22px/28px var(--sans);color:var(--mute)}
 #rtab{left:145px;top:300px;width:1630px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;font:400 20px/26px var(--mono);background:#fff}
 #rtab .tr{display:grid;grid-template-columns:200px 180px 1fr 380px;gap:20px;padding:12px 28px;border-bottom:1px solid #eef1f4;color:#3d444d}
 #rtab .th{background:var(--tint);color:var(--mute);font-size:17px;border-bottom:1px solid var(--rule)}
@@ -236,29 +227,13 @@ body.pal #palBack,body.pal #pal{display:block}
 
 <!-- ============ S1 SURVEY: the reader answers three of the survey's own questions ============ -->
 <div class="scene" id="s1" data-a="-1" data-b="2.2" data-o="0.5">
-  <div class="abs mono" style="left:0;width:1920px;text-align:center;top:92px;font-size:17px;letter-spacing:.2em;color:#6b6e78">DEVELOPERS LIKE YOU</div>
-  <div class="abs serif" style="left:0;width:1920px;text-align:center;top:124px;font-size:44px;line-height:52px">Take the survey. Win a UofT gift card.*</div>
-  <form id="svcard" class="abs" autocomplete="off" onsubmit="return false">
-    <div class="bar3"><i class="on"></i><i></i><i></i></div>
-    <div class="pg on" data-pg="0">
-      <div class="q">How many years of working experience do you have?</div>
-      <div class="hint">0 is fine.</div>
-      <input id="svYears" type="number" min="0" max="60" step="1" inputmode="numeric" placeholder="0" aria-label="Years of working experience">
-    </div>
-    <div class="pg" data-pg="1">
-      <div class="q">Which of these describes your job best?</div>
-      <div class="hint">Pick the closest, or the job you want.</div>
-      <div id="svRoles" role="radiogroup" aria-label="Your role"></div>
-    </div>
-    <div class="pg" data-pg="2">
-      <div class="q">Where do you live?</div>
-      <div class="hint">The charts will show your country's answers. You can change it any time.</div>
-      <select id="svCountry" aria-label="Your country"></select>
-      <div class="cfgln" id="svCfg"></div>
-    </div>
-    <div class="nav"><button type="button" class="back" id="svBack" style="visibility:hidden">Back</button><span class="note" id="svNote"></span><button type="button" class="go" id="svNext">Next</button></div>
-  </form>
-  <div id="svfoot" class="abs">*You win a mirror.</div>
+  <div class="abs mono" style="left:230px;top:120px;font-size:17px;letter-spacing:.2em;color:#6b6e78">DEVELOPERS LIKE YOU</div>
+  <div class="abs mono" style="right:230px;top:120px;font-size:17px;color:#6b6e78">Three blanks. The survey asked the same.</div>
+  <form id="svs" class="abs serif" autocomplete="off" onsubmit="return false">I’ve worked as a developer for <span class="blank"><select id="svYears" style="width:170px" aria-label="Years of working experience"></select></span>
+    years, mostly <span class="blank"><select id="svRole" style="width:730px" aria-label="Your role"></select></span>, in
+    <span class="blank"><select id="svCountry" style="width:760px" aria-label="Your country"></select></span>.</form>
+  <button type="button" id="svGo" class="abs" disabled>Find them &nbsp;→</button>
+  <div id="svHint" class="abs">Pick the closest. Zero years is fine.</div>
 </div>
 
 <!-- ============ S2 YOUR ROW: the answers become one row of the results file ============ -->
@@ -506,30 +481,19 @@ const bandOfYears = y => { y = Math.max(0, Math.round(+y || 0));
   const i = HCx.findIndex(b => { const m = String(b).match(/(\d+)\D*(\d+)?/); const lo = +m[1], hi = /\+/.test(b) ? 1e9 : +(m[2] || m[1]); return y >= lo && y <= hi; });
   return i < 0 ? 0 : i; };                     // 0 years counts with the first band (1–5)
 let mine = { r: 0, c: 0, loc: ALL, years: 0 };
-const svCard = $('svcard'), svPgs = [...svCard.querySelectorAll('.pg')], svBars = [...svCard.querySelectorAll('.bar3 i')];
-const svYears = $('svYears'), svCountry = $('svCountry'), svNext = $('svNext'), svBack = $('svBack');
-let svAt = 0;
-$('svRoles').innerHTML = HRx.map((r, i) => `<label class="opt"><input type="radio" name="svRole" value="${i}"${i ? '' : ' checked'}>${HEAT_DEVTYPE[r]}</label>`).join('');
-DATA.countries.slice(1).forEach(c => svCountry.add(new Option(c, c)));
-svCountry.add(new Option('Somewhere else, or rather not say', ALL));
+const svYears = $('svYears'), svRole = $('svRole'), svCountry = $('svCountry'), svGo = $('svGo');
+const ROLE_WORD = { 'Full-stack': 'full-stack', 'Back-end': 'back-end', 'Front-end': 'front-end', 'Architect': 'architecture', 'Enterprise / desktop': 'enterprise / desktop' };
+const blank = sel => sel.add(new Option('', ''));                   // every blank starts empty
+blank(svYears); for (let y = 0; y <= 50; y++) svYears.add(new Option(String(y), y)); svYears.add(new Option('50+', 51));
+blank(svRole); HRx.forEach((r, i) => svRole.add(new Option(ROLE_WORD[r] || r.toLowerCase(), i)));
+blank(svCountry); DATA.countries.slice(1).forEach(c => svCountry.add(new Option(c, c))); svCountry.add(new Option('somewhere else', ALL));
 function svRead() {
-  const r = +(svCard.querySelector('input[name=svRole]:checked') || { value: 0 }).value;
-  return { r, c: bandOfYears(svYears.value), loc: svCountry.value, years: Math.max(0, Math.round(+svYears.value || 0)) };
+  const y = Math.max(0, +svYears.value || 0);
+  return { r: +svRole.value || 0, c: bandOfYears(y), loc: svCountry.value || ALL, years: y > 50 ? '50+' : y };
 }
-function svShow(i) {
-  svAt = i;
-  svPgs.forEach((e, j) => e.classList.toggle('on', j === i));
-  svBars.forEach((e, j) => e.classList.toggle('on', j <= i));
-  svBack.style.visibility = i ? 'visible' : 'hidden';
-  svNext.textContent = i < 2 ? 'Next' : 'Add my row';
-  svNext.classList.toggle('add', i === 2);
-  if (i === 2) { const m = svRead(); $('svCfg').textContent = `git config user.role        "${HRx[m.r]}"\ngit config user.experience  "${HCx[m.c]} years"`; }
-  const f = svPgs[i].querySelector('input:checked, input, select'); if (f) f.focus({ preventScroll: true });
-}
-svNext.addEventListener('click', () => { if (svAt < 2) svShow(svAt + 1); else submitSurvey(); });
-svBack.addEventListener('click', () => svShow(Math.max(0, svAt - 1)));
-svYears.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); svShow(1); } });
-svCountry.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitSurvey(); } });
+const svDone = () => [svYears, svRole, svCountry].every(e => e.value !== '');
+[svYears, svRole, svCountry].forEach(e => e.addEventListener('change', () => { svGo.disabled = !svDone(); }));
+svGo.addEventListener('click', () => { if (svDone()) submitSurvey(); });
 function submitSurvey() {
   mine = svRead(); surveyed = true; headOn = -1;
   setCountry(mine.loc, true);
