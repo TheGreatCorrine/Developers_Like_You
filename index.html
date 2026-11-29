@@ -81,6 +81,12 @@ b{font-weight:600;color:var(--navy)}
 #blist .plus[disabled]{border-color:var(--rule);color:var(--mute2);cursor:default;background:var(--tint)}
 #blist .cnt{display:inline-block;margin-left:8px;font:500 13px var(--mono);color:var(--mute);vertical-align:2px}
 #blist > div{white-space:nowrap}
+#blist > div > button{display:inline-block}
+/* one-time tip pointing at "+": shown on the join page until the reader clicks or presses anything */
+#tour{position:absolute;left:12px;top:116px;width:126px;box-sizing:border-box;z-index:42;background:var(--navy);color:#fff;border-radius:8px;padding:9px 12px;
+  font:500 14px/19px var(--sans);opacity:0;pointer-events:none;box-shadow:0 6px 18px rgba(31,35,40,.18)}
+#tour .ar{position:absolute;top:-7px;left:80px;width:0;height:0;margin-left:-7px;border:7px solid transparent;border-top:0;border-bottom-color:var(--navy)}
+#tour b{color:#fff}
 #blist .row2{display:flex;align-items:center;gap:2px}
 #blist .del{width:22px;height:22px;padding:0;text-align:center;color:var(--mute2);font:500 16px/22px var(--sans)}
 #xpBack{position:absolute;inset:0;z-index:91;background:rgba(255,255,255,.6);display:none}
@@ -250,17 +256,16 @@ body.pal #palBack,body.pal #pal{display:block}
 <!-- ============ S2 YOUR ROW: the answers become one row of the results file ============ -->
 <div class="scene" id="s2" data-a="7.7" data-b="27.2" data-o="0.05">
   <div class="abs serif" id="rowT" style="left:0;width:1920px;text-align:center;top:110px;font-size:70px;line-height:88px">Your answers are now one row.</div>
-  <div class="abs" id="rowS" style="left:0;width:1920px;text-align:center;top:208px;font-size:24px;line-height:36px;color:#4a4f5c">The same three columns, next to the real 2025 answers.</div>
   <div id="rtab" class="abs"></div>
-  <div class="abs mono" id="rowF" style="left:145px;top:930px;font-size:18px;color:var(--mute)">survey_results_public.csv · 2025 · real respondents shown with their ResponseId</div>
+  <div class="abs mono" id="rowF" style="left:145px;top:930px;font-size:18px;color:var(--mute)">survey_results_public.csv · 2025</div>
   <div id="yrowm"></div>
 </div>
 
 <!-- ============ S4 FIELD ============ -->
 <div class="scene" id="s4" data-a="31.1" data-b="38.55" data-o="0.55">
-  <div class="abs serif" data-t="31.25" style="left:143px;top:83px;font-size:57.5px;line-height:63px;white-space:nowrap">You just joined <span id="cnt">0</span> others who<br>answered the survey.</div>
+  <div class="abs serif" data-t="31.25" style="left:143px;top:83px;font-size:57.5px;line-height:63px;white-space:nowrap">You just joined <span id="cnt">0</span> developers like you<br>who answered the survey.</div>
   <div class="abs mono" data-t="32.9" style="right:144px;top:226px;font-size:18px;line-height:22px;color:#6b6e78;white-space:nowrap"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#b3b2ab;margin-right:8px;vertical-align:-1px"></span>1 dot ≈ 100 respondents</div>
-  <div class="abs" data-t="34.85" style="left:144px;top:960px;font-size:24px;line-height:38px;color:#4a4f5c;white-space:nowrap">Somewhere in here are people with a story a lot like yours. Let's find out who they<br>are. <span class="mono" style="font-size:18px;color:var(--mute)">Curious about someone else? Press <b style="color:var(--navy)">+</b> at the top left.</span></div>
+  <div class="abs" data-t="34.85" style="left:144px;top:960px;font-size:24px;line-height:38px;color:#4a4f5c;white-space:nowrap">Somewhere in here are people with a story a lot like yours. Let's find out who they are.</div>
 </div>
 <canvas id="dots" width="1920" height="1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></canvas>
 
@@ -413,6 +418,7 @@ body.pal #palBack,body.pal #pal{display:block}
 <div id="blist" aria-label="Branches"></div>
 <div id="cfgBack"></div>
 <div id="cfgPop" role="dialog" aria-label="Your branch"></div>
+<div id="tour" role="status"><i class="ar"></i>Curious about others? Try <b>+</b></div>
 <div id="xpBack"></div>
 <div id="xpPop" role="dialog" aria-label="Explore others">
   <div class="top"><div><h3>Explore others</h3><div class="cmd" id="xpCmd">$ git checkout -b &lt;someone&gt;</div></div><div class="used" id="xpUsed"></div></div>
@@ -546,7 +552,7 @@ function submitSurvey() {
 /* ================= S2 YOUR ROW =================
    The answers as a row of the results file, under real rows from the card pool, then the row shrinks
    into the orange point that joins the crowd. */
-const rtab = $('rtab'), rowT = $('rowT'), rowS = $('rowS'), rowF = $('rowF'), yrowm = $('yrowm');
+const rtab = $('rtab'), rowT = $('rowT'), rowF = $('rowF'), yrowm = $('yrowm');
 const REAL = DATA.everyone.slice().sort((a, b) => a.rid - b.rid).filter((p, i, a) => i % Math.ceil(a.length / 7) === 0).slice(0, 7);
 const td = (a, b, c, d) => `<span>${a}</span><span>${b}</span><span>${c}</span><span>${d}</span>`;
 rtab.innerHTML = `<div class="tr th">${td('ResponseId', 'WorkExp', 'DevType', 'Country')}</div>`
@@ -568,8 +574,8 @@ function identicon(seed, size) {
 function rectAt(e, cx, cy, w, h) { e.style.left = (cx - w / 2) + 'px'; e.style.top = (cy - h / 2) + 'px'; e.style.width = w + 'px'; e.style.height = h + 'px'; }
 function s2(t) {
   const out = 1 - eo(P(t, 24.3, .55));
-  fade(rowT, t, 7.8, .6, 16); fade(rowS, t, 8.3, .6, 16);
-  rowT.style.opacity *= out; rowS.style.opacity *= out;
+  fade(rowT, t, 7.8, .6, 16);
+  rowT.style.opacity *= out;
   rtab.style.borderColor = `rgba(208,215,222,${out})`; rtab.style.background = `rgba(255,255,255,${out})`; op(rth, eo(P(t, 8.4, .5)) * out);
   rrows.forEach((e, i) => { const k = eo(P(t, 8.5 + i * .12, .45)); e.style.opacity = k * out; e.style.transform = `translateX(${(1 - k) * 24}px)`; });
   op(rmore, eo(P(t, 9.4, .4)) * out); op(rowF, eo(P(t, 9.6, .5)) * out);
@@ -1206,6 +1212,7 @@ function railRender(t) {
   const vis = 1 - P(t, 156.5, .8);                                  // the ending draws its own graph
   rail.style.opacity = vis; railTip.style.visibility = vis > .5 ? 'visible' : 'hidden';
   const bv = vis * (surveyed && t > 31.1 ? 1 : 0);                 // from "you just joined" on: the branch list and its "+"
+  tourEl.style.opacity = !tourSeen && bv && t > 32 && t < 39.6 ? eo(P(t, 32, .5)) : 0;
   blist.style.opacity = bv; blist.style.pointerEvents = bv > .5 ? 'auto' : 'none';
 }
 
@@ -1398,6 +1405,10 @@ function laneK(k, y) {
   return y <= y0 ? 0 : eio(cl((y - y0) / laneD(k)));
 }
 const blist = $('blist');
+const tourEl = $('tour');
+let tourSeen = false;           // the tip goes for good on the reader's first click or key press after it shows
+const tourOff = () => { if (!tourSeen && +tourEl.style.opacity > .5) { tourSeen = true; tourEl.style.opacity = 0; } };
+addEventListener('pointerdown', tourOff, true); addEventListener('keydown', tourOff, true);
 function drawBranches() {
   const last = nodes.length - 1;
   lanes.forEach((ln, k) => {
