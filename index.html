@@ -77,15 +77,15 @@ b{font-weight:600;color:var(--navy)}
 #rtab .me{background:#fff1e5;box-shadow:inset 5px 0 0 var(--orange);color:var(--navy);font-weight:700}
 #yrowm{position:absolute;background:var(--orange);pointer-events:none;opacity:0;z-index:20}
 /* explore others: the + on the rail opens a draw of six real respondents; each pick is a branch (three at most) */
-#blist .plus{display:inline-block;margin-left:10px;width:24px;height:24px;padding:0;border:1.5px solid var(--navy);border-radius:6px;text-align:center;font:600 18px/20px var(--sans);color:var(--navy);vertical-align:1px}
+#blist .plus{display:inline-block;margin:4px 0 4px 4px;width:28px;height:28px;padding:0;border:1.5px solid var(--navy);border-radius:6px;text-align:center;font:600 20px/24px var(--sans);color:var(--navy);vertical-align:middle}
 #blist .plus[disabled]{border-color:var(--rule);color:var(--mute2);cursor:default;background:var(--tint)}
 #blist .cnt{display:inline-block;margin-left:8px;font:500 13px var(--mono);color:var(--mute);vertical-align:2px}
 #blist > div{white-space:nowrap}
 #blist > div > button{display:inline-block}
 /* one-time tip pointing at "+": shown on the join page until the reader clicks or presses anything */
-#tour{position:absolute;left:60px;top:80px;width:126px;box-sizing:border-box;z-index:42;background:var(--navy);color:#fff;border-radius:8px;padding:9px 12px;
-  font:500 14px/19px var(--sans);opacity:0;pointer-events:none;box-shadow:0 6px 18px rgba(31,35,40,.18)}
-#tour .ar{position:absolute;top:-7px;left:80px;width:0;height:0;margin-left:-7px;border:7px solid transparent;border-top:0;border-bottom-color:var(--navy)}
+#tour{position:absolute;left:150px;top:72px;box-sizing:border-box;z-index:42;background:var(--navy);color:#fff;border-radius:10px;padding:12px 20px;white-space:nowrap;
+  font:600 20px/26px var(--sans);opacity:0;pointer-events:none;box-shadow:0 6px 18px rgba(31,35,40,.18)}
+#tour .ar{position:absolute;left:-9px;top:50%;width:0;height:0;margin-top:-9px;border:9px solid transparent;border-left:0;border-right-color:var(--navy)}   /* points left, at + */
 #tour b{color:#fff}
 #blist .row2{display:flex;align-items:center;gap:2px}
 #blist .del{width:22px;height:22px;padding:0;text-align:center;color:var(--mute2);font:500 16px/22px var(--sans)}
@@ -440,7 +440,7 @@ body.pal #palBack,body.pal #pal{display:block}
 <div id="hc" role="status" aria-live="polite"></div>
 <div id="blist" aria-label="Branches"></div>
 <div id="cfgPop" role="dialog" aria-label="Your branch"></div>
-<div id="tour" role="status"><i class="ar"></i>Curious about others? Try <b>+</b></div>
+<div id="tour" role="status"><i class="ar"></i>Press <b>+</b> to meet a real developer like you.</div>
 <div id="xpBack"></div>
 <div id="xpPop" role="dialog" aria-label="Explore others">
   <div class="top"><div><h3>Explore others</h3><div class="cmd" id="xpCmd">$ git checkout -b &lt;someone&gt;</div></div><div class="used" id="xpUsed"></div></div>
@@ -1454,9 +1454,13 @@ function drawBranches() {
   });
   const n = explored.length;
   nodes.forEach(nd => nd.lab.setAttribute('x', RX + 22 + 17 * n));     // chapter names clear the branch lanes
-  blist.innerHTML = `<div><button type="button" data-b="-1" class="${headOn < 0 ? 'cur' : ''}">${headOn < 0 ? '* ' : '  '}you</button><button type="button" class="edit" data-edit="1" aria-label="Edit your answers">✎</button>`
-    + `<button type="button" class="plus" data-b="new" aria-label="Explore others"${n >= MAXB ? ' disabled' : ''}>+</button><span class="cnt">${n}/${MAXB}</span></div>`
-    + explored.map((b, k) => `<div class="row2"><button type="button" data-b="${k}" class="${headOn === k ? 'cur' : ''}">${headOn === k ? '* ' : '  '}${b.p.name.toLowerCase()}</button><button type="button" class="del" data-del="${k}" aria-label="Delete branch ${b.p.name}">×</button></div>`).join('');
+  blist.innerHTML = `<div><button type="button" data-b="-1" class="${headOn < 0 ? 'cur' : ''}">${headOn < 0 ? '* ' : '  '}you</button><button type="button" class="edit" data-edit="1" aria-label="Edit your answers">✎</button></div>`          // you (✎ edits your answers), then the people you explore, then +
+    + explored.map((b, k) => `<div class="row2"><button type="button" data-b="${k}" class="${headOn === k ? 'cur' : ''}">${headOn === k ? '* ' : '  '}${b.p.name.toLowerCase()}</button><button type="button" class="del" data-del="${k}" aria-label="Delete branch ${b.p.name}">×</button></div>`).join('')
+    + `<div><button type="button" class="plus" data-b="new" aria-label="Explore others"${n >= MAXB ? ' disabled' : ''}>+</button><span class="cnt">${n}/${MAXB}</span></div>`;
+  const pl = blist.querySelector('.plus');                            // the tip sits on the + row, just right of it
+  const ct = blist.querySelector('.cnt');
+  tourEl.style.left = (blist.offsetLeft + ct.offsetLeft + ct.offsetWidth + 16) + 'px';
+  tourEl.style.top = (blist.offsetTop + pl.offsetTop + pl.offsetHeight / 2 - tourEl.offsetHeight / 2) + 'px';
 }
 blist.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
