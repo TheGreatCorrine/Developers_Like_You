@@ -1445,9 +1445,9 @@ function drawBranches() {
   });
   const n = explored.length;
   nodes.forEach(nd => nd.lab.setAttribute('x', RX + 22 + 17 * n));     // chapter names clear the branch lanes
-  blist.innerHTML = `<div><button type="button" data-b="-1" class="${headOn < 0 ? 'cur' : ''}">${headOn < 0 ? '* ' : '  '}you</button></div>`
-    + `<div><button type="button" class="plus" data-b="new" aria-label="Explore others"${n >= MAXB ? ' disabled' : ''}>+</button><span class="cnt">${n}/${MAXB}</span></div>`
-    + explored.map((b, k) => `<div class="row2"><button type="button" data-b="${k}" class="${headOn === k ? 'cur' : ''}">${headOn === k ? '* ' : '  '}${b.p.name.toLowerCase()}</button><button type="button" class="del" data-del="${k}" aria-label="Delete branch ${b.p.name}">×</button></div>`).join('');
+  blist.innerHTML = `<div><button type="button" data-b="-1" class="${headOn < 0 ? 'cur' : ''}">${headOn < 0 ? '* ' : '  '}you</button></div>`          // you, then the people you explore, then +
+    + explored.map((b, k) => `<div class="row2"><button type="button" data-b="${k}" class="${headOn === k ? 'cur' : ''}">${headOn === k ? '* ' : '  '}${b.p.name.toLowerCase()}</button><button type="button" class="del" data-del="${k}" aria-label="Delete branch ${b.p.name}">×</button></div>`).join('')
+    + `<div><button type="button" class="plus" data-b="new" aria-label="Explore others"${n >= MAXB ? ' disabled' : ''}>+</button><span class="cnt">${n}/${MAXB}</span></div>`;
   const pl = blist.querySelector('.plus');                            // the tip sits on the + row, just right of it
   const ct = blist.querySelector('.cnt');
   tourEl.style.left = (blist.offsetLeft + ct.offsetLeft + ct.offsetWidth + 16) + 'px';
