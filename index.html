@@ -205,7 +205,7 @@ body.cfg #cfgBack,body.cfg #cfgPop{display:block}
 #pal li .kind{font:500 12px var(--mono);color:var(--mute);margin-left:auto}
 #pal li.pal-sel{background:#ddf4ff}
 body.pal #palBack,body.pal #pal{display:block}
-#keys{position:absolute;right:46px;bottom:26px;font:500 14px/20px var(--mono);color:var(--mute);z-index:42;transition:opacity .4s;white-space:nowrap}
+#keys{display:none!important;position:absolute;right:46px;bottom:26px;font:500 14px/20px var(--mono);color:var(--mute);z-index:42;transition:opacity .4s;white-space:nowrap}   /* hidden: j/k, ⌘K and hover still work, for readers who find them */
 #keys kbd{font:600 13px var(--mono);border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:#fff;color:var(--navy);margin:0 3px}
 /* the commit graph: the story's history, one commit per chapter; HEAD is where you are */
 /* layout: the rail gets its own gutter on the left; everything else scales to 84% into the column to its right
