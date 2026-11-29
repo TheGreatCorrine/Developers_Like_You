@@ -40,7 +40,7 @@ svg text[font-family="Inter"]{font-family:var(--sans)}
 .chap .sha{color:#9a6700;font-weight:600}
 .chap .ref{color:var(--orange);font-weight:600;border:1.5px solid currentColor;border-radius:12px;padding:0 9px;margin-left:10px;font-size:15px}
 .h2{position:absolute;left:142px;top:116px;font-size:70px;line-height:86px;white-space:nowrap}
-.sub{position:absolute;left:145px;top:220px;font:400 17px/22px var(--mono);letter-spacing:.06em;color:var(--mute);white-space:nowrap}
+.sub{position:absolute;left:145px;top:220px;font:400 17px/22px var(--mono);letter-spacing:.06em;color:var(--mute);white-space:normal;max-width:1380px}   /* wraps before the country menu at its right */
 .arrow{font:400 20px/28px var(--mono);color:var(--mute);letter-spacing:0}
 .arrow .cmd{color:var(--navy);font-weight:600;margin-right:14px}
 .arrow .cmd::before{content:"$ ";color:var(--mute2)}
@@ -125,11 +125,12 @@ body.xp #xpBack,body.xp #xpPop{display:block}
 /* scope: which respondents a chart shows (first part of each subtitle) */
 .sub .scope{color:var(--navy);font-weight:500}
 /* country switch, top right; it scopes every chart from chapter 1 to the end */
-#cswitch{position:absolute;right:144px;top:80px;width:420px;height:130px;z-index:30;opacity:0;transform:scale(.84);transform-origin:-346px 460px}   /* follows the content column */
+#cswitch{position:absolute;right:144px;top:189px;width:420px;height:130px;z-index:30;opacity:0;transform:scale(.84);transform-origin:-346px 351px}   /* follows the content column; on the scope line, below the title */
+#cswitch .lab,#chint{display:none!important}     /* above the menu they would sit level with the title again */
 #cswitch .lab{position:absolute;right:0;top:0;font:500 15px/20px var(--mono);letter-spacing:.2em;color:var(--mute)}
-#cswitch .selw{top:28px;right:0;width:252px;height:48px}
-#cswitch .selw:after{line-height:48px;right:16px;font-size:14px}
-#cswitch .sel{font-size:20px;padding:0 40px 0 16px}
+#cswitch .selw{top:28px;right:0;width:220px;height:38px}
+#cswitch .selw:after{line-height:38px;right:16px;font-size:14px}
+#cswitch .sel{font-size:17px;height:38px;padding:0 40px 0 14px}
 #chint{position:absolute;right:0;top:88px;font:400 15px/20px var(--mono);letter-spacing:.04em;color:var(--mute);white-space:nowrap}
 .chip{font:500 21px/50px var(--sans);padding:0 24px;border:1.5px solid #d0d7de;border-radius:26px;background:#fff;color:var(--navy);cursor:pointer;transition:border-color .2s,background .2s}
 .chip:hover,.chip:focus-visible{border-color:rgba(212,93,0,.8);background:#fff7f0;outline:none}
