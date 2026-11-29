@@ -83,7 +83,7 @@ b{font-weight:600;color:var(--navy)}
 #blist > div{white-space:nowrap}
 #blist > div > button{display:inline-block}
 /* one-time tip pointing at "+": shown on the join page until the reader clicks or presses anything */
-#tour{position:absolute;left:12px;top:116px;width:126px;box-sizing:border-box;z-index:42;background:var(--navy);color:#fff;border-radius:8px;padding:9px 12px;
+#tour{position:absolute;left:60px;top:80px;width:126px;box-sizing:border-box;z-index:42;background:var(--navy);color:#fff;border-radius:8px;padding:9px 12px;
   font:500 14px/19px var(--sans);opacity:0;pointer-events:none;box-shadow:0 6px 18px rgba(31,35,40,.18)}
 #tour .ar{position:absolute;top:-7px;left:80px;width:0;height:0;margin-left:-7px;border:7px solid transparent;border-top:0;border-bottom-color:var(--navy)}
 #tour b{color:#fff}
@@ -125,7 +125,7 @@ body.xp #xpBack,body.xp #xpPop{display:block}
 /* scope: which respondents a chart shows (first part of each subtitle) */
 .sub .scope{color:var(--navy);font-weight:500}
 /* country switch, top right; it scopes every chart from chapter 1 to the end */
-#cswitch{position:absolute;right:144px;top:80px;width:420px;height:130px;z-index:30;opacity:0}
+#cswitch{position:absolute;right:144px;top:80px;width:420px;height:130px;z-index:30;opacity:0;transform:scale(.84);transform-origin:-346px 460px}   /* follows the content column */
 #cswitch .lab{position:absolute;right:0;top:0;font:500 15px/20px var(--mono);letter-spacing:.2em;color:var(--mute)}
 #cswitch .selw{top:28px;right:0;width:252px;height:48px}
 #cswitch .selw:after{line-height:48px;right:16px;font-size:14px}
@@ -184,7 +184,7 @@ body.xp #xpBack,body.xp #xpPop{display:block}
 #cfgPop .cfgcard{box-shadow:0 24px 70px rgba(31,35,40,.35)}
 #cfgPop .cfgx{position:absolute;right:18px;top:16px}
 body.cfg #cfgBack,body.cfg #cfgPop{display:block}
-#blist{position:absolute;left:20px;top:46px;z-index:41;font:500 14px/22px var(--mono);opacity:0}
+#blist{position:absolute;left:68px;top:46px;z-index:41;font:500 14px/22px var(--mono);opacity:0}
 #blist button{display:block;border:0;background:none;padding:0 4px;margin:0;font:inherit;color:var(--mute);cursor:pointer;text-align:left;white-space:pre;border-radius:4px}
 #blist button:hover,#blist button:focus-visible{background:var(--tint);color:var(--navy);outline:none}
 #blist button.cur{color:var(--orange);font-weight:700}
@@ -208,10 +208,17 @@ body.pal #palBack,body.pal #pal{display:block}
 #keys{position:absolute;right:46px;bottom:26px;font:500 14px/20px var(--mono);color:var(--mute);z-index:42;transition:opacity .4s;white-space:nowrap}
 #keys kbd{font:600 13px var(--mono);border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:#fff;color:var(--navy);margin:0 3px}
 /* the commit graph: the story's history, one commit per chapter; HEAD is where you are */
+/* layout: the rail gets its own gutter on the left; everything else scales to 84% into the column to its right
+   (x 282–1716), so the story sits in the middle and the commit graph reads as its table of contents */
+#content{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(.84);transform-origin:1010px 540px}
 #rail{position:absolute;left:0;top:0;z-index:40;pointer-events:none}
+#rail .lab{font:500 15px var(--mono);fill:#8c959f;opacity:0;transition:opacity .2s}
+#rail .lab.done{fill:#3d444d}
+#rail .lab.on{fill:#d45d00;font-weight:700}
+#rail.labs .lab{opacity:1}
 #rail .node{pointer-events:auto;cursor:pointer}
 #rail .node:hover circle{stroke-width:4}
-#railTip{position:absolute;left:96px;font:500 15px/26px var(--mono);color:var(--navy);background:#fff;border:1px solid var(--rule);
+#railTip{position:absolute;left:250px;font:500 15px/26px var(--mono);color:var(--navy);background:#fff;border:1px solid var(--rule);
   border-radius:6px;padding:0 10px;white-space:nowrap;pointer-events:none;opacity:0;z-index:41;transition:opacity .15s}
 #railTip .sha{color:#9a6700;margin-right:8px}
 /* the ending: the story's own git log */
@@ -225,6 +232,7 @@ body.pal #palBack,body.pal #pal{display:block}
 <div id="palBack"></div>
 <div id="pal" role="dialog" aria-label="Command palette"><input id="palIn" placeholder="Jump to a chapter, switch the country…" autocomplete="off"><ul id="palList"></ul></div>
 <div id="stage">
+<div id="content">
 
 <!-- ============ S1 SURVEY: the reader answers three of the survey's own questions ============ -->
 <div class="scene" id="s1" data-a="-1" data-b="2.2" data-o="0.5">
@@ -410,6 +418,8 @@ body.pal #palBack,body.pal #pal{display:block}
   <div class="abs mono" data-t="160.3" style="left:0;width:1920px;text-align:center;top:896px;font-size:19.5px;line-height:26px;color:var(--navy)">Corrine Xiang · Andy Chen · Clovis Zhu</div>
   <div class="abs mono" data-t="160.5" style="left:0;width:1920px;text-align:center;top:936px;font-size:16.5px;line-height:22px;color:#8a8d95">CSC316 · Data: Stack Overflow Developer Survey, 2023–2025 · ODbL 1.0</div>
 </div>
+
+</div><!-- /content -->
 
 <!-- the commit graph: one commit per chapter, HEAD is where the reader is; click a commit to go there -->
 <svg id="rail" width="1920" height="1080"></svg>
@@ -1175,21 +1185,29 @@ document.querySelectorAll('.arrow').forEach(e => {
 
 // the rail: a vertical commit graph down the left edge
 const rail = $('rail'), railTip = $('railTip');
-const RX = 64, RY0 = 176, RY1 = 930;        // the rail starts below the branch list (you, +, up to three branches)
+const RX = 112, RY0 = 176, RY1 = 930;        // the rail starts below the branch list (you, +, up to three branches)
 const ry = i => RY0 + (RY1 - RY0) * i / (COMMITS.length - 1);
 const railBase = sv('line', { x1: RX, x2: RX, y1: RY0, y2: RY1, stroke: '#d0d7de', 'stroke-width': 2 }, rail);
 const railDone = sv('line', { x1: RX, x2: RX, y1: RY0, y2: RY0, stroke: '#1f2328', 'stroke-width': 2.5 }, rail);
 // branches opened with "+": one lane each, to the right of the main line (see BRANCHES)
 const LX = k => RX + 17 * (k + 1);
 const lanes = [0, 1, 2].map(k => ({ path: sv('path', { fill: 'none', stroke: '#8c959f', 'stroke-width': 2.5, 'stroke-linecap': 'round', opacity: 0 }, rail) }));
+const LABS = ['survey', 'your row', 'join', 'ch1 · room', 'ch1 · roles', 'ch2 · peers', 'ch3 · pay', 'ch4 · skills', 'ch5 · AI', 'roadmap', 'your turn', 'v1.0'];
+const gutter = sv('rect', { x: 0, y: RY0 - 24, width: 260, height: RY1 - RY0 + 48, fill: 'transparent' }, rail);   // hover: show the chapter names
+gutter.style.pointerEvents = 'all';
+let labsPinned = false;
+gutter.addEventListener('mouseenter', () => rail.classList.add('labs'));
+rail.addEventListener('mouseleave', () => { if (!labsPinned) rail.classList.remove('labs'); });
+gutter.addEventListener('click', () => { labsPinned = !labsPinned; rail.classList.toggle('labs', labsPinned); });
 const nodes = COMMITS.map((c, i) => {
   const g = sv('g', { class: 'node' }, rail);
   sv('circle', { cx: RX, cy: ry(i), r: 12, fill: 'transparent' }, g);           // a larger hit area
   const dot = sv('circle', { cx: RX, cy: ry(i), r: 5, fill: '#fff', stroke: '#1f2328', 'stroke-width': 2.5 }, g);
-  g.addEventListener('mouseenter', () => { railTip.innerHTML = `<span class="sha">${c.sha}</span>${c.msg}`; railTip.style.left = '96px'; railTip.style.top = (ry(i) - 13) + 'px'; railTip.style.opacity = 1; });
+  const lab = sv('text', { class: 'lab', x: RX + 22, y: ry(i) + 5 }, g); lab.textContent = LABS[i] || c.msg.split(':')[0];
+  g.addEventListener('mouseenter', () => { railTip.innerHTML = `<span class="sha">${c.sha}</span>${c.msg}`; railTip.style.left = '250px'; railTip.style.top = (ry(i) - 13) + 'px'; railTip.style.opacity = 1; rail.classList.add('labs'); });
   g.addEventListener('mouseleave', () => { railTip.style.opacity = 0; });
   g.addEventListener('click', () => { if (surveyed || c.t <= GATE) window.scrollTo({ top: scrollAtTime(settle(c)), behavior: 'smooth' }); });
-  return { c, dot, y: ry(i) };
+  return { c, dot, lab, y: ry(i) };
 });
 lanes.forEach((ln, k) => {                                              // each branch's one commit: that person's file
   ln.node = sv('g', { class: 'node', opacity: 0 }, rail);
@@ -1199,7 +1217,7 @@ lanes.forEach((ln, k) => {                                              // each 
 const headG = sv('g', {}, rail);
 const headDot = sv('circle', { cx: RX, r: 8, fill: '#d45d00', stroke: '#fff', 'stroke-width': 2.5 }, headG);
 const headTxt = sv('text', { x: RX + 16, 'font-family': 'JetBrains Mono', 'font-size': 13, 'font-weight': 700, fill: '#d45d00' }, headG);
-headTxt.textContent = 'HEAD';
+headTxt.textContent = '';                     // the orange chapter name says where HEAD is
 function railRender(t) {
   let i = 0; while (i < COMMITS.length - 1 && t >= COMMITS[i + 1].t) i++;
   const a = COMMITS[i], b = COMMITS[Math.min(i + 1, COMMITS.length - 1)];
@@ -1208,7 +1226,7 @@ function railRender(t) {
   const hX = headOn < 0 ? RX : lerp(RX, LX(headOn), laneK(headOn, y));   // on an explored branch HEAD rides its lane
   headDot.setAttribute('cy', y); headDot.setAttribute('cx', hX); headTxt.setAttribute('y', y + 4.5); headTxt.setAttribute('x', hX + 16);
   railDone.setAttribute('y2', y);
-  nodes.forEach((n, j) => n.dot.setAttribute('fill', j <= i ? '#1f2328' : '#fff'));
+  nodes.forEach((n, j) => { n.dot.setAttribute('fill', j <= i ? '#1f2328' : '#fff'); n.lab.setAttribute('class', 'lab' + (j === i ? ' on' : j < i ? ' done' : '')); });
   const vis = 1 - P(t, 156.5, .8);                                  // the ending draws its own graph
   rail.style.opacity = vis; railTip.style.visibility = vis > .5 ? 'visible' : 'hidden';
   const bv = vis * (surveyed && t > 31.1 ? 1 : 0);                 // from "you just joined" on: the branch list and its "+"
@@ -1426,6 +1444,7 @@ function drawBranches() {
     ln.node.setAttribute('opacity', 1); ln.node.style.pointerEvents = 'auto';
   });
   const n = explored.length;
+  nodes.forEach(nd => nd.lab.setAttribute('x', RX + 22 + 17 * n));     // chapter names clear the branch lanes
   blist.innerHTML = `<div><button type="button" data-b="-1" class="${headOn < 0 ? 'cur' : ''}">${headOn < 0 ? '* ' : '  '}you</button>`
     + `<button type="button" class="plus" data-b="new" aria-label="Explore others"${n >= MAXB ? ' disabled' : ''}>+</button><span class="cnt">${n}/${MAXB}</span></div>`
     + explored.map((b, k) => `<div class="row2"><button type="button" data-b="${k}" class="${headOn === k ? 'cur' : ''}">${headOn === k ? '* ' : '  '}${b.p.name.toLowerCase()}</button><button type="button" class="del" data-del="${k}" aria-label="Delete branch ${b.p.name}">×</button></div>`).join('');
