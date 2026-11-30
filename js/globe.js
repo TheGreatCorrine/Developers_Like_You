@@ -21,7 +21,6 @@ function StoryGlobe(stage, G, opt) {
   const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
   const P = (t, a, d) => cl((t - a) / d), ss = (a, b, x) => { const k = cl((x - a) / (b - a)); return k * k * (3 - 2 * k); };
   const eio = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   const cv = document.createElement('canvas'); cv.id = 'globe'; cv.setAttribute('aria-hidden', 'true');
   cv.style.cssText = 'position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;opacity:0';
@@ -66,7 +65,7 @@ function StoryGlobe(stage, G, opt) {
   let C = null;                                          // colours from the page's variables
   const readColours = () => {
     const s = getComputedStyle(document.documentElement), v = n => s.getPropertyValue(n).trim();
-    C = { dot: v('--mute2'), ink: v('--navy'), you: LOCKED[document.documentElement.dataset.cvd] || LOCKED.std, mute: v('--mute'), rule: v('--rule'), grat: v('--rule2'), card: v('--card'), tint: v('--tint'), bg: v('--bg'), onYou: LOCKED.on };
+    C = { dot: v('--mute2'), you: LOCKED[document.documentElement.dataset.cvd] || LOCKED.std, mute: v('--mute'), rule: v('--rule'), grat: v('--rule2'), card: v('--card'), tint: v('--tint'), bg: v('--bg'), onYou: LOCKED.on };
   };
   readColours();
   let dirty = true;
@@ -79,7 +78,7 @@ function StoryGlobe(stage, G, opt) {
   }
   addEventListener('resize', size); size();
 
-  let rot = null, last = 0, lastKey = '', lastDraw = 0, counts = null, countsKey = '';
+  let rot = null, last = 0, lastKey = '', lastDraw = 0, counts = null, countsKey = '', spin = 0;
   const wrap = d => ((d + 540) % 360) - 180;
 
   function frame(t, scope, head) {
@@ -90,33 +89,38 @@ function StoryGlobe(stage, G, opt) {
     if (op < .003) return;
     const litA = Math.min(1, Math.max(op, Math.min(.55, op * 2)));
     const you = head && head.country, youK = K(you);
+    // "somewhere else": no country of the reader's, so the whole world is theirs, in their blue, slowly turning
+    const world = youK < 0, spinning = world;
+    if (spinning) spin = (spin + dt * 4) % 360;
 
     // the pose: the reveal, handed over to the corner, then the horizon
     const turn = eio(P(ts, RV[0], 1.5));
     const Z = youK >= 0 ? G.zoom[youK] : 1, zi = eio(P(ts, RV[0] + 1.35, 1)) * (1 - eio(P(ts, RV[1] - .9, .9))), z = 1 + (Z - 1) * zi;
-    const cY = centre(you), rv = { cx: REVEAL.cx, cy: REVEAL.cy + (z - 1) * REVEAL.R * Math.sin(REVEAL.lift * RAD), R: REVEAL.R * z, lam: -cY[0] + 70 * (1 - turn), phi: -cY[1] + REVEAL.lift };
-    const sc = scope && scope !== ALL ? scope : you, cS = centre(sc);
+    const cY = centre(you), rv = { cx: REVEAL.cx, cy: REVEAL.cy + (z - 1) * REVEAL.R * Math.sin(REVEAL.lift * RAD), R: REVEAL.R * z, lam: -cY[0] + 70 * (1 - turn) - spin, phi: -cY[1] + REVEAL.lift };
+    const sc = scope && scope !== ALL && !world ? scope : you, cS = centre(sc);
     const end = eio(P(ts, END[0], 2)), hand = eio(P(ts, RV[1] - .3, 2.2));
-    const pk = { cx: lerp(PARK.cx, HORIZON.cx, end), cy: lerp(PARK.cy, HORIZON.cy, end), R: lerp(PARK.R, HORIZON.R, end), lam: -cS[0], phi: -cS[1] + lerp(PARK.lift, HORIZON.lift, end) };
+    const pk = { cx: lerp(PARK.cx, HORIZON.cx, end), cy: lerp(PARK.cy, HORIZON.cy, end), R: lerp(PARK.R, HORIZON.R, end), lam: -cS[0] - spin, phi: -cS[1] + lerp(PARK.lift, HORIZON.lift, end) };
     const goal = hand <= 0 ? rv : { cx: lerp(rv.cx, pk.cx, hand), cy: lerp(rv.cy, pk.cy, hand), R: lerp(rv.R, pk.R, hand), lam: rv.lam + wrap(pk.lam - rv.lam) * hand, phi: lerp(rv.phi, pk.phi, hand) };
     // follow the story exactly until the corner; after that, a new scope country turns in over about 1.6 s
-    if (!rot || ts < RV[1] + 2 || reduced.matches) rot = { ...goal };
+    if (!rot || ts < RV[1] + 2) rot = { ...goal };
     else { const k = 1 - Math.exp(-dt * 3); rot.lam += wrap(goal.lam - rot.lam) * k; rot.phi += (goal.phi - rot.phi) * k; rot.cx = goal.cx; rot.cy = goal.cy; rot.R = goal.R; }
 
-    // what is lit: at the reveal the reader's country; afterwards the scope country (the reader's colour only when it is HEAD's)
-    const revealing = hand < .5, sK = scope && scope !== ALL ? K(scope) : -1;
-    const lit = revealing ? youK : sK, litColour = lit >= 0 && lit === youK ? C.you : C.ink;
+    // what is lit: at the reveal the reader's country; afterwards the scope country (the reader's colour only when it is HEAD's);
+    // for "somewhere else" no single country: all the land is in the reader's colour instead
+    const revealing = hand < .5, sK = scope && scope !== ALL && !world ? K(scope) : -1;
+    const lit = revealing ? youK : sK, litYou = lit >= 0 && lit === youK;
     const cols = revealing ? eio(P(ts, RV[0] + 1.6, 1)) * (1 - hand * 2) : 0;
     if (cols > 0 && head && head.heat) {
       const key = head.heat.join();
       if (key !== countsKey) { countsKey = key; counts = opt.counts(head.heat[0], head.heat[1]); }
     }
-    const pulsing = !reduced.matches && youK >= 0 && ((ts >= RV[0] + 1.15 && ts < RV[1]) || ts >= END[0] + 1);
+    const pulsing = youK >= 0 && ((ts >= RV[0] + 1.15 && ts < RV[1]) || ts >= END[0] + 1);
     const fadeL = hand < 1 ? 130 * zi : 0, clipTop = end > 0 ? 975 : -1;
-    const key = [rot.cx, rot.cy, rot.R, rot.lam, rot.phi].map(v => v.toFixed(2)).join() + `|${lit}|${litColour}|${youK}|${cols.toFixed(3)}|${zi.toFixed(3)}|${fadeL.toFixed(1)}|${clipTop}|${op.toFixed(3)}`;
+    const key = [rot.cx, rot.cy, rot.R, rot.lam, rot.phi].map(v => v.toFixed(2)).join() + `|${lit}|${litYou}|${C.you}|${youK}|${cols.toFixed(3)}|${zi.toFixed(3)}|${fadeL.toFixed(1)}|${clipTop}|${op.toFixed(3)}`;
     if (!dirty && key === lastKey && !(pulsing && now - lastDraw > 33)) return;
+    if (!dirty && spinning && now - lastDraw < 33) return;          // a turning globe redraws at about 30 fps
     dirty = false; lastKey = key; lastDraw = now;
-    draw(rot, { a: op, litA, z, lit, litColour, youK, focusK: youK, zi, cols, pulse: pulsing ? (now / 1600) % 1 : -1, youDot: youK >= 0, fadeL, clipTop, unzoomedR: rot.R / z });
+    draw(rot, { a: op, litA, z, world, lit, litYou, youK, focusK: youK, zi, cols, pulse: pulsing ? (now / 1600) % 1 : -1, youDot: youK >= 0, fadeL, clipTop, unzoomedR: rot.R / z });
   }
 
   function draw(p, o) {
@@ -145,19 +149,21 @@ function StoryGlobe(stage, G, opt) {
       if (sx < x0 || sx < -6 || sx > W + 6 || sy < -6 || sy > H + 6 || (o.clipTop > 0 && sy < o.clipTop - 30)) return;
       const lam2 = Math.max(0, east * LIGHT[0] + north * LIGHT[1] + depth * LIGHT[2]);
       const on = o.lit >= 0 && D.c[i] === o.lit + 1;
-      const r = on ? r0 * 1.45 * (Lf && D === Lf.dots ? Math.min(1, .45 + .55 * (o.z - 1) / (Lf.z - 1)) : 1) : r0 * (.55 + .45 * depth), path2 = on ? litPath : bands[Math.min(NB - 1, Math.floor(cl((.12 + .68 * depth * depth) * (.6 + .4 * lam2) * a0) * NB / .82))];
+      const r = on ? r0 * 1.45 * (Lf && D === Lf.dots ? Math.min(1, .45 + .55 * (o.z - 1) / (Lf.z - 1)) : 1) : r0 * (.55 + .45 * depth) * (o.world ? 1.12 : 1), path2 = on ? litPath : bands[Math.min(NB - 1, Math.floor(cl((.12 + .68 * depth * depth) * (.6 + .4 * lam2) * a0) * NB / .82))];
       path2.moveTo(sx + r, sy); path2.arc(sx, sy, r, 0, 2 * Math.PI);
     };
     for (let i = 0; i < base.n; i++) { if (Lf && base.c[i] === lit1) continue; const a = F && F.inCap[i] ? 1 - fb : 1; if (a > .02) plot(base, i, a); }
     if (F && fb > .02) for (let i = 0; i < F.dots.n; i++) if (!(Lf === F && F.dots.c[i] === lit1)) plot(F.dots, i, fb);
     if (Lf) for (let i = 0; i < Lf.dots.n; i++) if (Lf.dots.c[i] === lit1) plot(Lf.dots, i, 1);
-    ctx.fillStyle = C.dot;
-    bands.forEach((b, i) => { ctx.globalAlpha = (i + .5) * .82 / NB * o.a; ctx.fill(b); });
+    // all the land is the reader's when they are "somewhere else": it takes their colour and the lit strength, a little darker
+    ctx.fillStyle = o.world ? C.you : C.dot;
+    bands.forEach((b, i) => { ctx.globalAlpha = Math.min(1, (i + .5) * .82 / NB * (o.world ? 1.25 : 1)) * (o.world ? o.litA : o.a); ctx.fill(b); });
     ctx.globalAlpha = o.litA;
     if (o.lit >= 0) {
-      ctx.globalAlpha = o.litA * (1 - .45 * o.cols); ctx.fillStyle = o.litColour; ctx.fill(litPath); ctx.globalAlpha = o.litA;
+      // the reader's own country is filled in their blue; another scope country is the same blue as an outline with light dots
+      ctx.globalAlpha = o.litA * (1 - .45 * o.cols) * (o.litYou ? 1 : .4); ctx.fillStyle = C.you; ctx.fill(litPath); ctx.globalAlpha = o.litA;
       ctx.beginPath(); path(G.outlines[o.lit]); ctx.globalAlpha = .08 * o.litA; ctx.fill(); ctx.globalAlpha = o.litA;
-      ctx.strokeStyle = o.litColour; ctx.lineWidth = 2; ctx.stroke();
+      ctx.strokeStyle = C.you; ctx.lineWidth = o.litYou ? 2 : 2.4; ctx.stroke();
     }
 
     // the pin: one, on the reader's own country, with the count of developers like them there (same role, same years:
