@@ -3,8 +3,8 @@
 CSC316 Final Project, Fall 2026 · Corrine Xiang · Andy Chen · Clovis Zhu
 
 - **Website:** https://thegreatcorrine.github.io/Developers_Like_You/
-- **Video:** `video/<final-video>.mp4` <!-- TODO -->
-- **Process book:** `docs/`
+- **Video:** included in our submission ZIP
+- **Process book:** included in our submission ZIP (PDF)
 
 A scroll-driven data story on the 2025 Stack Overflow Developer Survey: answer three survey questions and see where you stand among 49,191 developers.
 
