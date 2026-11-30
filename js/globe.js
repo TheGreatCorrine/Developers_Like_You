@@ -12,9 +12,11 @@
    index.html calls globe.frame(t, scope, head) every animation frame, and globe.landing() for where the row lands. */
 function StoryGlobe(stage, G, opt) {
   'use strict';
-  // The globe's colour for the reader is locked: it is not a page variable, so the light/dark theme, the colour-vision
-  // modes and their greyscale filter, or a stylesheet cannot change it. Change it here only, on purpose.
-  const LOCKED = Object.freeze({ you: '#3388BB', onYou: '#FFFFFF' });
+  // The globe's colour for the reader is locked to #3388BB: it is not a page variable, so the light/dark theme or a
+  // stylesheet cannot change it. Only the colour-vision modes may, through this fixed table: red-green readers tell this
+  // blue apart, so it stays; blue-yellow readers see it as a grey as light as the land dots, so it goes darker to read by
+  // lightness (as the page's HEAD does); greyscale is the page's own filter on #stage. Change it here only, on purpose.
+  const LOCKED = Object.freeze({ std: '#3388BB', rg: '#3388BB', by: '#1F5F8B', mono: '#3388BB', on: '#FFFFFF' });
   const W = 1920, H = 1080, RAD = Math.PI / 180, ALL = opt.all;
   const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
   const P = (t, a, d) => cl((t - a) / d), ss = (a, b, x) => { const k = cl((x - a) / (b - a)); return k * k * (3 - 2 * k); };
@@ -22,10 +24,8 @@ function StoryGlobe(stage, G, opt) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   const cv = document.createElement('canvas'); cv.id = 'globe'; cv.setAttribute('aria-hidden', 'true');
-  cv.style.cssText = 'position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none;opacity:0';
-  stage.before(cv);                                      // beneath the see-through stage: under every scene, outside its filters
-  const follow = () => { if (cv.style.transform !== stage.style.transform) cv.style.transform = stage.style.transform; };
-  follow();
+  cv.style.cssText = 'position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;opacity:0';
+  stage.prepend(cv);                                     // under every scene, and inside the stage's display-setting filters
   const ctx = cv.getContext('2d');
 
   // every dot as a unit vector, so a frame is a few multiplications per dot
@@ -66,7 +66,7 @@ function StoryGlobe(stage, G, opt) {
   let C = null;                                          // colours from the page's variables
   const readColours = () => {
     const s = getComputedStyle(document.documentElement), v = n => s.getPropertyValue(n).trim();
-    C = { dot: v('--mute2'), ink: v('--navy'), you: LOCKED.you, mute: v('--mute'), rule: v('--rule'), grat: v('--rule2'), card: v('--card'), tint: v('--tint'), bg: v('--bg'), onYou: LOCKED.onYou };
+    C = { dot: v('--mute2'), ink: v('--navy'), you: LOCKED[document.documentElement.dataset.cvd] || LOCKED.std, mute: v('--mute'), rule: v('--rule'), grat: v('--rule2'), card: v('--card'), tint: v('--tint'), bg: v('--bg'), onYou: LOCKED.on };
   };
   readColours();
   let dirty = true;
@@ -84,7 +84,6 @@ function StoryGlobe(stage, G, opt) {
 
   function frame(t, scope, head) {
     const now = performance.now(), dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
-    follow();                                            // the stage's fit() transform, which this canvas copies
     const ts = t - .15;                                  // the scenes' own clock (render() shifts time the same way)
     const op = strength(ts);
     cv.style.opacity = op < .003 ? 0 : 1;
