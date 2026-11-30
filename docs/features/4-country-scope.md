@@ -15,8 +15,8 @@ Readers always know whose answers a chart shows, and can look at one country acr
 | --- | --- |
 | Default country | The picked card's country (Alex → Canada). The reader can change it at any time. Before a card is picked (and on `?t=` stills) the default is Alex's, Canada. |
 | Country list | All respondents + the current five: Canada, United States, United Kingdom, Germany, India. |
-| Crowd of dots (intro, "Who's in the room?") | Stays all 2025 respondents and says so (`ALL RESPONDENTS · 2025 · N = 49,191`). The switch first appears with the Chapter 1 bars. |
-| Switch | Top right of the stage, `SHOWING` + a menu, visible from the Chapter 1 bars to the end of S12. On its first appearance a hint underneath says whose country it is (`Alex's country · change it any time`). |
+| Crowd of dots (intro, "Who's in the room?") | Stays all 2025 respondents and says so (`ALL RESPONDENTS · 2025 · N = 49,191`). The switch first appears with the roles bars. |
+| Switch | Top right of the stage, `SHOWING` + a menu, visible from the roles bars to the end of S12. On its first appearance a hint underneath says whose country it is (`Alex's country · change it any time`). |
 | Scope label | Each chart subtitle starts with its scope in navy: `CANADA · 2025 · N = 1,305`, then the existing measure text in grey. N is that chart's own base. The AI trend shows one N per year. |
 | "All respondents" | 13,754 people (28%) gave no country, so the all-scope is called "All respondents", not "All countries". |
 | Sentences | Claims are recomputed for the selected scope. Where a claim does not hold in a scope, a prewritten sentence that matches the data is shown instead (see below). |
@@ -51,14 +51,14 @@ An independent script (standard pandas, not sharing code with `build_data.py`) r
 
 | Place | Holds | Otherwise |
 | --- | --- | --- |
-| Ch. 2 caption 1 | "These roles have a lot of early-career peers." | "More than in other roles, but most have 6+ years of experience." |
-| Ch. 3 pay note | "Median pay rises from ~A to ~B by C years, then levels off." | Peak in last band: "Median pay rises from ~A to ~B. Growth slows after 11–20 years." · Last band under 30: "Median pay rises from ~A to ~B by C years. Too few answers after that." |
-| Ch. 5 headline | "…but trust is falling." | "…but trust hasn't kept up." |
-| Ch. 5 panel | "Newer developers use AI more." | "About the same at both career stages." |
+| Peers caption 1 | "These roles have a lot of early-career peers." | "More than in other roles, but most have 6+ years of experience." |
+| Pay note | "Median pay rises from ~A to ~B by C years, then levels off." | Peak in last band: "Median pay rises from ~A to ~B. Growth slows after 11–20 years." · Last band under 30: "Median pay rises from ~A to ~B by C years. Too few answers after that." |
+| AI headline | "…but trust is falling." | "…but trust hasn't kept up." |
+| AI panel | "Newer developers use AI more." | "About the same at both career stages." |
 
 ## Acceptance
 
-1. Every chart from Chapter 1 to S12 shows its scope; the crowd says "All respondents".
+1. Every chart from the roles bars to S12 shows its scope; the crowd says "All respondents".
 2. Changing the switch updates every chart, caption and sentence; values ease, no flash, no console errors.
 3. Picking a card sets the switch to that person's country.
 4. With All respondents the pay chart shows the note and five buttons; a button sets that country.
@@ -74,7 +74,7 @@ Data
 - Every per-country number matches the independent check script (results in the table above and in `data/PROVENANCE.md`).
 
 Page (local server, built-in browser; `?t=<s>&country=<name>`)
-- All six scopes, chapters 1–5 and S12: subtitles, captions and variant sentences read as listed above; chart values after switching equal the CSVs (bars, heatmap row, pay medians, Rust/Go, AI points, AI by experience).
+- All six scopes, every section from crowd to AI and S12: subtitles, captions and variant sentences read as listed above; chart values after switching equal the CSVs (bars, heatmap row, pay medians, Rust/Go, AI points, AI by experience).
 - No text overflows its box or the stage in any scope.
 - Picking Maya sets the switch to India and the hint to "Maya's country"; picking Priya sets United States. Changing the switch by hand hides the hint.
 - "All respondents" on the pay chart shows the note; the Germany button sets Germany and the chart returns with its own axis.

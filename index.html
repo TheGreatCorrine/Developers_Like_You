@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* The story is a repository: the reader's answers are the main line "you", each chapter a commit, the reader is HEAD.
+  /* The story is a repository: the reader's answers are the main line "you", each section a commit, the reader is HEAD.
      bg      #ffffff  a clean working tree (no cream: the page has no mood of its own)
      navy    #1f2328  text and neutral marks (the ink of a commit message)
      accent  #0c7b93  HEAD (you, or a person you explore): a deep teal
@@ -199,7 +199,7 @@ body.xp #xpBack,body.xp #xpPop{display:block}
 .flab{position:absolute;top:347px;font:400 15px/20px var(--mono);letter-spacing:.12em;color:var(--mute2)}
 /* scope: which respondents a chart shows (first part of each subtitle) */
 .sub .scope{color:var(--navy);font-weight:500}
-/* country switch, top right; it scopes every chart from chapter 1 to the end */
+/* country switch, top right; it scopes every chart from the roles bars to the end */
 #cswitch{position:absolute;right:144px;top:189px;width:420px;height:130px;z-index:30;opacity:0;transform:scale(.84);transform-origin:-346px 351px}   /* follows the content column; on the scope line, below the title */
 #cswitch .lab,#chint{display:none!important}     /* above the menu they would sit level with the title again */
 #cswitch .lab{position:absolute;right:0;top:0;font:500 15px/20px var(--mono);letter-spacing:.2em;color:var(--mute)}
@@ -308,7 +308,7 @@ body.cfg #cfgPop{display:block;animation:edin .24s cubic-bezier(.2,.8,.2,1)}
 /* HEAD tags open the edit panel */
 .tag{cursor:pointer}
 .tag:hover{filter:brightness(1.1)}
-.chap .ref{cursor:pointer}
+.kicker .ref{cursor:pointer}
 #blist .edit{display:inline-block;width:22px;height:22px;padding:0;margin-left:2px;text-align:center;color:var(--mute);font:500 15px/22px var(--sans);transform:scaleX(-1)}   /* the pencil faces left, at you */
 #blist .edit.on{color:var(--accent);background:var(--accent-bg)}   /* the edit panel is open: a second click closes it */
 /* heatmap legend, GitHub contribution style */
@@ -329,7 +329,7 @@ body.cfg #cfgPop{display:block;animation:edin .24s cubic-bezier(.2,.8,.2,1)}
 body.pal #palBack,body.pal #pal{display:block}
 #keys{display:none!important;position:absolute;right:46px;bottom:26px;font:500 14px/20px var(--mono);color:var(--mute);z-index:42;transition:opacity .4s;white-space:nowrap}   /* hidden: j/k, ⌘K and hover still work, for readers who find them */
 #keys kbd{font:600 13px var(--mono);border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--card);color:var(--navy);margin:0 3px}
-/* the commit graph: the story's history, one commit per chapter; HEAD is where you are */
+/* the commit graph: the story's history, one commit per section; HEAD is where you are */
 /* layout: the rail gets its own gutter on the left; everything else scales to 84% into the column to its right
    (x 282–1716), so the story sits in the middle and the commit graph reads as its table of contents */
 #content{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(.84);transform-origin:1010px 540px}
@@ -418,7 +418,7 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 <body>
 <div id="scrollspace"></div>
 <div id="palBack"></div>
-<div id="pal" role="dialog" aria-label="Command palette"><input id="palIn" placeholder="Jump to a chapter, switch the country…" autocomplete="off"><ul id="palList"></ul></div>
+<div id="pal" role="dialog" aria-label="Command palette"><input id="palIn" placeholder="Jump to a commit, switch the country…" autocomplete="off"><ul id="palList"></ul></div>
 <div id="stage">
 <div id="content">
 
@@ -486,7 +486,7 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 
 <!-- ============ S5 WHO ============ -->
 <div class="scene" id="s5" data-a="39.8" data-b="47.15" data-o="0.6">
-  <div class="chap" data-t="40.0" style="top:98px">CHAPTER 1</div>
+  <div class="kicker" data-t="40.0" style="top:98px"></div>
   <div class="h2 serif" data-t="40.35" style="top:130px">Who's in the room?</div>
   <div class="sub" data-t="40.6" style="top:234px"><span class="scope">ALL RESPONDENTS · 2025 · N = <span id="crowdN"></span></span> · 1 DOT ≈ 100 PEOPLE</div>
   <div id="glabels"></div>
@@ -502,9 +502,9 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 
 <!-- ============ S6 BARS ============ -->
 <div class="scene" id="s6" data-a="48.0" data-b="60.15" data-o="0.6">
-  <div class="chap" data-t="48.05">CHAPTER 1</div>
+  <div class="kicker" data-t="48.05"></div>
   <div class="h2 serif" data-t="48.25">Where do developers actually work?</div>
-  <div class="sub" data-t="48.65"><span class="scope" data-scope="bars"></span> · SHARE OF RESPONDENTS WHO REPORTED A ROLE</div>
+  <div class="sub" data-t="48.65"><span class="scope" data-scope="bars"></span></div>
   <div id="bars"></div>
   <div class="abs" data-t="50.6" style="left:450px;top:732px;font-size:21px;line-height:28px;color:var(--mute)">The other <span id="otherPct"></span> are spread across many smaller roles.</div>
   <div id="brole" class="abs" style="left:1450px;top:330px;width:326px;font-size:22px;line-height:32px;color:var(--ink)"></div>
@@ -514,7 +514,7 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 
 <!-- ============ S7 HEATMAP ============ -->
 <div class="scene" id="s7" data-a="60.9" data-b="76.15" data-o="0.6">
-  <div class="chap" data-t="60.95">CHAPTER 2</div>
+  <div class="kicker" data-t="60.95"></div>
   <div class="h2 serif" data-t="61.25">Your starting point: find your peers</div>
   <div class="sub" data-t="61.65"><span class="scope" data-scope="heat"></span> · % OF EACH ROLE IN EACH EXPERIENCE BAND</div>
   <div id="heat"></div>
@@ -528,9 +528,9 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 
 <!-- ============ S8 PAY ============ -->
 <div class="scene" id="s8" data-a="76.95" data-b="91.8" data-o="0.6">
-  <div class="chap" data-t="77.0">CHAPTER 3</div>
+  <div class="kicker" data-t="77.0"></div>
   <div class="h2 serif" data-t="77.3">Growing your career: experience &amp; pay</div>
-  <div class="sub" data-t="77.7"><span class="scope" data-scope="pay"></span> · ANNUAL COMPENSATION (USD) · PROFESSIONAL DEVELOPERS · MEDIAN AND MIDDLE 50%</div>
+  <div class="sub" data-t="77.7"><span class="scope" data-scope="pay"></span> · ANNUAL COMPENSATION (USD)</div>
   <svg width="1920" height="1080" id="paysvg"></svg>
   <div id="scrub"></div>
   <div id="payKey">
@@ -550,7 +550,7 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 
 <!-- ============ S9 SKILLS ============ -->
 <div class="scene" id="s9" data-a="93.2" data-b="106.85" data-o="0.6">
-  <div class="chap" data-t="93.25">CHAPTER 4</div>
+  <div class="kicker" data-t="93.25"></div>
   <div class="h2 serif" data-t="93.45">Building skills: use versus interest</div>
   <div class="sub" data-t="93.75"><span class="scope" data-scope="langs"></span> · SHARE OF RESPONDENTS WHO ANSWERED BOTH LANGUAGE QUESTIONS (%)</div>
   <svg width="1920" height="1080" id="sksvg"></svg>
@@ -563,12 +563,12 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 
 <!-- ============ S10 AI ============ -->
 <div class="scene" id="s10" data-a="108.1" data-b="122.15" data-o="0.6">
-  <div class="chap" data-t="108.15">CHAPTER 5</div>
+  <div class="kicker" data-t="108.15"></div>
   <div class="h2 serif" data-t="108.45">Adapting to change: the rise of AI</div>
   <div class="sub" data-t="108.75"><span class="scope" data-scope="ai"></span> · USE: % OF RESPONDENTS WHO ANSWERED · TRUST: % OF CURRENT AI USERS WHO ANSWERED</div>
   <svg width="1920" height="1080" id="aisvg"></svg>
   <div id="aip" style="opacity:0">
-    <div class="abs mono" style="left:1440px;top:300px;font-size:17px;line-height:21px;letter-spacing:.14em;color:var(--mute);white-space:nowrap">USE AI TOOLS, BY WORK EXPERIENCE ·<br>PROFESSIONAL DEVELOPERS · 2025 ·<br><span style="color:var(--navy);font-weight:500" data-scope="aiExp"></span></div>
+    <div class="abs mono" style="left:1440px;top:300px;font-size:17px;line-height:21px;letter-spacing:.14em;color:var(--mute);white-space:nowrap">USE AI TOOLS, BY WORK EXPERIENCE<br>2025 · <span style="color:var(--navy);font-weight:500" data-scope="aiExp"></span></div>
     <div id="aig1" class="abs" style="left:1440px;top:385px;font-size:22px;line-height:28px;color:var(--navy)"></div>
     <div id="aib1" class="abs" style="left:1440px;top:423px;height:32px;width:0;background:var(--blue);border-radius:3px"></div>
     <div id="aiv1" class="abs serif" style="left:1440px;top:417px;font-size:34px;line-height:44px">0%</div>
@@ -587,7 +587,7 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
   <div class="h2 serif" data-t="123.3"><span class="pnp">Your</span> career roadmap emerges</div>
   <svg width="1920" height="1080" id="rmsvg"></svg>
   <div id="rmlab"></div>
-  <div class="abs mono" data-t="130.15" style="left:195px;top:850px;font-size:18px;line-height:22px;letter-spacing:.12em;color:var(--chap)">STAY ADAPTABLE: AI TOOLS ALL ALONG THE WAY</div>
+  <div class="abs mono" data-t="130.15" style="left:195px;top:850px;font-size:18px;line-height:22px;letter-spacing:.12em;color:var(--accent)">STAY ADAPTABLE: AI TOOLS ALL ALONG THE WAY</div>
   <div class="abs serif" data-t="131.6" style="left:144px;top:920px;font-size:40px;line-height:48px;font-weight:600;white-space:nowrap">Start in front-end or full-stack. Build experience and expertise, then consider roles like solution<br>architect.</div>
   <div class="abs arrow" data-t="133.0" style="left:144px;top:1032px">→ Where do you stand?</div>
 </div>
@@ -606,7 +606,7 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 
 </div><!-- /content -->
 
-<!-- the commit graph: one commit per chapter, HEAD is where the reader is; click a commit to go there -->
+<!-- the commit graph: one commit per section, HEAD is where the reader is; click a commit to go there -->
 <svg id="rail" width="1920" height="1080"></svg>
 <div id="railTip"></div>
 <div id="hc" role="status" aria-live="polite"></div>
@@ -622,7 +622,7 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 </div>
 <div id="keys"><kbd>j</kbd><kbd>k</kbd> commits &nbsp;·&nbsp; <kbd>⌘K</kbd> command palette &nbsp;·&nbsp; hover any mark</div>
 
-<!-- country switch: one setting for every chart from chapter 1 to the end -->
+<!-- country switch: one setting for every chart from the roles bars to the end -->
 <div id="cswitch">
   <div class="lab">SHOWING</div>
   <div class="selw"><select class="sel" id="selCountry" aria-label="Whose answers the charts show"></select></div>
@@ -673,7 +673,7 @@ function fade(e, t, a, d = .6, dy = 0) { const k = eo(P(t, a, d)); e.style.opaci
 let rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
 
 /* ---------- scope: whose answers the charts show ----------
-   One setting for every chart from chapter 1 to the end. Picking a card sets it to that person's
+   One setting for every chart from the roles bars to the end. Picking a card sets it to that person's
    country; the switch (top right) changes it. Chart values ease from the old scope to the new one. */
 const ALL = DATA.countries[0];                 // 'All respondents'
 const SCOPES = DATA.scopes;
@@ -758,7 +758,7 @@ const svYears = $('svYears'), svRole = $('svRole'), svCountry = $('svCountry'), 
 const SV = [svYears, svRole, svCountry, svGuess];
 const ROLE_WORD = { 'Full-stack': 'full-stack', 'Back-end': 'back-end', 'Front-end': 'front-end', 'Architect': 'architecture', 'Enterprise / desktop': 'enterprise / desktop' };
 SV.forEach(e => e.add(new Option('', '')));
-for (let y = 0; y <= 50; y++) svYears.add(new Option(String(y), y)); svYears.add(new Option('50+', 51));
+HCx.forEach((b, i) => svYears.add(new Option(i ? b : '0–5', i)));        // the same bands as the heatmap (0 counts with 1–5)
 HRx.forEach((r, i) => svRole.add(new Option(ROLE_WORD[r] || r.toLowerCase(), i)));
 DATA.countries.slice(1).forEach(c => svCountry.add(new Option(c, c))); svCountry.add(new Option('somewhere else', ALL));
 [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000].forEach(g => svGuess.add(new Option(nf(g), g)));
@@ -769,7 +769,7 @@ function closeMenus(except) { document.querySelectorAll('.blank.open').forEach(b
 SV.forEach(sel => {
   const blank = sel.parentElement, bv = document.createElement('button'), menu = document.createElement('div');
   bv.type = 'button'; bv.className = 'bv'; bv.setAttribute('aria-haspopup', 'listbox'); bv.setAttribute('aria-label', sel.getAttribute('aria-label'));
-  menu.className = 'menu' + (sel === svYears ? ' grid' : ''); menu.setAttribute('role', 'listbox');
+  menu.className = 'menu'; menu.setAttribute('role', 'listbox');
   [...sel.options].filter(o => o.value !== '').forEach(o => {
     const it = document.createElement('button'); it.type = 'button'; it.setAttribute('role', 'option'); it.dataset.v = o.value; it.textContent = o.text;
     it.addEventListener('click', () => { sel.value = o.value; sel.dispatchEvent(new Event('change', { bubbles: true })); blank.classList.remove('open'); bv.focus({ preventScroll: true }); });
@@ -782,7 +782,7 @@ SV.forEach(sel => {
   bv.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
   menu.addEventListener('click', e => e.stopPropagation());
   menu.addEventListener('keydown', e => {
-    const its = items(), i = its.indexOf(document.activeElement), step = sel === svYears ? 9 : 1;
+    const its = items(), i = its.indexOf(document.activeElement), step = 1;
     const go = j => { const t = its[Math.max(0, Math.min(its.length - 1, j))]; t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest' }); };
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); blank.classList.remove('open'); bv.focus({ preventScroll: true }); }
     else if (e.key === 'ArrowDown') { e.preventDefault(); go(i + step); } else if (e.key === 'ArrowUp') { e.preventDefault(); go(i - step); }
@@ -792,7 +792,7 @@ SV.forEach(sel => {
 });
 document.addEventListener('click', () => closeMenus(null));
 function fitBlank(sel) {                       // each blank is as wide as its answer (or a fixed width while empty)
-  const big = sel === svGuess ? 60 : 84, empty = { svYears: 150, svRole: 400, svCountry: 360, svGuess: 210 }[sel.id];
+  const big = sel === svGuess ? 60 : 84, empty = { svYears: 190, svRole: 400, svCountry: 360, svGuess: 210 }[sel.id];
   fitCtx.font = `800 ${big}px "Mona Sans", sans-serif`;
   const tx = sel.value === '' ? '' : sel.options[sel.selectedIndex].text, bv = bvOf.get(sel);
   bv.textContent = tx || '\u00a0';
@@ -800,8 +800,8 @@ function fitBlank(sel) {                       // each blank is as wide as its a
   [...bv.nextElementSibling.children].forEach(i => i.setAttribute('aria-selected', String(i.dataset.v === sel.value)));
 }
 function svRead() {
-  const y = Math.max(0, +svYears.value || 0);
-  return { r: +svRole.value || 0, c: bandOfYears(y), loc: svCountry.value || ALL, years: y > 50 ? '50+' : y, guess: +svGuess.value || 0 };
+  const c = Math.max(0, +svYears.value || 0), y = span(HCx[c])[0];   // a band; its first year stands in where a number is needed
+  return { r: +svRole.value || 0, c, loc: svCountry.value || ALL, years: c ? y : 0, guess: +svGuess.value || 0 };
 }
 const svDone = () => SV.every(e => e.value !== '');
 function svUpdate() {
@@ -828,11 +828,11 @@ rtab.innerHTML = `<div class="tr th">${td('ResponseId', 'WorkExp', 'DevType', 'C
   + REAL.map(p => `<div class="tr rr">${td(p.rid, p.work || 'NA', p.devType, p.country)}</div>`).join('')
   + `<div class="more">… ${nf(DATA.respondents - REAL.length)} more rows</div><div class="tr me" id="meRow"></div>`;
 const rrows = [...rtab.querySelectorAll('.rr')], rmore = rtab.querySelector('.more'), rth = rtab.querySelector('.th'), meRow = $('meRow');
-function fillRow() { meRow.innerHTML = td(`${nf(DATA.respondents + 1)} (you)`, mine.years, HEAT_DEVTYPE[HRx[mine.r]], mine.loc === ALL ? 'NA' : mine.loc); }
+function fillRow() { meRow.innerHTML = td(`${nf(DATA.respondents + 1)} (you)`, mine.c ? HCx[mine.c] : '0–5', HEAT_DEVTYPE[HRx[mine.r]], mine.loc === ALL ? 'NA' : mine.loc); }
 fillRow();
 // identicon: a mirrored 5×5 grid drawn from a file id (used on the explore cards)
 function identicon(seed, size) {
-  let h = 2166136261; for (const ch of String(seed)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  let h = 2166136261; for (const k of String(seed)) { h ^= k.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
   const u = size / 5; let s = '';
   for (let y = 0; y < 5; y++) for (let x = 0; x < 3; x++) {
     h = Math.imul(h ^ (h >>> 13), 0x5bd1e995) >>> 0;
@@ -1077,7 +1077,7 @@ function readPalette() {
 }
 readPalette();
 const hcol = v => hscale(Math.min(v, HEAT_MAX));
-// one heatmap layout, used in chapter 2 and on the second page of the last section
+// one heatmap layout, used in peers and on the second page of the last section
 function heatGrid(parent) {
   const rows = HR.map(r => el(`<div class="abs" style="left:145px;top:${hy(r) + 28}px;font-size:23px;line-height:30px;color:var(--navy);white-space:nowrap">${r}</div>`, parent));
   const cells = d3.select(parent).selectAll('div.cell').data(d3.cross(d3.range(HR.length), d3.range(HC.length))).join('div')
@@ -1435,7 +1435,7 @@ function s11(t) {
 function invE(y) { let lo = 0, hi = 1; for (let n = 0; n < 30; n++) { const m = (lo + hi) / 2; if (eio(m) < y) lo = m; else hi = m; } return lo; }
 
 /* ================= WHERE YOU STAND =================
-   "Your turn" is gone: chapter 1 shows HEAD's role and share beside the bars, chapter 2 ends on HEAD's cell,
+   "Your turn" is gone: roles shows HEAD's role and share beside the bars, peers ends on HEAD's cell,
    and the ending's log lists your answers and numbers. What those use stays here. */
 const NOUN = ['full-stack developers', 'back-end developers', 'front-end developers', 'architects', 'enterprise / desktop developers'];
 let explored = [], headOn = -1;   // branches opened with "+" ({p: persona, fork: commit index}, three at most); HEAD: -1 = you
@@ -1455,19 +1455,19 @@ function scopeS12() { setLocator(); }
 
 
 /* ================= THE REPOSITORY =================
-   The reader's answers are the main line "you", each chapter a commit, the reader is HEAD. A short hash is derived from the
-   chapter's message, so it is stable between visits. */
+   The reader's answers are the main line "you", each section a commit, the reader is HEAD. A short hash is derived from the
+   commit's message, so it is stable between visits. */
 const sha = msg => { let h = 2166136261; for (const c of msg) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).padStart(8, '0').slice(0, 7); };
 const COMMITS = [
   { t: 0, id: 's1', msg: 'survey: answer three questions' },
   { t: 7.7, id: 's2', msg: 'add: your answers, one row' },
   { t: 25.3, id: 'sR', msg: 'guess: developers like you' },
-  { t: 39.8, id: 's5', msg: "ch1: who's in the room" },
-  { t: 48.0, id: 's6', msg: 'ch1: where developers work' },
-  { t: 60.9, id: 's7', msg: 'ch2: find your peers' },
-  { t: 76.95, id: 's8', msg: 'ch3: experience and pay' },
-  { t: 93.2, id: 's9', msg: 'ch4: use versus interest' },
-  { t: 108.1, id: 's10', msg: 'ch5: the rise of AI' },
+  { t: 39.8, id: 's5', msg: "crowd: who's in the room" },
+  { t: 48.0, id: 's6', msg: 'roles: where developers work' },
+  { t: 60.9, id: 's7', msg: 'peers: find your peers' },
+  { t: 76.95, id: 's8', msg: 'pay: experience and pay' },
+  { t: 93.2, id: 's9', msg: 'skills: use versus interest' },
+  { t: 108.1, id: 's10', msg: 'ai: the rise of AI' },
   { t: 123.0, id: 's11', msg: 'aha: the roadmap' },
   { t: 137.1, id: 's13', msg: 'tag: v1.0 where do we stand?' }
 ].map(c => ({ ...c, sha: sha(c.msg) }));
@@ -1478,16 +1478,13 @@ function settle(c) {
   const h = HOLDS.find(([a]) => a >= c.t && (!nx || a < nx.t));
   return h ? h[0] + .05 : c.t + 1.5;
 }
-// chapter headers become commit lines
-const chapName = { 'CHAPTER 1': 'chapter 1', 'CHAPTER 2': 'chapter 2', 'CHAPTER 3': 'chapter 3', 'CHAPTER 4': 'chapter 4', 'CHAPTER 5': 'chapter 5', 'THE AHA': 'the aha', 'YOUR TURN': 'your turn' };
-document.querySelectorAll('.chap').forEach(e => {
-  const scene = e.closest('.scene'), c = COMMITS.filter(c => c.id === scene.id)[0] || COMMITS[0];
-  const label = chapName[e.textContent.trim()] || e.textContent.trim().toLowerCase();
+// the kicker above each title keeps only HEAD's tag; the commit and its name are on the rail (the current one stays lit)
+document.querySelectorAll('.kicker').forEach(e => {
   e.style.color = '';
-  e.innerHTML = `<span class="sha">commit ${c.sha}</span> · ${label}<span class="ref">HEAD → <span class="hn">you</span></span>`;
+  e.innerHTML = `<span class="ref" style="margin-left:0">HEAD → <span class="hn">you</span></span>`;
 });
 // the "→" lines become the next checkout
-const NEXT = { s6: 'ch2', s7: 'ch3', s8: 'ch4', s10: 'roadmap', s11: 'v1.0' };
+const NEXT = { s6: 'peers', s7: 'pay', s8: 'skills', s10: 'roadmap', s11: 'v1.0' };
 document.querySelectorAll('.arrow').forEach(e => {
   const id = e.closest('.scene').id;
   e.innerHTML = `<span class="cmd">git checkout ${NEXT[id] || 'next'}</span>` + e.innerHTML.replace(/^\s*→\s*/, '');
@@ -1502,8 +1499,8 @@ const railDone = sv('line', { x1: RX, x2: RX, y1: RY0, y2: RY0, stroke: 'var(--n
 // branches opened with "+": one lane each, to the right of the main line (see BRANCHES)
 const LX = k => RX + 17 * (k + 1);
 const lanes = [0, 1, 2].map(k => ({ path: sv('path', { fill: 'none', stroke: 'var(--mute2)', 'stroke-width': 2.5, 'stroke-linecap': 'round', opacity: 0 }, rail) }));
-const LABS = ['survey', 'your row', 'like you', 'ch1 · room', 'ch1 · roles', 'ch2 · peers', 'ch3 · pay', 'ch4 · skills', 'ch5 · AI', 'roadmap', 'v1.0'];
-const gutter = sv('rect', { x: 0, y: RY0 - 24, width: 260, height: RY1 - RY0 + 48, fill: 'transparent' }, rail);   // hover: show the chapter names
+const LABS = ['survey', 'your row', 'like you', 'crowd', 'roles', 'peers', 'pay', 'skills', 'AI', 'roadmap', 'v1.0'];
+const gutter = sv('rect', { x: 0, y: RY0 - 24, width: 260, height: RY1 - RY0 + 48, fill: 'transparent' }, rail);   // hover: show the commit names
 gutter.style.pointerEvents = 'all';
 let labsPinned = false;
 gutter.addEventListener('mouseenter', () => rail.classList.add('labs'));
@@ -1544,8 +1541,8 @@ function railRender(t) {
   blist.style.opacity = bv; blist.style.pointerEvents = bv > .5 ? 'auto' : 'none';
 }
 
-// the roadmap's stops are commits; each opens the chapter that backs it (TA: clickable roadmap stops)
-const STOP_GO = [66.25, 85.65, 98.05, 70.45];      // composed frames: ch2 entry roles, ch3 pay, ch4 languages, ch2 architects
+// the roadmap's stops are commits; each opens the commit that backs it (TA: clickable roadmap stops)
+const STOP_GO = [66.25, 85.65, 98.05, 70.45];      // composed frames: peers entry roles, pay, skills languages, peers architects
 const STOP_SHA = ['start: a common entry role', 'grow: build experience', 'learn: develop expertise', 'branch: an advanced role'].map(sha);
 msG.forEach((g, i) => {
   g.style.cursor = 'pointer'; g.style.pointerEvents = 'auto';
@@ -1553,7 +1550,7 @@ msG.forEach((g, i) => {
 const openStop = i => () => window.scrollTo({ top: scrollAtTime(STOP_GO[i]), behavior: 'smooth' });
 RLB.forEach((e, i) => {
   e.classList.add('lrow'); e.style.pointerEvents = 'auto';
-  e.insertAdjacentHTML('afterbegin', `<div class="mono" style="font-size:15px;line-height:20px;color:var(--yellow);margin-bottom:6px">${STOP_SHA[i]} · open chapter ↗</div>`);
+  e.insertAdjacentHTML('afterbegin', `<div class="mono" style="font-size:15px;line-height:20px;color:var(--yellow);margin-bottom:6px">${STOP_SHA[i]} · open commit ↗</div>`);
   e.addEventListener('click', openStop(i));
 });
 
@@ -1580,17 +1577,17 @@ function glogLines() {
   const v = S1, pct = x => Math.round(x) + '%', place = country === ALL ? 'all respondents' : country;
   const fe = v.heat.pct[HR.indexOf('Front-end')][0], fs = v.heat.pct[HR.indexOf('Full-stack')][0];
   const up = v.langs.filter(d => d.want > d.used).map(d => d.name), down = v.langs.filter(d => d.want < d.used).map(d => d.name);
-  const pay = v.pay ? (() => { const m = v.pay.map(d => d.median / 1000); const top = d3.maxIndex(m.slice(0, v.pay.map(d => d.shown).lastIndexOf(true) + 1)); return `median pay $${Math.round(m[0])}K → $${Math.round(m[top])}K by ${PXL[top]} years`; })() : 'pay: one country at a time';
+  const pay = v.pay ? (() => { const m = v.pay.map(d => d.median / 1000); const top = d3.maxIndex(m.slice(0, v.pay.map(d => d.shown).lastIndexOf(true) + 1)); return `median pay $${Math.round(m[0])}K → $${Math.round(m[top])}K by ${PXL[top]} years`; })() : 'one country at a time';
   const yl = youLines();
   const ref = (name, on) => `<span class="ref">${on ? 'HEAD → ' : ''}${name}</span>`;
   const main = [
     [COMMITS[10], `(${ref('you', headOn < 0)}, tag: v1.0) where do we stand?`],
     [COMMITS[9], 'aha: start in front-end or full-stack, grow toward architect'],
-    [COMMITS[8], `ch5: AI use ${pct(v.ai.use[0])} → ${pct(v.ai.use[2])}, trust ${pct(v.ai.trust[0])} → ${pct(v.ai.trust[2])}`],
-    [COMMITS[7], `ch4: + ${up.join(', ')}   − ${down.slice(0, 3).join(', ')}${down.length > 3 ? ' …' : ''}`],
-    [COMMITS[6], `ch3: ${pay}`],
-    [COMMITS[5], `ch2: first 1–5 years: ${pct(fe)} of front-end, ${pct(fs)} of full-stack`],
-    [COMMITS[4], `ch1: full-stack is the most common role (${v.bars.fs.toFixed(1)}%) · ${place}`],
+    [COMMITS[8], `ai: use ${pct(v.ai.use[0])} → ${pct(v.ai.use[2])}, trust ${pct(v.ai.trust[0])} → ${pct(v.ai.trust[2])}`],
+    [COMMITS[7], `skills: + ${up.join(', ')}   − ${down.slice(0, 3).join(', ')}${down.length > 3 ? ' …' : ''}`],
+    [COMMITS[6], `pay: ${pay}`],
+    [COMMITS[5], `peers: first 1–5 years: ${pct(fe)} of front-end, ${pct(fs)} of full-stack`],
+    [COMMITS[4], `roles: full-stack is the most common role (${v.bars.fs.toFixed(1)}%) · ${place}`],
     [COMMITS[2], (() => { const d = rvData(); return `guess: ${nf(mine.guess || 0)} → ${nf(d.like)} developers like you`; })()],
     [COMMITS[0], COMMITS[0].msg]
   ];
@@ -1662,13 +1659,13 @@ function applyHead(instant) {
 let glideUntil = 0;
 const EZ = {};
 function ez(k, v) { if (!(k in EZ) || performance.now() > glideUntil) return (EZ[k] = v); return (EZ[k] += (v - EZ[k]) * .2); }
-function editYou(ch) {                       // the edit panel or "this is me": amend "you", check it out, let the markers glide
+function editYou(edit) {                       // the edit panel or "this is me": amend "you", check it out, let the markers glide
   rv = null;                                 // the reveal counts again with the new answers
   ghostMarks();
-  if (ch.years !== undefined) { mine.years = ch.years; mine.c = bandOfYears(ch.years); }
-  if (ch.c !== undefined) { mine.c = ch.c; mine.years = span(HC[ch.c])[0]; }
-  if (ch.r !== undefined) mine.r = ch.r;
-  if (ch.loc !== undefined) mine.loc = ch.loc;
+  if (edit.years !== undefined) { mine.years = edit.years; mine.c = bandOfYears(edit.years); }
+  if (edit.c !== undefined) { mine.c = edit.c; mine.years = span(HC[edit.c])[0]; }
+  if (edit.r !== undefined) mine.r = edit.r;
+  if (edit.loc !== undefined) mine.loc = edit.loc;
   glideUntil = performance.now() + 1000;
   headOn = -1; setCountry(mine.loc, false);
   fillRow(); applyHead(false);
@@ -1750,7 +1747,7 @@ function youOn(m, id, sc) {                  // the reader's number on the chart
   if (id === 's11') { const st = stageOf(c); return `roadmap stop ${st + 1}: ${STOPS[st]} (${HC[c]} years)`; }
   return v.heat.shown[r] ? `${Math.round(v.heat.pct[r][c])}% of ${NOUN[r]}${w} have ${HC[c]} years` : `too few ${NOUN[r]}${w} answered to show a share`;
 }
-let edBase = null, edChap = -1, edMoved = false;
+let edBase = null, edAt = -1, edMoved = false;
 // where the panel sits: top right by default; bottom right where the reader's marker can reach the top right
 const ED_S = .84;                            // the panel's scale (as #content's): its size on the stage is offsetWidth/Height × ED_S
 const ED_AT = { s6: [1540, 600], s8: [1540, 600], s10: [1540, 600], s11: [1540, 600], s13: [1540, 600] };   // s6: below the role line beside the bars
@@ -1769,8 +1766,8 @@ function edSync() {
   [...$('edR').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === mine.r)));
   $('edL').value = mine.loc;
   cfgPop.querySelector('[data-cfgst]').innerHTML = `On branch <b>${headName()}</b>`;
-  const moved = commitAt(cur) !== edChap; edChap = commitAt(cur);
-  const c = COMMITS[edChap], a = youOn(edBase, c.id, edBase.sc), b = youOn(mine, c.id, country);
+  const moved = commitAt(cur) !== edAt; edAt = commitAt(cur);
+  const c = COMMITS[edAt], a = youOn(edBase, c.id, edBase.sc), b = youOn(mine, c.id, country);
   $('edD').innerHTML = `<div class="edh2">git diff · ${c.msg}</div>` + (b === null ? '<div>This chart is the same for everyone: no marker of yours here.</div>'
     : a === b ? `<div>${b}</div><div class="edhint">Change an answer: the marker moves, and the diff shows here.</div>`
     : `<div class="edm">− ${a}</div><div class="edp">+ ${b}</div>`);
@@ -1788,15 +1785,15 @@ cfgPop.querySelector('.edx').addEventListener('click', () => closeCfg());
 })();
 function openCfg() {
   if (!surveyed && still === null) return;
-  closeXp(); hideCard(); edBase = { ...mine, sc: country }; edChap = -1;
+  closeXp(); hideCard(); edBase = { ...mine, sc: country }; edAt = -1;
   document.body.classList.add('cfg'); edSync(); $('edY').focus({ preventScroll: true }); keysUsed();
   if (edMoved) { cfgPop.style.left = cl(cfgPop.offsetLeft, 0, 1920 - cfgPop.offsetWidth * ED_S) + 'px'; cfgPop.style.top = cl(cfgPop.offsetTop, 0, 1072 - cfgPop.offsetHeight * ED_S) + 'px'; }
   edPen();
 }
 function closeCfg() { document.body.classList.remove('cfg'); edPen(); }
 function edPen() { const e = blist.querySelector('[data-edit]'); if (e) { e.classList.toggle('on', cfgOpen()); e.setAttribute('aria-pressed', String(cfgOpen())); } }
-// each chapter's commit line opens the panel too (the HEAD tags on the charts: see INTERACTION)
-document.querySelectorAll('.chap .ref').forEach(e => { e.title = 'Edit your answers (git config --edit · e)'; e.addEventListener('click', openCfg); });
+// each section's HEAD tag opens the panel too (the HEAD tags on the charts: see INTERACTION)
+document.querySelectorAll('.kicker .ref').forEach(e => { e.title = 'Edit your answers (git config --edit · e)'; e.addEventListener('click', openCfg); });
 // "+": explore others. Six real respondents per draw; picking one makes a branch.
 const xpPop = $('xpPop'), xpGrid = $('xpGrid');
 let xpSeed = DATA.cardSeed;
@@ -1842,7 +1839,7 @@ function drawBranches() {
     ln.node.setAttribute('opacity', 1); ln.node.style.pointerEvents = 'auto';
   });
   const n = explored.length;
-  nodes.forEach(nd => nd.lab.setAttribute('x', RX + 22 + 17 * n));     // chapter names clear the branch lanes
+  nodes.forEach(nd => nd.lab.setAttribute('x', RX + 22 + 17 * n));     // commit names clear the branch lanes
   blist.innerHTML = `<div><button type="button" data-b="-1" class="${headOn < 0 ? 'cur' : ''}">${headOn < 0 ? '* ' : '  '}you</button><button type="button" class="edit${cfgOpen() ? ' on' : ''}" data-edit="1" aria-label="Edit your answers" aria-pressed="${cfgOpen()}">✎</button></div>`          // you, then the people you explore, then +
     + explored.map((b, k) => `<div class="row2"><button type="button" data-b="${k}" class="${headOn === k ? 'cur' : ''}">${headOn === k ? '* ' : '  '}${b.p.name.toLowerCase()}</button><button type="button" class="del" data-del="${k}" aria-label="Delete branch ${b.p.name}">×</button></div>`).join('')
     + `<div><button type="button" class="plus" data-b="new" aria-label="Explore others"${n >= MAXB ? ' disabled' : ''}>+</button><span class="cnt">${n}/${MAXB}</span></div>`;
@@ -1913,7 +1910,7 @@ function hot(e, html, onClick, below) {              // make an element hoverabl
 }
 const cnt = (pct, n) => nf(Math.round(pct * n / 100));
 
-// chapter 1 bars (the fill and value sit on the track, so the track takes the pointer)
+// the roles bars (the fill and value sit on the track, so the track takes the pointer)
 B.forEach(b => { b.br.style.pointerEvents = b.nv.style.pointerEvents = 'none'; });
 B.forEach(b => hot(b.tr, () => { const v = bval(S1, b.key); return card(`${bdef[b.i][0]} · ${scopeName()} · 2025`, `${v.toFixed(1)}%`, `${cnt(v, S1.bars.n)} of ${nf(S1.bars.n)} who reported a role`); }));
 // the crowd's groups
@@ -1989,12 +1986,12 @@ aPts.forEach(p => {
 // roadmap stops: the evidence behind each one
 const stopCard = i => () => {
   const H = S1.heat, fe = H.pct[HR.indexOf('Front-end')][0], fs = H.pct[HR.indexOf('Full-stack')][0];
-  if (i === 0) return card(`${STOP_SHA[0]} · evidence: chapter 2`, `${Math.round(fe)}% · ${Math.round(fs)}%`, `of front-end · full-stack developers are in their first 1–5 years (${scopeName()}) · click to open`);
-  if (i === 1) { const d = S1.pay; if (!d) return card(`${STOP_SHA[1]} · evidence: chapter 3`, 'pay rises', 'pick a country to see by how much'); const m = d.map(x => x.median); const top = d3.maxIndex(m.slice(0, d.map(x => x.shown).lastIndexOf(true) + 1));
-    return card(`${STOP_SHA[1]} · evidence: chapter 3`, `${kfmt(m[0] / 1000)} → ${kfmt(m[top] / 1000)}`, `median pay, ${d[0].band} to ${d[top].band} years (${scopeName()}) · click to open`); }
+  if (i === 0) return card(`${STOP_SHA[0]} · evidence: peers`, `${Math.round(fe)}% · ${Math.round(fs)}%`, `of front-end · full-stack developers are in their first 1–5 years (${scopeName()}) · click to open`);
+  if (i === 1) { const d = S1.pay; if (!d) return card(`${STOP_SHA[1]} · evidence: pay`, 'pay rises', 'pick a country to see by how much'); const m = d.map(x => x.median); const top = d3.maxIndex(m.slice(0, d.map(x => x.shown).lastIndexOf(true) + 1));
+    return card(`${STOP_SHA[1]} · evidence: pay`, `${kfmt(m[0] / 1000)} → ${kfmt(m[top] / 1000)}`, `median pay, ${d[0].band} to ${d[top].band} years (${scopeName()}) · click to open`); }
   if (i === 2) { const up = S1.langs.filter(d => d.want > d.used).map(d => d.name).join(', ');
-    return card(`${STOP_SHA[2]} · evidence: chapter 4`, 'JS · SQL · Python', `each used by more than half; more people want ${up} than use them (${scopeName()}) · click to open`); }
-  return card(`${STOP_SHA[3]} · evidence: chapter 2`, `${HC[archPeak]} years`, `where architects peak (${Math.round(H.pct[archRow][archPeak])}%, ${scopeName()}) · click to open`);
+    return card(`${STOP_SHA[2]} · evidence: skills`, 'JS · SQL · Python', `each used by more than half; more people want ${up} than use them (${scopeName()}) · click to open`); }
+  return card(`${STOP_SHA[3]} · evidence: peers`, `${HC[archPeak]} years`, `where architects peak (${Math.round(H.pct[archRow][archPeak])}%, ${scopeName()}) · click to open`);
 };
 // stops 2 and 4 carry their label above, so their card opens below
 const stopCardH = i => () => stopCard(i)() + (headOn < 0 && stageOf(mine.c) === i ? `<div class="n" style="color:#42d1f0">HEAD → you: ${HC[mine.c]} years puts you at this stop</div>` : '');
@@ -2018,7 +2015,7 @@ const keysEl = $('keys');
 let keysSeen = false;
 function keysUsed() { if (!keysSeen) { keysSeen = true; keysEl.style.opacity = .35; } }
 
-// command palette: chapters, countries, actions
+// command palette: commits, countries, actions
 const pal = $('pal'), palIn = $('palIn'), palList = $('palList');
 let palItems = [], palSel = 0;
 function palAll() {
@@ -2119,12 +2116,12 @@ function render(t) {
   if (t > 122.9 && t < 137) s11(t);
   if (t > 136.7) s13(t);
   railRender(t);
-  if (cfgOpen() && commitAt(t + .15) !== edChap) edSync();
+  if (cfgOpen() && commitAt(t + .15) !== edAt) edSync();
   [amTag, bTag, hTag, pTag, rTag].forEach(e => { e.style.pointerEvents = +(e.style.opacity || 1) > .5 ? 'auto' : 'none'; });   // a faded tag takes no clicks
   if (Math.abs(t - lastHcT) > 1.2) { hideCard(); lastHcT = t; }
   if (!(t > 93 && t < 107.5) && ldet.classList.contains('on')) { ldet.classList.remove('on'); sn1.style.visibility = sn2.style.visibility = ''; }
   keysEl.style.opacity = (keysSeen ? .35 : 1) * (surveyed && t > 9 && t < 136.7 ? 1 : 0);
-  // country switch: from the chapter 1 bars to the end of the last section; the hint shows on its first appearance
+  // country switch: from the roles bars to the end of the last section; the hint shows on its first appearance
   const sw = eo(P(t, 48.3, .5)) * (1 - P(t, 136.2, .6));
   cswitch.style.opacity = sw; cswitch.style.visibility = sw > 0 ? 'visible' : 'hidden'; cswitch.style.pointerEvents = sw > .5 ? 'auto' : 'none';
   chint.style.opacity = country !== ALL && country === head().country ? eo(P(t, 48.8, .5)) * (1 - P(t, 58.6, .6)) : 0;

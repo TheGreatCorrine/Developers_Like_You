@@ -12,12 +12,12 @@ End the story by putting the reader into two charts they have already seen, inst
 
 | Topic | Decision |
 | --- | --- |
-| Name | Chapter label `YOUR TURN` (was `NEXT STEP`), heading "See where you are" (was "Make your own career plan"). |
+| Name | Label `YOUR TURN` (was `NEXT STEP`), heading "See where you are" (was "Make your own career plan"). |
 | Pages | Two pages, no new chart types. Page 1: role share bars. Page 2: role × experience heatmap. |
 | Roles | The five developer roles of the heatmap, in the heatmap's order, so a role sits in the same row on both pages. Students are not offered: the heatmap has no student row (its first band starts at one year of work). The menu asks for the role you have or want. |
 | Input | Each page asks one thing and answers it at once: page 1 a role menu, page 2 an experience menu. Both start at the picked card (Alex: full-stack, 1–5 years). The country comes from the switch. |
-| Page 1 | Bars in the same style and scale as Chapter 1. The reader's role is orange with a "You" tag; the others are navy. A sentence gives the share and the rank among the five roles. |
-| Page 2 | Heatmap in the same style and colour scale as Chapter 2. The reader's cell is outlined with a "You" tag and the others are dimmed; the share and its base appear below (the old peer-locator sentence). A role with under 30 answers shows "—" and its n. |
+| Page 1 | Bars in the same style and scale as the roles bars. The reader's role is orange with a "You" tag; the others are navy. A sentence gives the share and the rank among the five roles. |
+| Page 2 | Heatmap in the same style and colour scale as the peers heatmap. The reader's cell is outlined with a "You" tag and the others are dimmed; the share and its base appear below (the old peer-locator sentence). A role with under 30 answers shows "—" and its n. |
 | Closing quote | Moves to the start of S13, above the title; the title block moves down about 60 px. |
 | S11 | Ends with "→ Where do you stand?" (echoes the S13 title). |
 | Timeline | The section grows by about 10 s. New moments: page 1 `?t=143`, page 2 `?t=153`, end `?t=161`. |
