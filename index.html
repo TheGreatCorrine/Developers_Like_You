@@ -84,8 +84,6 @@ svg text[font-family="JetBrains Mono"]{font-family:var(--mono)}
 svg text[font-family="Inter"]{font-family:var(--sans)}
 .mono{font-family:var(--mono)}
 .chap{position:absolute;left:145px;top:86px;font:500 17px/24px var(--mono);letter-spacing:0;color:var(--mute);white-space:nowrap}
-.chap .sha{color:var(--yellow);font-weight:600}
-.chap .ref{color:var(--accent);font-weight:600;border:1.5px solid currentColor;border-radius:12px;padding:0 9px;margin-left:10px;font-size:15px}
 .h2{position:absolute;left:142px;top:116px;font-size:70px;line-height:86px;white-space:nowrap}
 .sub{position:absolute;left:145px;top:220px;font:400 17px/22px var(--mono);letter-spacing:.06em;color:var(--mute);white-space:normal;max-width:1380px}   /* wraps before the country menu at its right */
 .arrow{font:400 20px/28px var(--mono);color:var(--mute);letter-spacing:0}
@@ -308,7 +306,6 @@ body.cfg #cfgPop{display:block;animation:edin .24s cubic-bezier(.2,.8,.2,1)}
 /* HEAD tags open the edit panel */
 .tag{cursor:pointer}
 .tag:hover{filter:brightness(1.1)}
-.kicker .ref{cursor:pointer}
 #blist .edit{display:inline-block;width:22px;height:22px;padding:0;margin-left:2px;text-align:center;color:var(--mute);font:500 15px/22px var(--sans);transform:scaleX(-1)}   /* the pencil faces left, at you */
 #blist .edit.on{color:var(--accent);background:var(--accent-bg)}   /* the edit panel is open: a second click closes it */
 /* heatmap legend, GitHub contribution style */
@@ -379,8 +376,8 @@ body.a11y #a11yPop{display:block;animation:popin .18s cubic-bezier(.2,.8,.2,1)}
    Every button changes colour the moment it is pressed and eases back on release: the way in has no transition, so
    even a quick tap shows. Outlined and text buttons go one grey past their hover (--press), dark filled buttons mix
    toward the page, accent ones go a deeper accent. Clickable marks and the HEAD tags answer a press the same way. */
-button,.chap .ref,.tag:not(.ghost),#a11yPop label,#glog .lrow,#pal li{transition:background-color .25s,border-color .25s,color .25s,filter .25s}
-button:active,.chap .ref:active,.tag:active,#a11yPop label:active,#glog .lrow:active,#pal li:active{transition-duration:0s}
+button,.tag:not(.ghost),#a11yPop label,#glog .lrow,#pal li{transition:background-color .25s,border-color .25s,color .25s,filter .25s}
+button:active,.tag:active,#a11yPop label:active,#glog .lrow:active,#pal li:active{transition-duration:0s}
 :root.swap *{transition:none!important}       /* a display setting changes everything in one cut */
 #svcard button.go:hover{background:color-mix(in srgb,var(--navy) 86%,var(--bg));border-color:transparent}
 #svcard button.go:active{background:color-mix(in srgb,var(--navy) 66%,var(--bg));border-color:transparent}
@@ -390,8 +387,7 @@ button:active,.chap .ref:active,.tag:active,#a11yPop label:active,#glog .lrow:ac
 #svcard button.back:hover,#ldet .x:hover{color:var(--navy)}
 #svcard button.back:active,.edx:active,#ldet .x:active{background:var(--press);color:var(--navy)}
 #blist button:enabled:active,.tbtn:active,#a11yPop label:active,#glog .lrow:active,#pal li:active{background:var(--press)}
-.chap .ref:hover{background:var(--accent-bg1)}
-#blist .edit.on:active,.chap .ref:active,.chip:active,.xcard:enabled:active,#a11yBtn[aria-expanded="true"]:active{background:var(--accent-press);border-color:var(--accent)}
+#blist .edit.on:active,.chip:active,.xcard:enabled:active,#a11yBtn[aria-expanded="true"]:active{background:var(--accent-press);border-color:var(--accent)}
 #themeBtn:active{background:color-mix(in srgb,var(--flip) 64%,var(--bg))}
 #xpPop .foot button:hover,.edchips button:active{border-color:var(--mute2)}
 #xpPop .foot button:hover{background:var(--tint)}
@@ -486,7 +482,6 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 
 <!-- ============ S5 WHO ============ -->
 <div class="scene" id="s5" data-a="39.8" data-b="47.15" data-o="0.6">
-  <div class="kicker" data-t="40.0" style="top:98px"></div>
   <div class="h2 serif" data-t="40.35" style="top:130px">Who's in the room?</div>
   <div class="sub" data-t="40.6" style="top:234px"><span class="scope">ALL RESPONDENTS · 2025 · N = <span id="crowdN"></span></span> · 1 DOT ≈ 100 PEOPLE</div>
   <div id="glabels"></div>
@@ -502,7 +497,6 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 
 <!-- ============ S6 BARS ============ -->
 <div class="scene" id="s6" data-a="48.0" data-b="60.15" data-o="0.6">
-  <div class="kicker" data-t="48.05"></div>
   <div class="h2 serif" data-t="48.25">Where do developers actually work?</div>
   <div class="sub" data-t="48.65"><span class="scope" data-scope="bars"></span></div>
   <div id="bars"></div>
@@ -514,7 +508,6 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 
 <!-- ============ S7 HEATMAP ============ -->
 <div class="scene" id="s7" data-a="60.9" data-b="76.15" data-o="0.6">
-  <div class="kicker" data-t="60.95"></div>
   <div class="h2 serif" data-t="61.25">Your starting point: find your peers</div>
   <div class="sub" data-t="61.65"><span class="scope" data-scope="heat"></span> · % OF EACH ROLE IN EACH EXPERIENCE BAND</div>
   <div id="heat"></div>
@@ -528,7 +521,6 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 
 <!-- ============ S8 PAY ============ -->
 <div class="scene" id="s8" data-a="76.95" data-b="91.8" data-o="0.6">
-  <div class="kicker" data-t="77.0"></div>
   <div class="h2 serif" data-t="77.3">Growing your career: experience &amp; pay</div>
   <div class="sub" data-t="77.7"><span class="scope" data-scope="pay"></span> · ANNUAL COMPENSATION (USD)</div>
   <svg width="1920" height="1080" id="paysvg"></svg>
@@ -550,7 +542,6 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 
 <!-- ============ S9 SKILLS ============ -->
 <div class="scene" id="s9" data-a="93.2" data-b="106.85" data-o="0.6">
-  <div class="kicker" data-t="93.25"></div>
   <div class="h2 serif" data-t="93.45">Building skills: use versus interest</div>
   <div class="sub" data-t="93.75"><span class="scope" data-scope="langs"></span> · SHARE OF RESPONDENTS WHO ANSWERED BOTH LANGUAGE QUESTIONS (%)</div>
   <svg width="1920" height="1080" id="sksvg"></svg>
@@ -563,7 +554,6 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 
 <!-- ============ S10 AI ============ -->
 <div class="scene" id="s10" data-a="108.1" data-b="122.15" data-o="0.6">
-  <div class="kicker" data-t="108.15"></div>
   <div class="h2 serif" data-t="108.45">Adapting to change: the rise of AI</div>
   <div class="sub" data-t="108.75"><span class="scope" data-scope="ai"></span> · USE: % OF RESPONDENTS WHO ANSWERED · TRUST: % OF CURRENT AI USERS WHO ANSWERED</div>
   <svg width="1920" height="1080" id="aisvg"></svg>
@@ -1478,11 +1468,6 @@ function settle(c) {
   const h = HOLDS.find(([a]) => a >= c.t && (!nx || a < nx.t));
   return h ? h[0] + .05 : c.t + 1.5;
 }
-// the kicker above each title keeps only HEAD's tag; the commit and its name are on the rail (the current one stays lit)
-document.querySelectorAll('.kicker').forEach(e => {
-  e.style.color = '';
-  e.innerHTML = `<span class="ref" style="margin-left:0">HEAD → <span class="hn">you</span></span>`;
-});
 // the "→" lines become the next checkout
 const NEXT = { s6: 'peers', s7: 'pay', s8: 'skills', s10: 'roadmap', s11: 'v1.0' };
 document.querySelectorAll('.arrow').forEach(e => {
@@ -1792,8 +1777,6 @@ function openCfg() {
 }
 function closeCfg() { document.body.classList.remove('cfg'); edPen(); }
 function edPen() { const e = blist.querySelector('[data-edit]'); if (e) { e.classList.toggle('on', cfgOpen()); e.setAttribute('aria-pressed', String(cfgOpen())); } }
-// each section's HEAD tag opens the panel too (the HEAD tags on the charts: see INTERACTION)
-document.querySelectorAll('.kicker .ref').forEach(e => { e.title = 'Edit your answers (git config --edit · e)'; e.addEventListener('click', openCfg); });
 // "+": explore others. Six real respondents per draw; picking one makes a branch.
 const xpPop = $('xpPop'), xpGrid = $('xpGrid');
 let xpSeed = DATA.cardSeed;
