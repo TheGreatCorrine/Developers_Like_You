@@ -754,7 +754,7 @@ const svYears = $('svYears'), svRole = $('svRole'), svCountry = $('svCountry'), 
 const SV = [svYears, svRole, svCountry, svGuess];
 const ROLE_WORD = { 'Full-stack': 'full-stack', 'Back-end': 'back-end', 'Front-end': 'front-end', 'Architect': 'architecture', 'Enterprise / desktop': 'enterprise / desktop' };
 SV.forEach(e => e.add(new Option('', '')));
-for (let y = 0; y <= 50; y++) svYears.add(new Option(String(y), y)); svYears.add(new Option('50+', 51));
+HCx.forEach((b, i) => svYears.add(new Option(i ? b : '0–5', i)));        // the same bands as the heatmap (0 counts with 1–5)
 HRx.forEach((r, i) => svRole.add(new Option(ROLE_WORD[r] || r.toLowerCase(), i)));
 DATA.countries.slice(1).forEach(c => svCountry.add(new Option(c, c))); svCountry.add(new Option('somewhere else', ALL));
 [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000].forEach(g => svGuess.add(new Option(nf(g), g)));
@@ -765,7 +765,7 @@ function closeMenus(except) { document.querySelectorAll('.blank.open').forEach(b
 SV.forEach(sel => {
   const blank = sel.parentElement, bv = document.createElement('button'), menu = document.createElement('div');
   bv.type = 'button'; bv.className = 'bv'; bv.setAttribute('aria-haspopup', 'listbox'); bv.setAttribute('aria-label', sel.getAttribute('aria-label'));
-  menu.className = 'menu' + (sel === svYears ? ' grid' : ''); menu.setAttribute('role', 'listbox');
+  menu.className = 'menu'; menu.setAttribute('role', 'listbox');
   [...sel.options].filter(o => o.value !== '').forEach(o => {
     const it = document.createElement('button'); it.type = 'button'; it.setAttribute('role', 'option'); it.dataset.v = o.value; it.textContent = o.text;
     it.addEventListener('click', () => { sel.value = o.value; sel.dispatchEvent(new Event('change', { bubbles: true })); blank.classList.remove('open'); bv.focus({ preventScroll: true }); });
@@ -778,7 +778,7 @@ SV.forEach(sel => {
   bv.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
   menu.addEventListener('click', e => e.stopPropagation());
   menu.addEventListener('keydown', e => {
-    const its = items(), i = its.indexOf(document.activeElement), step = sel === svYears ? 9 : 1;
+    const its = items(), i = its.indexOf(document.activeElement), step = 1;
     const go = j => { const t = its[Math.max(0, Math.min(its.length - 1, j))]; t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest' }); };
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); blank.classList.remove('open'); bv.focus({ preventScroll: true }); }
     else if (e.key === 'ArrowDown') { e.preventDefault(); go(i + step); } else if (e.key === 'ArrowUp') { e.preventDefault(); go(i - step); }
@@ -788,7 +788,7 @@ SV.forEach(sel => {
 });
 document.addEventListener('click', () => closeMenus(null));
 function fitBlank(sel) {                       // each blank is as wide as its answer (or a fixed width while empty)
-  const big = sel === svGuess ? 60 : 84, empty = { svYears: 150, svRole: 400, svCountry: 360, svGuess: 210 }[sel.id];
+  const big = sel === svGuess ? 60 : 84, empty = { svYears: 190, svRole: 400, svCountry: 360, svGuess: 210 }[sel.id];
   fitCtx.font = `800 ${big}px "Mona Sans", sans-serif`;
   const tx = sel.value === '' ? '' : sel.options[sel.selectedIndex].text, bv = bvOf.get(sel);
   bv.textContent = tx || '\u00a0';
@@ -796,8 +796,8 @@ function fitBlank(sel) {                       // each blank is as wide as its a
   [...bv.nextElementSibling.children].forEach(i => i.setAttribute('aria-selected', String(i.dataset.v === sel.value)));
 }
 function svRead() {
-  const y = Math.max(0, +svYears.value || 0);
-  return { r: +svRole.value || 0, c: bandOfYears(y), loc: svCountry.value || ALL, years: y > 50 ? '50+' : y, guess: +svGuess.value || 0 };
+  const c = Math.max(0, +svYears.value || 0), y = span(HCx[c])[0];   // a band; its first year stands in where a number is needed
+  return { r: +svRole.value || 0, c, loc: svCountry.value || ALL, years: c ? y : 0, guess: +svGuess.value || 0 };
 }
 const svDone = () => SV.every(e => e.value !== '');
 function svUpdate() {
@@ -824,7 +824,7 @@ rtab.innerHTML = `<div class="tr th">${td('ResponseId', 'WorkExp', 'DevType', 'C
   + REAL.map(p => `<div class="tr rr">${td(p.rid, p.work || 'NA', p.devType, p.country)}</div>`).join('')
   + `<div class="more">… ${nf(DATA.respondents - REAL.length)} more rows</div><div class="tr me" id="meRow"></div>`;
 const rrows = [...rtab.querySelectorAll('.rr')], rmore = rtab.querySelector('.more'), rth = rtab.querySelector('.th'), meRow = $('meRow');
-function fillRow() { meRow.innerHTML = td(`${nf(DATA.respondents + 1)} (you)`, mine.years, HEAT_DEVTYPE[HRx[mine.r]], mine.loc === ALL ? 'NA' : mine.loc); }
+function fillRow() { meRow.innerHTML = td(`${nf(DATA.respondents + 1)} (you)`, mine.c ? HCx[mine.c] : '0–5', HEAT_DEVTYPE[HRx[mine.r]], mine.loc === ALL ? 'NA' : mine.loc); }
 fillRow();
 // identicon: a mirrored 5×5 grid drawn from a file id (used on the explore cards)
 function identicon(seed, size) {
