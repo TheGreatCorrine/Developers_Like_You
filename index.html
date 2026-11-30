@@ -802,7 +802,7 @@ new MutationObserver(drawHook).observe(document.documentElement, { attributes: t
 /* ---------- the opening ----------
    On a first visit (once per tab) a short film plays before the first page: three beats of text fading in, the crowd
    appearing around one dot (you), "Developers like you", then the black lifts, the dots fly to their places around the
-   question and the title shrinks into the first page's kicker. The title waits there: Start, a click, a key or a scroll goes on;
+   question and the title shrinks into the first page's kicker. The title waits there: Start, a click, a key, a scroll or 10 seconds goes on;
    before it, Skip (or the same) jumps to the title. A firm scroll up on the first page plays it again.
    ?opening=1 plays it again; ?t= and reduced motion leave it out. */
 const OP_BEATS = [
@@ -810,7 +810,7 @@ const OP_BEATS = [
   { a: 2.4, z: 5.4, lines: [['Am I paid enough?', 2.4, .5], ['Am I falling behind?', 3.1, .5], ['Will AI replace me?', 3.8, .5]] },
   { a: 5.9, z: 7.9, y: 330, lines: [[nf(DATA.respondents) + ' developers just answered.', 5.9, .9]] }
 ];
-const OP_TITLE = 7.9, OP_HAND = 9.3, OP_END = 10.6;      // the title holds at OP_HAND until the reader goes on
+const OP_TITLE = 7.9, OP_HAND = 9.3, OP_END = 10.6, OP_WAIT = 10;   // the title holds at OP_HAND until the reader goes on, or for OP_WAIT seconds
 const OP = { on: false, go: false, ready: false, t0: 0, key: -2, dots: null, kick: null };
 const opBtn = $('opSkip'), opEl = $('opening'), opCv = $('opDots'), opText = $('opText'), opTitle = $('opTitle');
 function opDots() {
@@ -826,9 +826,10 @@ function opDots() {
 function opFrame() {
   if (!OP.on) return;
   let s = (performance.now() - OP.t0) / 1000;
-  if (!OP.go && s > OP_HAND) { OP.t0 = performance.now() - OP_HAND * 1000; s = OP_HAND; }   // the title waits for the reader: Start, a click, a key or a scroll
   const ready = s >= OP_TITLE;
-  if (ready !== OP.ready) { OP.ready = ready; opBtn.textContent = ready ? 'Start ›' : 'Skip ›'; opBtn.classList.toggle('go', ready); }
+  if (ready !== OP.ready) { OP.ready = ready; OP.titleAt = performance.now(); opBtn.textContent = ready ? 'Start ›' : 'Skip ›'; opBtn.classList.toggle('go', ready); }
+  if (ready && !OP.go && performance.now() - OP.titleAt > OP_WAIT * 1000) OP.go = true;     // nobody pressed anything: go on by itself
+  if (!OP.go && s > OP_HAND) { OP.t0 = performance.now() - OP_HAND * 1000; s = OP_HAND; }   // the title waits for the reader: Start, a click, a key or a scroll
   // text: the beat on screen, each line fading in whole, a little after the one before
   const beat = OP_BEATS.find(b => s >= b.a && s < b.z + .3);
   const key = beat ? OP_BEATS.indexOf(beat) : -1;
@@ -1788,14 +1789,14 @@ function clDraw(s) {
   const d = Math.min(2, window.devicePixelRatio || 1), x = clCv.getContext('2d');
   if (clCv.width !== 1920 * d) { clCv.width = 1920 * d; clCv.height = 1080 * d; }
   x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, 1920, 1080);
-  const a = eo(P(s, 5.4, .8)) * (1 - .72 * eo(P(s, 8.2, 1)));
+  const a = eo(P(s, 6.4, .8)) * (1 - .72 * eo(P(s, 9.2, 1)));
   if (a <= 0) return;
   x.fillStyle = '#8b949e';
   for (const p of clDots()) {
-    const k = eio(P(s, 5.2 + p.w * .8, 2.4));
+    const k = eio(P(s, 6.2 + p.w * .8, 2.4));
     x.globalAlpha = a * p.o; x.beginPath(); x.arc(p.sx + (p.ex - p.sx) * k, p.sy + (p.ey - p.sy) * k, 2.6, 0, 7); x.fill();
   }
-  const y = eo(P(s, 7, .6)) * (1 - eo(P(s, 8.3, .7)));                 // you: one dot in the middle of them
+  const y = eo(P(s, 8, .6)) * (1 - eo(P(s, 9.3, .7)));                 // you: one dot in the middle of them
   if (y > 0) { x.globalAlpha = y; x.fillStyle = '#42d1f0'; x.shadowColor = '#42d1f0'; x.shadowBlur = 24; x.beginPath(); x.arc(960, 540, 8, 0, 7); x.fill(); x.shadowBlur = 0; }
   x.globalAlpha = 1;
 }
@@ -1822,15 +1823,15 @@ function clTick() {                    // every frame; true while something is s
   [glog, glogCmd, rollHint].forEach(e => { e.style.translate = `0 ${-up * 300}px`; e.style.filter = `blur(${up * 2}px) opacity(${1 - up})`; });   // filter: the scene's own fades keep their opacity
   clQuote.style.opacity = eo(P(s, .7, .9)) * (1 - P(s, 2.5, .5)); clQuote.style.translate = `0 ${(1 - eo(P(s, .7, .9))) * 16}px`;
   clCv.style.opacity = eo(P(s, 2.3, .8));
-  const rh = clRoll.offsetHeight, rk = P(s, 2.9, 4.2);
+  const rh = clRoll.offsetHeight, rk = P(s, 2.9, 5.2);                 // the credits: a little over five seconds to roll by
   clRoll.style.opacity = rk > 0 && rk < 1 ? 1 : 0; clRoll.style.translate = `0 ${1080 - rk * (1080 + rh)}px`;
-  if (s < 11 || CL.drawn < 0) { clDraw(s); CL.drawn = s; }
-  const tk = eo(P(s, 8.4, 1.1));
+  if (s < 12 || CL.drawn < 0) { clDraw(s); CL.drawn = s; }
+  const tk = eo(P(s, 9.4, 1.1));
   clTitle.style.opacity = tk; clTitle.style.transform = `scale(${.97 + .03 * tk})`;
-  const bk = eo(P(s, 11, .8));
+  const bk = eo(P(s, 12, .8));
   clBtns.style.opacity = bk; clBtns.style.pointerEvents = bk > .5 ? 'auto' : 'none';
   clEl.style.pointerEvents = s > 2.3 ? 'auto' : 'none';             // once it is black, the page beneath takes no clicks
-  return s < 12;
+  return s < 13;
 }
 $('clReplay').addEventListener('click', () => { CL.t0 = performance.now(); CL.drawn = -1; });
 $('clBack').addEventListener('click', () => window.scrollTo({ top: scrollAtTime(141.2), behavior: 'smooth' }));
