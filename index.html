@@ -920,7 +920,29 @@ function opAgain(e) {
   opUp -= e.deltaY; opUpAt = now;
   if (opUp > 240) { opUp = 0; opPlay(); }
 }
-$('hookGo').addEventListener('click', () => { document.body.classList.add('svform'); bvOf.get(svYears).focus({ preventScroll: true }); });
+$('hookGo').addEventListener('click', () => {
+  const hook = $('hook');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Leave the hook painted while the survey opens in the same scene.
+    hook.style.display = 'block';
+    hook.inert = true;
+    const exit = hook.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 154, easing: 'ease-in-out', fill: 'forwards' });
+    const hideHook = () => {
+      hook.style.removeProperty('display');
+      exit.cancel();
+    };
+    exit.finished.then(hideHook, hideHook);
+
+    // Fade to each element's own opacity, including the disabled submit button.
+    const fadeIn = (element, delay, duration) => element.animate([{ opacity: 0, offset: 0 }], {
+      delay, duration, easing: 'ease-in-out', fill: 'backwards'
+    });
+    for (const element of [$('svf').querySelector('.lab'), $('svs')]) fadeIn(element, 74, 176);
+    for (const element of [$('svg'), $('svAdd')]) fadeIn(element, 141, 179);
+  }
+  document.body.classList.add('svform');
+  bvOf.get(svYears).focus({ preventScroll: true });
+}, { once: true });
 // page 2: three blanks and a guess; every blank starts empty
 const svYears = $('svYears'), svRole = $('svRole'), svCountry = $('svCountry'), svGuess = $('svGuess'), svAdd = $('svAdd');
 const SV = [svYears, svRole, svCountry, svGuess];
