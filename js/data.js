@@ -91,8 +91,9 @@ function loadData() {
     d3.csv(DATA_DIR + 'languages_2025.csv', num),
     d3.csv(DATA_DIR + 'ai_trends.csv', num),
     d3.csv(DATA_DIR + 'ai_use_by_experience_2025.csv', num),
-    d3.csv(DATA_DIR + 'story_cards_2025.csv', num)
-  ]).then(([roles, heatAll, pay, langs, ai, aiExp, cards]) => {
+    d3.csv(DATA_DIR + 'story_cards_2025.csv', num),
+    d3.json(DATA_DIR + 'globe_2025.json')          // the reveal page's globe (scripts/build_globe.mjs)
+  ]).then(([roles, heatAll, pay, langs, ai, aiExp, cards, globe]) => {
     const order = (...keys) => (a, b) => { for (const k of keys) { const c = d3.ascending(a[k], b[k]); if (c) return c; } return 0; };
     heatAll.sort(order('country_order', 'role_order', 'band_order'));
     pay.sort(order('country_order', 'band_order'));
@@ -163,7 +164,8 @@ function loadData() {
       aiYears: [...new Set(ai.map(d => d.year))],
       personas, cardSeed: seed, everyone, drawPeople,
       respondents,
-      aboutN: Math.round(respondents / 1000) * 1000
+      aboutN: Math.round(respondents / 1000) * 1000,
+      globe
     };
   });
 }

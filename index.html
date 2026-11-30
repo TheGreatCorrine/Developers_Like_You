@@ -92,27 +92,45 @@ svg text[font-family="Inter"]{font-family:var(--sans)}
 svg{position:absolute;left:0;top:0;overflow:visible}
 b{font-weight:600;color:var(--navy)}
 /* survey: the reader answers three of the survey's own questions; the answers become their row */
-#svcard{left:560px;top:222px;width:800px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:46px 56px 42px;box-shadow:0 14px 34px rgba(31,35,40,.06)}
-#svcard .pg{display:none}
-#svcard .pg.on{display:block}
-#svcard .bar3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 30px}
-#svcard .bar3 i{display:block;height:5px;border-radius:3px;background:var(--rule2)}
-#svcard .bar3 i.on{background:var(--navy)}
-#svcard .q{font:700 32px/42px var(--sans);letter-spacing:-.015em;color:var(--navy)}
-#svcard .hint{font:400 21px/31px var(--sans);color:var(--mute);margin:12px 0 24px}
-#svYears{width:220px;height:66px;font:500 34px var(--sans);padding:0 18px;border:1.5px solid var(--navy);border-radius:8px;background:var(--card);color:var(--navy);outline:none}
-#svYears:focus,#svCountry:focus{box-shadow:0 0 0 3px var(--focus);border-color:var(--orange-line)}
-#svcard .opt{display:flex;align-items:center;gap:14px;min-height:50px;font:400 23px var(--sans);color:var(--navy);cursor:pointer}
-#svcard .opt input{width:21px;height:21px;accent-color:var(--navy);margin:0}
-#svCountry{width:440px;height:62px;font:400 23px var(--sans);padding:0 16px;border:1.5px solid var(--navy);border-radius:8px;background:var(--card);color:var(--navy);outline:none}
-#svcard .cfgln{margin-top:24px;padding:14px 18px;background:var(--tint);border-radius:8px;font:400 18px/28px var(--mono);color:var(--ink2);white-space:pre}
-#svcard .nav{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
-#svcard .nav .note{font:400 17px var(--sans);color:var(--mute)}
-#svcard button.go{font:600 20px var(--sans);min-height:56px;padding:0 30px;border-radius:8px;border:1.5px solid var(--navy);background:var(--navy);color:var(--bg);cursor:pointer}
-#svcard button.go.add{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
-#svcard button.back{font:500 19px var(--sans);background:none;border:0;color:var(--mute);cursor:pointer;text-decoration:underline;padding:8px}
-#svcard button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-#svfoot{left:560px;top:930px;width:800px;font:400 18px/26px var(--sans);color:var(--mute);text-align:center}
+/* opening, page 1: the hook. A field of dots (1 ≈ 25 respondents) around one question. */
+#hook .lab{left:0;width:1920px;text-align:center;top:300px;font:500 19px var(--mono);letter-spacing:.22em;color:var(--mute)}
+#hook h1{position:absolute;left:0;width:1920px;text-align:center;top:345px;margin:0;font-size:118px;line-height:112px}
+#hook .sub2{left:0;width:1920px;text-align:center;top:600px;font:400 31px/44px var(--sans);color:var(--ink)}
+#hookGo{left:885px;top:720px;width:150px;height:64px;font:700 27px var(--sans);border:0;border-radius:6px;background:var(--navy);color:var(--bg);cursor:pointer}
+#hookGo:focus-visible,#svAdd:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+#hook .key{left:178px;top:985px;font:400 17px var(--mono);color:var(--mute)}
+/* opening, page 2: three of the survey's questions as blanks, plus a guess; every blank is a menu, empty at first */
+#svf{display:none}
+#svf .lab{left:230px;top:130px;font:500 19px var(--mono);letter-spacing:.22em;color:var(--mute)}
+#svcol{left:230px;top:180px;width:1520px}   /* the sentence, the guess and the button flow: a long answer pushes the rest down */
+#svs{font-size:84px;line-height:118px;letter-spacing:-.02em;color:var(--navy)}
+#svg{margin-top:28px;font-size:60px;line-height:90px;letter-spacing:-.02em;color:var(--ink);font-weight:600}
+.blank{position:relative;display:inline-block;vertical-align:baseline;margin:0 6px}
+.blank select{-webkit-appearance:none;appearance:none;border:0;border-bottom:5px solid var(--orange);border-radius:0;background:transparent;
+  font:800 84px/1.1 var(--sans);letter-spacing:-.02em;color:var(--orange);padding:0 40px 2px 10px;cursor:pointer;outline:none}
+#svg .blank select{font-size:60px}
+.blank select:focus-visible{background:var(--orange-bg1)}
+.blank select option{font:400 20px var(--sans);color:var(--navy)}
+.blank::after{content:"\25BE";position:absolute;right:10px;bottom:18px;font:400 28px/1 var(--sans);color:var(--orange);opacity:.5;pointer-events:none}
+#svAdd{display:block;margin-top:64px;height:66px;padding:0 34px;font:700 26px var(--sans);border:0;border-radius:6px;background:var(--orange);color:var(--on-orange);cursor:pointer;transition:opacity .2s}
+#svAdd[disabled]{opacity:.3;cursor:default}
+body.svform #hook{display:none}
+body.svform #svf{display:block}
+/* the guess, revealed: how many people match all three answers, as one dot per person (or per few) */
+#sR .lab{left:230px;top:128px;font:500 19px var(--mono);letter-spacing:.22em;color:var(--mute)}
+#rvG{left:230px;top:176px;font:500 46px/56px var(--sans);color:var(--mute)}
+#rvG s{text-decoration:none;position:relative;color:var(--navy)}
+#rvG s::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:4px;background:var(--orange)}
+#rvN{left:218px;top:252px;font-size:250px;line-height:240px;font-weight:800;color:var(--orange);letter-spacing:-.05em}
+#rvH{left:232px;top:500px;font-size:76px;line-height:80px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+#rvTags{left:232px;top:626px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+#rvTags .tg{display:flex;align-items:center;gap:14px;height:58px;padding:0 22px 0 16px;border:2px solid var(--navy);border-radius:999px;font:700 30px var(--sans);color:var(--navy);background:var(--bg);white-space:nowrap}
+#rvTags .tg i{font:500 16px var(--mono);color:var(--mute);font-style:normal;letter-spacing:.04em}
+#rvCoder{left:640px;top:610px}
+#rvO{left:232px;top:880px;width:860px;font:400 34px/48px var(--sans);color:var(--ink)}
+#rvO b{color:var(--navy);font-weight:700}
+#rvO em{font-style:normal;color:var(--orange);font-weight:800}
+#rvGlobe{left:1000px;top:60px;width:920px;height:960px}
 #rtab{left:145px;top:300px;width:1630px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;font:400 20px/26px var(--mono);background:var(--card)}
 #rtab .tr{display:grid;grid-template-columns:200px 180px 1fr 380px;gap:20px;padding:12px 28px;border-bottom:1px solid var(--rule2);color:var(--ink2)}
 #rtab .th{background:var(--tint);color:var(--mute);font-size:17px;border-bottom:1px solid var(--rule)}
@@ -392,29 +410,21 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 
 <!-- ============ S1 SURVEY: the reader answers three of the survey's own questions ============ -->
 <div class="scene" id="s1" data-a="-1" data-b="2.2" data-o="0.5">
-  <div class="abs mono" style="left:0;width:1920px;text-align:center;top:92px;font-size:17px;letter-spacing:.2em;color:var(--mute)">DEVELOPERS LIKE YOU</div>
-  <div class="abs serif" style="left:0;width:1920px;text-align:center;top:124px;font-size:44px;line-height:52px">Take the survey. Win a UofT gift card.*</div>
-  <form id="svcard" class="abs" autocomplete="off" onsubmit="return false">
-    <div class="bar3"><i class="on"></i><i></i><i></i></div>
-    <div class="pg on" data-pg="0">
-      <div class="q">How many years of working experience do you have?</div>
-      <div class="hint">0 is fine.</div>
-      <input id="svYears" type="number" min="0" max="60" step="1" inputmode="numeric" placeholder="0" aria-label="Years of working experience">
-    </div>
-    <div class="pg" data-pg="1">
-      <div class="q">Which of these describes your job best?</div>
-      <div class="hint">Pick the closest, or the job you want.</div>
-      <div id="svRoles" role="radiogroup" aria-label="Your role"></div>
-    </div>
-    <div class="pg" data-pg="2">
-      <div class="q">Where do you live?</div>
-      <div class="hint">The charts will show your country's answers. You can change it any time.</div>
-      <select id="svCountry" aria-label="Your country"></select>
-      <div class="cfgln" id="svCfg"></div>
-    </div>
-    <div class="nav"><button type="button" class="back" id="svBack" style="visibility:hidden">Back</button><span class="note" id="svNote"></span><button type="button" class="go" id="svNext">Next</button></div>
-  </form>
-  <div id="svfoot" class="abs">*You win a mirror.</div>
+  <div id="hook">
+    <canvas id="hookDots" width="1920" height="1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></canvas>
+    <div class="abs lab">DEVELOPERS LIKE YOU</div>
+    <h1 class="serif">How many developers<br>are like you?</h1>
+    <div class="abs sub2"><span id="hookN"></span> people answered the 2025 Stack Overflow survey.<br>Answer three of its questions, then take a guess.</div>
+    <button type="button" id="hookGo" class="abs">Start</button>
+    <div class="abs key">1 dot ≈ 25 respondents</div>
+  </div>
+  <div id="svf">
+    <div class="abs lab">DEVELOPERS LIKE YOU</div>
+    <div id="svcol" class="abs"><form id="svs" class="serif" autocomplete="off" onsubmit="return false">I’ve worked as a developer for <span class="blank"><select id="svYears" aria-label="Years of working experience"></select></span> years,
+      mostly <span class="blank"><select id="svRole" aria-label="Your role"></select></span>, in <span style="white-space:nowrap"><span class="blank"><select id="svCountry" aria-label="Your country"></select></span>.</span></form>
+    <div id="svg" class="serif">My guess: <span class="blank"><select id="svGuess" aria-label="Your guess"></select></span> people who answered are like me.</div>
+    <button type="button" id="svAdd" disabled>Add my response</button></div>
+  </div>
 </div>
 
 <!-- ============ S2 YOUR ROW: the answers become one row of the results file ============ -->
@@ -426,6 +436,33 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 </div>
 
 <!-- ============ S4 FIELD ============ -->
+<!-- ============ REVEAL: the guess against the real count ============ -->
+<div class="scene" id="sR" data-a="25.0" data-b="30.6" data-o="0.45">
+  <div class="abs lab">DEVELOPERS LIKE YOU</div>
+  <div id="rvG" class="abs"></div>
+  <div id="rvN" class="abs serif">0</div>
+  <div id="rvH" class="abs serif">developers like you.</div>
+  <div id="rvTags" class="abs"></div>
+  <svg id="rvCoder" class="abs" width="300" height="230" viewBox="0 0 300 230" aria-hidden="true" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 214 C44 160 70 140 112 134 L148 134 C190 140 214 160 218 214"/>
+    <path d="M112 134 C118 150 142 150 148 134"/>
+    <path d="M98 128 C96 110 98 96 102 84 C108 60 152 60 158 84 C162 96 164 110 162 128 C158 140 102 140 98 128Z" fill="var(--bg)"/>
+    <path d="M98 92 C96 66 116 50 132 52 C154 50 168 66 162 94 C156 80 148 74 136 76 C122 78 110 72 104 66 C102 76 100 84 98 92Z" fill="var(--navy)"/>
+    <circle cx="115" cy="104" r="12" fill="var(--bg)"/><circle cx="147" cy="104" r="12" fill="var(--bg)"/>
+    <path d="M127 104 L135 104 M103 102 L97 100 M159 102 L163 100"/>
+    <circle cx="116" cy="106" r="2.6" fill="var(--navy)" stroke="none"/><circle cx="146" cy="106" r="2.6" fill="var(--navy)" stroke="none"/>
+    <path d="M123 124 C128 127 134 127 139 124" stroke-width="2.5"/>
+    <path d="M150 214 L186 168 L262 168 L230 214 Z" fill="var(--bg)"/>
+    <path d="M138 214 L270 214" stroke-width="4"/>
+    <text x="210" y="198" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="18" font-weight="700" fill="var(--navy)" stroke="none">&lt;/&gt;</text>
+    <path d="M70 182 C92 176 128 186 168 204 L182 206"/>
+    <path d="M262 214 L262 186 L286 186 L286 214" fill="var(--bg)"/><path d="M286 194 C296 194 296 206 286 206"/>
+    <path d="M268 178 C266 172 272 170 270 164 M280 178 C278 172 284 170 282 164" stroke-width="2.5"/>
+  </svg>
+  <div id="rvO" class="abs"></div>
+  <canvas id="rvGlobe" class="abs" width="920" height="960"></canvas>
+</div>
+
 <div class="scene" id="s4" data-a="31.1" data-b="38.55" data-o="0.55">
   <div class="abs serif" data-t="31.25" style="left:143px;top:83px;font-size:57.5px;line-height:63px;white-space:nowrap">You just joined <span id="cnt">0</span> developers like you<br>who answered the survey.</div>
   <div class="abs mono" data-t="32.9" style="right:144px;top:226px;font-size:18px;line-height:22px;color:var(--mute);white-space:nowrap"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--dot);margin-right:8px;vertical-align:-1px"></span>1 dot ≈ 100 respondents</div>
@@ -684,32 +721,54 @@ const bandOfYears = y => { y = Math.max(0, Math.round(+y || 0));
   const i = HCx.findIndex(b => { const m = String(b).match(/(\d+)\D*(\d+)?/); const lo = +m[1], hi = /\+/.test(b) ? 1e9 : +(m[2] || m[1]); return y >= lo && y <= hi; });
   return i < 0 ? 0 : i; };                     // 0 years counts with the first band (1–5)
 let mine = { r: 0, c: 0, loc: ALL, years: 0 };
-const svCard = $('svcard'), svPgs = [...svCard.querySelectorAll('.pg')], svBars = [...svCard.querySelectorAll('.bar3 i')];
-const svYears = $('svYears'), svCountry = $('svCountry'), svNext = $('svNext'), svBack = $('svBack');
-let svAt = 0;
-$('svRoles').innerHTML = HRx.map((r, i) => `<label class="opt"><input type="radio" name="svRole" value="${i}"${i ? '' : ' checked'}>${HEAT_DEVTYPE[r]}</label>`).join('');
-DATA.countries.slice(1).forEach(c => svCountry.add(new Option(c, c)));
-svCountry.add(new Option('Somewhere else, or rather not say', ALL));
+// page 1: the hook. 1 dot ≈ 25 respondents, scattered around the question.
+$('hookN').textContent = nf(DATA.respondents);
+function drawHook() {                       // drawn again when the theme changes
+  const c = $('hookDots'), x = c.getContext('2d'), d = Math.min(2, window.devicePixelRatio || 1);
+  c.width = 1920 * d; c.height = 1080 * d; x.scale(d, d);
+  x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--rule').trim() || '#d0d7de';
+  let n = Math.round(DATA.respondents / 25), tries = 0, sd = 11;
+  const hr = () => (sd = (sd * 16807) % 2147483647) / 2147483647;     // its own sequence, so the crowd's layout is unchanged
+  while (n > 0 && tries++ < 40000) {
+    const px = 180 + hr() * 1640, py = 70 + hr() * 940;
+    if (px > 400 && px < 1530 && py > 255 && py < 820) continue;       // keep the question clear
+    if (px < 360 && py > 960) continue;                                // and the key
+    x.beginPath(); x.arc(px, py, 2.6, 0, 7); x.fill(); n--;
+  }
+}
+drawHook();
+new MutationObserver(drawHook).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-cvd'] });
+$('hookGo').addEventListener('click', () => { document.body.classList.add('svform'); svYears.focus({ preventScroll: true }); });
+// page 2: three blanks and a guess; every blank starts empty
+const svYears = $('svYears'), svRole = $('svRole'), svCountry = $('svCountry'), svGuess = $('svGuess'), svAdd = $('svAdd');
+const SV = [svYears, svRole, svCountry, svGuess];
+const ROLE_WORD = { 'Full-stack': 'full-stack', 'Back-end': 'back-end', 'Front-end': 'front-end', 'Architect': 'architecture', 'Enterprise / desktop': 'enterprise / desktop' };
+SV.forEach(e => e.add(new Option('', '')));
+for (let y = 0; y <= 50; y++) svYears.add(new Option(String(y), y)); svYears.add(new Option('50+', 51));
+HRx.forEach((r, i) => svRole.add(new Option(ROLE_WORD[r] || r.toLowerCase(), i)));
+DATA.countries.slice(1).forEach(c => svCountry.add(new Option(c, c))); svCountry.add(new Option('somewhere else', ALL));
+[10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000].forEach(g => svGuess.add(new Option(nf(g), g)));
+const fitCtx = document.createElement('canvas').getContext('2d');
+function fitBlank(sel) {                       // each blank is as wide as its answer (or a fixed width while empty)
+  const big = sel === svGuess ? 60 : 84, empty = { svYears: 150, svRole: 400, svCountry: 360, svGuess: 210 }[sel.id];
+  fitCtx.font = `800 ${big}px "Mona Sans", sans-serif`;
+  const tx = sel.value === '' ? '' : sel.options[sel.selectedIndex].text;
+  sel.style.width = (tx ? Math.max(big * 1.4, fitCtx.measureText(tx).width + 64) : empty) + 'px';
+}
 function svRead() {
-  const r = +(svCard.querySelector('input[name=svRole]:checked') || { value: 0 }).value;
-  return { r, c: bandOfYears(svYears.value), loc: svCountry.value, years: Math.max(0, Math.round(+svYears.value || 0)) };
+  const y = Math.max(0, +svYears.value || 0);
+  return { r: +svRole.value || 0, c: bandOfYears(y), loc: svCountry.value || ALL, years: y > 50 ? '50+' : y, guess: +svGuess.value || 0 };
 }
-function svShow(i) {
-  svAt = i;
-  svPgs.forEach((e, j) => e.classList.toggle('on', j === i));
-  svBars.forEach((e, j) => e.classList.toggle('on', j <= i));
-  svBack.style.visibility = i ? 'visible' : 'hidden';
-  svNext.textContent = i < 2 ? 'Next' : 'Add my row';
-  svNext.classList.toggle('add', i === 2);
-  if (i === 2) { const m = svRead(); $('svCfg').textContent = `git config user.role        "${HRx[m.r]}"\ngit config user.experience  "${HCx[m.c]} years"`; }
-  const f = svPgs[i].querySelector('input:checked, input, select'); if (f) f.focus({ preventScroll: true });
+const svDone = () => SV.every(e => e.value !== '');
+function svUpdate() {
+  SV.forEach(fitBlank);
+  svAdd.disabled = !svDone();
 }
-svNext.addEventListener('click', () => { if (svAt < 2) svShow(svAt + 1); else submitSurvey(); });
-svBack.addEventListener('click', () => svShow(Math.max(0, svAt - 1)));
-svYears.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); svShow(1); } });
-svCountry.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitSurvey(); } });
+SV.forEach(e => e.addEventListener('change', svUpdate));
+svAdd.addEventListener('click', () => { if (svDone()) submitSurvey(); });
+svUpdate();
 function submitSurvey() {
-  mine = svRead(); surveyed = true; headOn = -1;
+  mine = svRead(); rv = null; surveyed = true; headOn = -1;
   setCountry(mine.loc, true);
   applyHead(true); fillRow();
   window.scrollTo({ top: scrollAtTime(10.5), behavior: 'smooth' });
@@ -748,17 +807,77 @@ function s2(t) {
   const mk = eo(P(t, 9.7, .6));
   meRow.style.opacity = t < 24.9 ? mk : 0; meRow.style.transform = `translateY(${(1 - mk) * 30}px)`;
   // the row becomes the point: same orange, from the row's own box to a 28px dot at the centre
-  if (t >= 24.9 && t <= 27.15) {
+  if (t >= 24.9 && t <= 26.15) {
     const x0 = rtab.offsetLeft + meRow.offsetLeft, y0 = rtab.offsetTop + meRow.offsetTop, w0 = meRow.offsetWidth, h0 = meRow.offsetHeight;
-    const K = [[24.9, x0 + w0 / 2, y0 + h0 / 2, w0, h0, 0], [25.7, 960, 520, 640, 52, 10], [26.2, 960, 480, 220, 44, 22], [26.7, 960, 480, 64, 64, 32], [27.15, 960, 480, 28, 28, 14]];
+    const [ux, uy] = rvYou();
+    const K = [[24.9, x0 + w0 / 2, y0 + h0 / 2, w0, h0, 0], [25.45, ux - 120, uy + 60, 360, 34, 10], [25.85, ux, uy, 36, 36, 18], [26.15, ux, uy, 8, 8, 4]];
     let j = 0; while (j < K.length - 2 && t > K[j + 1][0]) j++;
     const A = K[j], B = K[j + 1], k = eio(P(t, A[0], B[0] - A[0]));
     rectAt(yrowm, lerp(A[1], B[1], k), lerp(A[2], B[2], k), lerp(A[3], B[3], k), lerp(A[4], B[4], k));
     yrowm.style.borderRadius = lerp(A[5], B[5], k) + 'px';
     const f = eo(P(t, 24.9, .5));
+    yrowm.style.zIndex = 30;
     yrowm.style.background = `color-mix(in srgb,var(--orange) ${f * 100}%,var(--orange-bg))`;
     yrowm.style.opacity = 1;
   } else yrowm.style.opacity = 0;
+}
+
+/* ================= REVEAL =================
+   The guess against the real count: people in the reader's scope with the same role and the same band of
+   years (data/role_experience_2025.csv). Beside it a dotted globe turns to the reader's country (Natural Earth
+   1:110m, data/globe_2025.json); "somewhere else" shows the globe with no country lit. */
+const rvC = $('rvGlobe'), rvX = rvC.getContext('2d'), GW = 920, GH = 960, GR = 400, GCX = 470, GCY = 470;
+{ const d = Math.min(2, window.devicePixelRatio || 1); rvC.width = GW * d; rvC.height = GH * d; rvX.scale(d, d); }
+const GLOBE = DATA.globe, gProj = d3.geoOrthographic().scale(GR).translate([GCX, GCY]).clipAngle(90), gPath = d3.geoPath(gProj, rvX);
+const gGrat = d3.geoGraticule10();
+const gCenter = loc => { const k = GLOBE.countries.indexOf(loc); return k < 0 ? [-30, 25] : d3.geoCentroid(GLOBE.outlines[k]); };
+const gRot = (c, k) => [-c[0] + 70 * (1 - k), -c[1] + 12, 0];          // turns in from 70° east; the country sits a little above centre
+let rv = null, gKey = '';
+function rvData() {
+  const sc = SCOPES.get(mine.loc) || SCOPES.get(ALL), r = mine.r, c = mine.c;
+  return { like: sc.heat.cnt[r][c], total: sc.bars.n, k: GLOBE.countries.indexOf(mine.loc) };
+}
+function rvSetup() {
+  rv = rvData(); gKey = '';
+  const g = mine.guess;
+  $('rvG').innerHTML = g === rv.like ? `You guessed ${nf(g)}. Exactly.` : `You guessed <s>${nf(g)}</s>.`;
+  const place = mine.loc === ALL ? 'anywhere' : `in ${/^United/.test(mine.loc) ? 'the ' : ''}${mine.loc}`;
+  const tg = (k, v) => `<div class="tg"><i>${k}</i>${v}</div>`;
+  $('rvTags').innerHTML = tg('role', HRx[mine.r]) + tg('experience', `${HCx[mine.c]} years of work`) + tg('country', place);
+  $('rvH').textContent = rv.like === 1 ? 'developer like you.' : 'developers like you.';
+  $('rvO').innerHTML = `Out of <b>${nf(DATA.respondents)}</b> developers who answered, <em>${nf(rv.like)}</em> ${rv.like === 1 ? 'stands' : 'stand'} in your shoes.`;
+}
+// where the row lands: the reader's country on the globe, once it has turned
+function rvYou() { const p = gProj.rotate(gRot(gCenter(mine.loc), 1))(gCenter(mine.loc)); return [rvC.offsetLeft + p[0], rvC.offsetTop + p[1]]; }
+function drawGlobe(k) {
+  const key = [k.toFixed(3), mine.loc, document.documentElement.dataset.theme || '', document.documentElement.dataset.cvd || ''].join('|');
+  if (key === gKey) return; gKey = key;
+  const ctr = gCenter(mine.loc), C = { or: cssVar('--orange'), dot: cssVar('--mute2'), rule: cssVar('--rule'), grat: cssVar('--rule2'), bg: cssVar('--card'), tint: cssVar('--tint') };
+  gProj.rotate(gRot(ctr, k));
+  const center = gProj.invert([GCX, GCY]);
+  rvX.clearRect(0, 0, GW, GH);
+  const gr = rvX.createRadialGradient(GCX - 120, GCY - 150, 20, GCX, GCY, GR);
+  gr.addColorStop(0, C.bg); gr.addColorStop(1, C.tint);
+  rvX.beginPath(); gPath({ type: 'Sphere' }); rvX.fillStyle = gr; rvX.fill(); rvX.strokeStyle = C.rule; rvX.lineWidth = 1.5; rvX.stroke();
+  rvX.beginPath(); gPath(gGrat); rvX.strokeStyle = C.grat; rvX.lineWidth = 1; rvX.stroke();
+  for (const [lon, lat, c] of GLOBE.dots) {
+    const dd = d3.geoDistance([lon, lat], center); if (dd > Math.PI / 2 - .02) continue;
+    const p = gProj([lon, lat]), on = rv.k >= 0 && c === rv.k + 1, f = Math.cos(dd);
+    rvX.globalAlpha = on ? 1 : .15 + .65 * f * f;
+    rvX.fillStyle = on ? C.or : C.dot;
+    rvX.beginPath(); rvX.arc(p[0], p[1], on ? 2.6 : 1.7, 0, 7); rvX.fill();
+  }
+  rvX.globalAlpha = 1;
+  if (rv.k >= 0) {
+    rvX.beginPath(); gPath(GLOBE.outlines[rv.k]);
+    rvX.globalAlpha = .07; rvX.fillStyle = C.or; rvX.fill(); rvX.globalAlpha = 1;
+    rvX.strokeStyle = C.or; rvX.lineWidth = 2; rvX.stroke();
+  }
+}
+function sR(t) {
+  if (!rv) rvSetup();
+  $('rvN').textContent = nf(Math.round(rv.like * eo(P(t, 26.0, 1.2))));
+  drawGlobe(eio(P(t, 25.0, 1.5)));
 }
 
 /* ================= S3 RINGS + ALEX MARKER ================= */
@@ -768,15 +887,14 @@ const ROOMN = DATA.roomCounts;
 function alexSlot() { const g = head().room; const row = g === 0 ? Math.min(9, Math.floor((ROOMN[0] - 6) / 12)) : Math.floor(ROOMN[g] / 12 / 2); return { x: GX(g) - 82.5 + 15 * 5, y: 885 - 15 * row }; }
 function s3(t) {
   // marker
-  let x = 960, y = 480, r = 14, hr = 28;
-  if (t > 30.5) { const k = eio(P(t, 30.5, 1.0)); x = lerp(960, 918, k); y = lerp(480, 615, k); r = lerp(14, 9, k); hr = lerp(28, 18, k); }
+  let x = 918, y = 615, r = 9, hr = 18;          // the reveal hands over to the crowd: the marker starts at its place there
   if (t > 39.5) { const ag0 = alexSlot(), ag = { x: ez('amx', ag0.x), y: ez('amy', ag0.y) }, k = eio(P(t, 39.6, 1.8)); x = lerp(918, ag.x, k); y = lerp(615, ag.y, k); r = lerp(9, 8.5, k); hr = lerp(18, 17, k); }
-  const vis = t >= 27.1 && t < 47.8 ? 1 - P(t, 47.15, .55) : 0;
+  const vis = t >= 30.7 && t < 47.8 ? eo(P(t, 30.7, .5)) * (1 - P(t, 47.15, .55)) : 0;
   am.style.opacity = vis;
   am.style.display = vis > 0 ? 'block' : 'none';
   amDot.style.width = amDot.style.height = 2 * r + 'px'; amDot.style.left = (x - r) + 'px'; amDot.style.top = (y - r) + 'px';
   amHalo.style.width = amHalo.style.height = 2 * hr + 'px'; amHalo.style.left = (x - hr) + 'px'; amHalo.style.top = (y - hr) + 'px';
-  amHalo.style.opacity = eo(P(t, 27.15, .4));
+  amHalo.style.opacity = eo(P(t, 30.9, .4));
   amTxt.style.left = (x + 22) + 'px'; amTxt.style.top = (y - 14) + 'px';
   amTxt.style.opacity = 0;          // the row page hands its point straight to the crowd: no rings page in between
   amTag.style.left = (x + 15) + 'px'; amTag.style.top = (y - 50) + 'px';
@@ -1299,7 +1417,7 @@ const sha = msg => { let h = 2166136261; for (const c of msg) { h ^= c.charCodeA
 const COMMITS = [
   { t: 0, id: 's1', msg: 'survey: answer three questions' },
   { t: 7.7, id: 's2', msg: 'add: your answers, one row' },
-  { t: 25.3, id: 's3', msg: `join: you and ${nf(DATA.respondents)} others` },
+  { t: 25.3, id: 'sR', msg: 'guess: developers like you' },
   { t: 39.8, id: 's5', msg: "ch1: who's in the room" },
   { t: 48.0, id: 's6', msg: 'ch1: where developers work' },
   { t: 60.9, id: 's7', msg: 'ch2: find your peers' },
@@ -1340,7 +1458,7 @@ const railDone = sv('line', { x1: RX, x2: RX, y1: RY0, y2: RY0, stroke: 'var(--n
 // branches opened with "+": one lane each, to the right of the main line (see BRANCHES)
 const LX = k => RX + 17 * (k + 1);
 const lanes = [0, 1, 2].map(k => ({ path: sv('path', { fill: 'none', stroke: 'var(--mute2)', 'stroke-width': 2.5, 'stroke-linecap': 'round', opacity: 0 }, rail) }));
-const LABS = ['survey', 'your row', 'join', 'ch1 · room', 'ch1 · roles', 'ch2 · peers', 'ch3 · pay', 'ch4 · skills', 'ch5 · AI', 'roadmap', 'v1.0'];
+const LABS = ['survey', 'your row', 'like you', 'ch1 · room', 'ch1 · roles', 'ch2 · peers', 'ch3 · pay', 'ch4 · skills', 'ch5 · AI', 'roadmap', 'v1.0'];
 const gutter = sv('rect', { x: 0, y: RY0 - 24, width: 260, height: RY1 - RY0 + 48, fill: 'transparent' }, rail);   // hover: show the chapter names
 gutter.style.pointerEvents = 'all';
 let labsPinned = false;
@@ -1429,7 +1547,7 @@ function glogLines() {
     [COMMITS[6], `ch3: ${pay}`],
     [COMMITS[5], `ch2: first 1–5 years: ${pct(fe)} of front-end, ${pct(fs)} of full-stack`],
     [COMMITS[4], `ch1: full-stack is the most common role (${v.bars.fs.toFixed(1)}%) · ${place}`],
-    [COMMITS[2], COMMITS[2].msg],
+    [COMMITS[2], (() => { const d = rvData(); return `guess: ${nf(mine.guess || 0)} → ${nf(d.like)} developers like you`; })()],
     [COMMITS[0], COMMITS[0].msg]
   ];
   const out = [];
@@ -1501,6 +1619,7 @@ let glideUntil = 0;
 const EZ = {};
 function ez(k, v) { if (!(k in EZ) || performance.now() > glideUntil) return (EZ[k] = v); return (EZ[k] += (v - EZ[k]) * .2); }
 function editYou(ch) {                       // the edit panel or "this is me": amend "you", check it out, let the markers glide
+  rv = null;                                 // the reveal counts again with the new answers
   ghostMarks();
   if (ch.years !== undefined) { mine.years = ch.years; mine.c = bandOfYears(ch.years); }
   if (ch.c !== undefined) { mine.c = ch.c; mine.years = span(HC[ch.c])[0]; }
@@ -1574,7 +1693,8 @@ cfgPop.innerHTML = `<div class="cfgcard">
 function youOn(m, id, sc) {                  // the reader's number on the chart of one commit, for answers m, in the scope sc the chart shows
   const v = scopeOf(sc), w = whereOf(sc), r = m.r, c = m.c, dv = HEAT_DEVTYPE[HR[r]];
   if (id === 's1' || id === 's2') return `your row: WorkExp ${m.years} · ${dv} · ${m.loc === ALL ? 'NA' : m.loc}`;
-  if (id === 's3' || id === 's5') { const g = ROOM_ROLES.indexOf(dv), k = g < 0 ? ROOM_ROLES.length : g; return `the ${GROUPS[k]} group: ${nf(DATA.roomCounts[k])} dots, about ${nf(DATA.roomCounts[k] * 100)} people`; }
+  if (id === 'sR') { const v2 = scopeOf(m.loc); const n = v2.heat.cnt[r][c]; return `${nf(n)} developer${n === 1 ? '' : 's'} like you${whereOf(m.loc)}`; }
+  if (id === 's5') { const g = ROOM_ROLES.indexOf(dv), k = g < 0 ? ROOM_ROLES.length : g; return `the ${GROUPS[k]} group: ${nf(DATA.roomCounts[k])} dots, about ${nf(DATA.roomCounts[k] * 100)} people`; }
   if (id === 's6') return `${v.bars.roles[r].toFixed(1)}% of respondents${w} are ${NOUN[r]}`;
   if (id === 's8') {
     if (!v.pay) return 'pay is shown for one country at a time';
@@ -1943,6 +2063,7 @@ function render(t) {
   }
   for (const f of fades) fade(f.e, t, f.t, f.d, f.dy);
   if (t > 7.6 && t < 27.3) s2(t); else yrowm.style.opacity = 0;
+  if (t > 24.9 && t < 30.8 && surveyed) sR(t);
   s3(t);
   s45(t);
   if (t > 39 && t < 48) s5(t);
@@ -1973,7 +2094,7 @@ window.__seek = tm => window.scrollTo(0, scrollAtTime(tm));       // for checkin
    still get less scroll distance than passages where things move. */
 const INTRO = 0;                   // nothing plays on its own: time starts at 0 and only scrolling advances it
 const PX_PER_SEC = 130;            // scroll pixels for one second of animated time
-const HOLDS = [[2.8, 7.6, .04], [10.4, 24.2, .06], [27.3, 30.4, .04], [35.5, 38.5], [42, 47], [54, 56], [56.6, 60], [66.2, 69.4], [70.4, 73.4], [74.6, 76], [85.6, 86.4], [87.2, 89.5], [90, 91.8], [98, 99.4], [100.4, 102.2], [103.2, 105.2], [106.2, 106.8], [119, 120.2], [120.8, 122], [132.4, 136], [139.7, 143.2]];
+const HOLDS = [[2.8, 7.6, .04], [10.4, 24.2, .06], [27.3, 30.2], [35.5, 38.5], [42, 47], [54, 56], [56.6, 60], [66.2, 69.4], [70.4, 73.4], [74.6, 76], [85.6, 86.4], [87.2, 89.5], [90, 91.8], [98, 99.4], [100.4, 102.2], [103.2, 105.2], [106.2, 106.8], [119, 120.2], [120.8, 122], [132.4, 136], [139.7, 143.2]];
 const HOLD_W = .35;
 const STEP = .05, N = Math.round((END - INTRO) / STEP);
 const cum = new Float64Array(N + 1);
