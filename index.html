@@ -326,6 +326,12 @@ body.cfg #cfgPop{display:block;animation:edin .24s cubic-bezier(.2,.8,.2,1)}
 body.pal #palBack,body.pal #pal{display:block}
 #keys{display:none!important;position:absolute;right:46px;bottom:26px;font:500 14px/20px var(--mono);color:var(--mute);z-index:42;transition:opacity .4s;white-space:nowrap}   /* hidden: j/k, ⌘K and hover still work, for readers who find them */
 #keys kbd{font:600 13px var(--mono);border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--card);color:var(--navy);margin:0 3px}
+/* autoplay (press p): the story plays itself at its own tempo, for presenting and for recording the video */
+#pbHud{position:absolute;right:46px;bottom:26px;font:500 14px/20px var(--mono);color:var(--mute);z-index:42;opacity:0;transition:opacity .35s;white-space:nowrap;pointer-events:none}
+#pbHud.on{opacity:1}
+#pbHud .rec{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:9px;vertical-align:1px;animation:pbRec 1.6s ease-in-out infinite}
+#pbHud b{font-weight:600;color:var(--navy)}
+@keyframes pbRec{50%{opacity:.25}}
 /* the commit graph: the story's history, one commit per section; HEAD is where you are */
 /* layout: the rail gets its own gutter on the left; everything else scales to 84% into the column to its right
    (x 282–1716), so the story sits in the middle and the commit graph reads as its table of contents */
@@ -663,6 +669,7 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
   <div class="foot"><span>Each card is a real person from the 2025 survey (name added). Picking one opens a branch: every HEAD marker follows them until you switch back to <b>you</b>.</span><span style="white-space:nowrap"><button type="button" id="xpMore">Draw 6 more</button><button type="button" id="xpClose">Close</button></span></div>
 </div>
 <div id="keys"><kbd>j</kbd><kbd>k</kbd> commits &nbsp;·&nbsp; <kbd>⌘K</kbd> command palette &nbsp;·&nbsp; hover any mark</div>
+<div id="pbHud"><span class="rec"></span>autoplay &nbsp;·&nbsp; <b>p</b> or <b>esc</b> stops</div>
 
 <!-- country switch: one setting for every chart from the roles bars to the end -->
 <div id="cswitch">
@@ -704,7 +711,8 @@ const $ = id => document.getElementById(id);
 const stage = $('stage');
 const NS = 'http://www.w3.org/2000/svg';
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const P = (t, a, d) => cl((t - a) / d);
+let cueLog = null;                   // while the motion map is built (see playback): every cue P() is asked about
+const P = (t, a, d) => { if (cueLog) cueLog.push(a, d); return cl((t - a) / d); };
 const eo = x => 1 - Math.pow(1 - x, 3);
 const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const lerp = (a, b, k) => a + (b - a) * k;
@@ -975,7 +983,7 @@ function submitSurvey() {
   mine = svRead(); rv = null; surveyed = true; headOn = -1;
   setCountry(mine.loc, true);
   applyHead(true); fillRow();
-  window.scrollTo({ top: scrollAtTime(10.5), behavior: 'smooth' });
+  play(FIRST, 'seek');
 }
 
 /* ================= S2 YOUR ROW =================
@@ -1651,7 +1659,7 @@ const nodes = COMMITS.map((c, i) => {
   const lab = sv('text', { class: 'lab', x: RX + 22, y: ry(i) + 5 }, g); lab.textContent = LABS[i] || c.msg.split(':')[0];
   g.addEventListener('mouseenter', () => { railTip.innerHTML = `<span class="sha">${c.sha}</span>${c.msg}`; railTip.style.left = '250px'; railTip.style.top = (ry(i) - 13) + 'px'; railTip.style.opacity = 1; rail.classList.add('labs'); });
   g.addEventListener('mouseleave', () => { railTip.style.opacity = 0; });
-  g.addEventListener('click', () => { if (surveyed || c.t <= GATE) window.scrollTo({ top: scrollAtTime(settle(c)), behavior: 'smooth' }); });
+  g.addEventListener('click', () => { if (surveyed || c.t <= GATE) play(settle(c), 'seek'); });
   return { c, dot, lab, y: ry(i) };
 });
 lanes.forEach((ln, k) => {                                              // each branch's one commit: that person's file
@@ -1669,6 +1677,18 @@ function railRender(t) {
   const f = b === a ? 0 : cl((t - a.t) / (b.t - a.t));
   const y = lerp(ry(i), ry(Math.min(i + 1, COMMITS.length - 1)), eio(f));
   const hX = headOn < 0 ? RX : lerp(RX, LX(headOn), laneK(headOn, y));   // on an explored branch HEAD rides its lane
+  const now = performance.now(), pk = (now - pulseAt) / 450;          // the page has settled on a rest: HEAD clicks into its tick
+  headPulse.setAttribute('cx', hX); headPulse.setAttribute('cy', y); headPulse.setAttribute('r', 8 + 14 * eo(cl(pk))); headPulse.setAttribute('opacity', pk < 1 ? .6 * (1 - pk) : 0);
+  // a jump: HEAD leaves a wake while it flies, and says how many chapters it is replaying (or rewinding)
+  const sp = PB ? Math.abs(PB.vel) : 0;
+  trailPos.unshift(hX, y); trailPos.length = Math.min(trailPos.length, 2 * trail.length + 2);
+  trail.forEach((c, k) => { c.setAttribute('cx', trailPos[2 * k + 2] ?? hX); c.setAttribute('cy', trailPos[2 * k + 3] ?? y); c.setAttribute('opacity', sp > 3 ? .3 * (1 - k / trail.length) * Math.min(1, (sp - 3) / 12) : 0); });
+  if (trip) {
+    const n = Math.abs(cl(i, Math.min(trip.c0, trip.cN), Math.max(trip.c0, trip.cN)) - trip.c0), of = Math.abs(trip.cN - trip.c0);
+    headTxt.textContent = `${trip.dir > 0 ? 'replay' : 'rewind'} ${n}/${of}`;     // short: it sits in the rail's gutter, beside the story
+    headTxt.setAttribute('opacity', trip.until ? cl((trip.until - now) / 300) : 1);
+    if (trip.until && now > trip.until) { trip = null; headTxt.textContent = ''; }
+  }
   headDot.setAttribute('cy', y); headDot.setAttribute('cx', hX); headTxt.setAttribute('y', y + 4.5); headTxt.setAttribute('x', hX + 16);
   railDone.setAttribute('y2', y);
   nodes.forEach((n, j) => { n.dot.setAttribute('fill', j <= i ? 'var(--navy)' : 'var(--bg)'); n.lab.setAttribute('class', 'lab' + (j === i ? ' on' : j < i ? ' done' : '')); });
@@ -1685,7 +1705,7 @@ const STOP_SHA = ['start: a common entry role', 'grow: build experience', 'learn
 msG.forEach((g, i) => {
   g.style.cursor = 'pointer'; g.style.pointerEvents = 'auto';
 });
-const openStop = i => () => window.scrollTo({ top: scrollAtTime(STOP_GO[i]), behavior: 'smooth' });
+const openStop = i => () => play(STOP_GO[i], 'seek');
 RLB.forEach((e, i) => {
   e.classList.add('lrow'); e.style.pointerEvents = 'auto';
   e.addEventListener('click', openStop(i));
@@ -1759,7 +1779,7 @@ function s13(t) {
       if (e.dataset.cta) e.addEventListener('click', openXp);
       else if (e.dataset.editCta || e.dataset.you) e.addEventListener('click', openCfg);
       else if (e.dataset.br) e.addEventListener('click', () => checkoutBranch(+e.dataset.br));
-      else if (e.dataset.t) e.addEventListener('click', () => window.scrollTo({ top: scrollAtTime(+e.dataset.t + .2), behavior: 'smooth' }));
+      else if (e.dataset.t) e.addEventListener('click', () => { const c = COMMITS.find(c => c.t === +e.dataset.t); if (c) play(settle(c), 'seek'); });   // the commit's first composed frame, not the blank before it
     });
   }
   glog.style.pointerEvents = t > 137.2 ? 'auto' : 'none';
@@ -1834,7 +1854,7 @@ function clTick() {                    // every frame; true while something is s
   return s < 13;
 }
 $('clReplay').addEventListener('click', () => { CL.t0 = performance.now(); CL.drawn = -1; });
-$('clBack').addEventListener('click', () => window.scrollTo({ top: scrollAtTime(141.2), behavior: 'smooth' }));
+$('clBack').addEventListener('click', () => play(HOLDS[HOLDS.length - 1][0] + .05, 'seek'));   // the log's composed frame: a point before it is between two rests, and the page would settle on the roadmap
 
 
 /* ================= BRANCHES =================
@@ -2208,12 +2228,12 @@ RLB.forEach((e, i) => { e.addEventListener('mouseenter', () => showCard(msG[i], 
 
 // j / k (and ← / →): the next or previous commit
 function goCommit(dir) {
-  const t = timeAtScroll(scrollY);
+  const t = PB ? PB.to : timeAtScroll(scrollY);                   // pressed again mid-trip: one commit further
   const list = COMMITS.map(settle);
   const target = dir > 0 ? list.find(x => x > t + .3) : [...list].reverse().find(x => x < t - .3);
   if (target === undefined) return;
   if (dir > 0 && !surveyed && target > GATE) return;
-  window.scrollTo({ top: scrollAtTime(target), behavior: 'smooth' });
+  play(target, 'seek');
   keysUsed();
 }
 const keysEl = $('keys');
@@ -2224,7 +2244,7 @@ function keysUsed() { if (!keysSeen) { keysSeen = true; keysEl.style.opacity = .
 const pal = $('pal'), palIn = $('palIn'), palList = $('palList');
 let palItems = [], palSel = 0;
 function palAll() {
-  const items = COMMITS.map(c => ({ sha: c.sha, label: c.msg, kind: 'commit', run: () => { if (surveyed || c.t <= GATE) window.scrollTo({ top: scrollAtTime(settle(c)) }); } }));
+  const items = COMMITS.map(c => ({ sha: c.sha, label: c.msg, kind: 'commit', run: () => { if (surveyed || c.t <= GATE) play(settle(c), 'seek'); } }));
   DATA.countries.forEach(c => items.push({ sha: '', label: `show: ${c}`, kind: 'country', run: () => setCountry(c, false) }));
   if (!surveyed) return items;
   if (headOn >= 0) items.push({ sha: '', label: 'git checkout you', kind: 'branch', run: () => checkoutBranch(-1) });
@@ -2256,11 +2276,18 @@ addEventListener('keydown', e => {
   if (cfgOpen()) { if (e.key === 'Escape') { closeCfg(); return; } if (e.target.closest && e.target.closest('#cfgPop')) return; }   // the panel never blocks the story's keys
   if (document.body.classList.contains('xp')) { if (e.key === 'Escape') closeXp(); return; }
   const inField = e.target.closest && e.target.closest('input, select, textarea');
+  const isP = (e.key === 'p' || e.key === 'P') && !e.metaKey && !e.ctrlKey && !e.altKey;
+  if (auto && !isP && !['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) autoStop();   // any key takes the story back
   if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); document.body.classList.contains('pal') ? palClose() : palOpen(); return; }
   if (inField || document.body.classList.contains('pal')) return;
+  if (['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) takeOver();        // the browser scrolls: the reader drives
   if (e.key === '/') { e.preventDefault(); palOpen(); }
   else if (e.key === 'j' || e.key === 'ArrowRight') { e.preventDefault(); goCommit(1); }
   else if (e.key === 'k' || e.key === 'ArrowLeft') { e.preventDefault(); goCommit(-1); }
+  else if ((e.key === ' ' || e.key === 'PageDown' || e.key === 'PageUp') && !(e.target.closest && e.target.closest('button, a, summary'))) {   // presenting: one frame at a time
+    e.preventDefault(); if (surveyed) beat(e.key === 'PageUp' || e.shiftKey ? -1 : 1);
+  }
+  else if (isP) { e.preventDefault(); auto ? autoStop() : autoStart(); }
   else if ((e.key === 'e' || e.key === 'E') && !e.metaKey && !e.ctrlKey && !e.altKey && surveyed) { e.preventDefault(); openCfg(); }
   else if (e.key === 'Escape') { hideCard(); ldet.classList.remove('on'); sn1.style.visibility = sn2.style.visibility = ''; }
 });
@@ -2308,6 +2335,9 @@ function render(t) {
     if (vis) s.e.style.opacity = 1 - P(t, s.b, s.o);
   }
   for (const f of fades) fade(f.e, t, f.t, f.d, f.dy);
+  // a jump flying through moving chapters blurs a little, like a whip pan (directed playback)
+  const whip = PB && moves(t + .15) ? Math.min(3.5, Math.max(0, Math.abs(PB.vel) - 10) * .05) : 0;
+  if (Math.abs(whip - lastWhip) > .05 || (whip === 0) !== (lastWhip === 0)) { contentEl.style.filter = whip ? `blur(${whip.toFixed(2)}px)` : ''; lastWhip = whip; }
   if (t > 7.6 && t < 27.3) s2(t); else yrowm.style.opacity = 0;
   if (t > 24.9 && t < 30.8 && surveyed) sR(t);
   s3(t);
@@ -2340,7 +2370,7 @@ window.__seek = tm => window.scrollTo(0, scrollAtTime(tm));       // for checkin
    still get less scroll distance than passages where things move. */
 const INTRO = 0;                   // nothing plays on its own: time starts at 0 and only scrolling advances it
 const PX_PER_SEC = 130;            // scroll pixels for one second of animated time
-const HOLDS = [[2.8, 7.6, .04], [10.4, 24.2, .06], [27.3, 30.2], [35.5, 38.5], [42, 47], [54, 56], [56.6, 60], [66.2, 69.4], [70.4, 73.4], [74.6, 76], [85.6, 86.4], [87.2, 89.5], [90, 91.8], [98, 99.4], [100.4, 102.2], [103.2, 105.2], [106.2, 106.8], [119, 120.2], [120.8, 122], [132.4, 136], [139.7, 143.2]];
+const HOLDS = [[2.8, 7.6, .04], [10.4, 24.2, .06], [27.3, 30.2], [35.5, 38.5], [42, 47], [54, 56], [56.6, 60], [66.2, 69.4], [70.4, 73.4], [74.6, 76], [85.6, 86.4], [87.2, 89.5], [90, 91.8], [98, 99.4], [100.4, 102.2], [103.2, 105.2], [106.2, 106.8], [119, 120.2], [120.8, 122], [132.4, 136], [141.45, 143.2]];   // the ending's log rests once its lines and the "scroll to roll credits" hint are drawn (the hint: 140.6 + .5, plus the 0.15 s render offset)
 const HOLD_W = .35;
 const STEP = .05, N = Math.round((END - INTRO) / STEP);
 const cum = new Float64Array(N + 1);
@@ -2364,11 +2394,214 @@ function scrollAtTime(tm) {
   return cum[i] + (x - i) * (cum[i + 1] - cum[i]);
 }
 addEventListener('scroll', () => { if (!surveyed && still === null && scrollY > scrollAtTime(GATE) + 2) scrollTo(0, scrollAtTime(GATE)); }, { passive: true });
+/* ---------- directed playback ----------
+   Scrolling scrubs the story: the picture follows the scroll bar. But the reader only says where to go; how the
+   picture gets there is the story's call. Letting go between two composed frames (HOLDS: everything drawn,
+   nothing moving), or jumping with j/k, space, the rail, the palette, a roadmap stop or the ending's log, hands
+   the trip to the playhead:
+   - a trip lasts as long as its written motion would at the story's tempo (TEMPO); the still stretches between
+     cues count at DEAD, a rewind at REWIND, a jump's last transition at SEEK_TEMPO, and the sections a jump only
+     flies through at warp speed (a touch of motion blur, HEAD trailing on the rail);
+   - that time is spent along one cubic Bézier curve (EASE), never at one constant speed: the picture starts
+     gently, is fastest before half way and slows into the frame it lands on;
+   - if the picture is still moving when the reader lets go, the curve starts at that speed, so the hand-over is
+     one unbroken move;
+   - the scroll bar follows the picture, and any wheel, touch, scrollbar drag or key hands control straight back
+     to the reader, from the picture on screen.
+   Before this, a stop half way through a transition was finished by a smooth scroll: 5–10 s of written motion
+   in under a second. The rail marks every rest with a small tick, and HEAD clicks into it when the page settles. */
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TEMPO = 1, DEAD = 6, REWIND = 2;        // story seconds per second: written motion, still stretches, going back
+const SEEK_TEMPO = 1.5;                       // a jump's last transition: the reader asked to get somewhere, so a little brisker
+const FLY = 1.4;                              // seconds a jump may spend on the sections it only flies through, if all of it moved (still stretches pass 4 times faster)
+const EASE = [.3, 0, .5, 1];                  // a trip's curve, as CSS cubic-bezier(x1, y1, x2, y2): a gentle start, a long soft landing
+const START_Y = .2;                           // a start that is already moving may take this share of the way at that speed (see play)
+const GEAR = 3;                               // between a slow stretch and a fast one the pace changes gradually: at most e^GEAR times per story second
+const MIN_TRIP = .4;                          // seconds: the shortest trip, so a small correction is eased too
+const CAUGHT_UP = 1.5;                        // story seconds per second: a let-go trip starts once the picture, still catching up with the scroll bar, is slower than this
+// cubic-bezier(x1, y1, x2, y2), as in CSS: give it the share of the trip's time that has passed (x) and it returns
+// the share of the way that is done (y). The curve is drawn by its own parameter s, so s is found for x first.
+function bezier(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const X = s => ((ax * s + bx) * s + cx) * s, Y = s => ((ay * s + by) * s + cy) * s;
+  return x => {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 30; i++) { const s = (lo + hi) / 2; if (X(s) < x) lo = s; else hi = s; }   // x only grows with s: halve the range
+    return Y((lo + hi) / 2);
+  };
+}
+const railY = t => { let i = 0; while (i < COMMITS.length - 1 && t >= COMMITS[i + 1].t) i++; const j = Math.min(i + 1, COMMITS.length - 1), a = COMMITS[i], b = COMMITS[j]; return lerp(ry(i), ry(j), eio(b === a ? 0 : cl((t - a.t) / (b.t - a.t)))); };
+HOLDS.forEach(([a]) => { const y = railY(a + .05); rail.insertBefore(sv('line', { x1: RX - 5, x2: RX + 5, y1: y, y2: y, stroke: 'var(--rule)', 'stroke-width': 1.5 }), railDone); });
+const headPulse = sv('circle', { cx: RX, r: 8, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2, opacity: 0 });
+headG.insertBefore(headPulse, headDot);
+const trail = [0, 1, 2, 3, 4, 5].map(k => sv('circle', { cx: RX, cy: 0, r: 7 - k * .9, fill: 'var(--accent)', opacity: 0 }));   // HEAD's wake while it flies
+trail.forEach(c => headG.insertBefore(c, headPulse));
+const trailPos = [], contentEl = $('content');
+let lastWhip = 0;
+
+// the motion map: every animated value goes through P(t, a, d), so one pass over the timeline (in idle time after
+// load) finds each stretch where something moves. Playback plays those at TEMPO and hurries through the rest.
+// What is drawn depends on the scope (no pay chart for "All respondents"), so the map is redrawn after each
+// scope change; the old map stays in use until the new one is done.
+const MOV = new Uint8Array(N + 1);
+let movReady = false, movGen = 0, movFor = null;
+const cell = tm => cl(Math.floor((tm - INTRO) / STEP), 0, N);
+const moves = tm => !movReady || MOV[cell(tm)] === 1;
+function buildMotionMap() {
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 30));
+  const gen = ++movGen, map = new Uint8Array(N + 1);
+  movFor = country;
+  let tm = INTRO;
+  (function chunk() {
+    if (gen !== movGen) return;                                    // a newer scope started its own map
+    if (OP.on) { setTimeout(chunk, 300); return; }                 // the opening film is playing: this pass would make it stutter
+    const keep = lastHcT, stop = Math.min(END, tm + 12);
+    cueLog = [];
+    for (; tm <= stop; tm += .25) render(tm);
+    const log = cueLog; cueLog = null; lastHcT = keep;
+    render(cur);                                                   // the picture is back before the browser paints
+    for (let i = 0; i < log.length; i += 2) {
+      const a = log[i] + .15, d = log[i + 1];                      // render() draws 0.15 s behind the playhead
+      if (!(d > 0) || a >= END || a + d <= INTRO) continue;
+      for (let c = cell(a), e = cell(a + d); c <= e; c++) map[c] = 1;
+    }
+    if (tm <= END) idle(chunk); else { MOV.set(map); movReady = true; }
+  })();
+}
+
+let PB = null, trip = null, auto = false, autoTimer = 0, ownY = -1, curVel = 0;
+let pulseAt = -1e9, snapTimer = 0, lastSY = scrollY, scrollDir = 1, touching = false, pressing = false;
+let restY = null;                             // the scroll position of the rest the page last settled on
+const NUDGE = 40;                             // px: a smaller move from a rest goes back to it (a wheel notch is ~100)
+const FIRST = 10.5;                           // the first frame after the survey: your row
+function play(to, kind) {                     // kind: 'snap' (let go), 'beat' (space, autoplay) or 'seek' (a jump)
+  if (still !== null) return;
+  to = cl(to, INTRO, surveyed ? END : GATE);
+  const h = HOLDS.find(([a, b]) => to >= a - .01 && to <= b);
+  if (h) to = Math.max(to, stillFrom(h));                        // land where the frame has finished drawing
+  const from = cur, dir = Math.sign(to - from);
+  if (Math.abs(to - from) < .01) return;
+  const c0 = commitAt(from - .15), cN = commitAt(to - .15);       // as the rail shows them (render draws 0.15 s behind)
+  trip = kind === 'seek' && c0 !== cN ? { c0, cN, dir, until: 0 } : null;
+  if (REDUCED) { PB = null; cur = to; syncScroll(); landed(); return; }
+  // the stretch that plays at its own tempo: going forward, the last transition before `to`; a rewind undoes
+  // only the transition it is in; a jump back flies all the way
+  let lo = to, hi = to;
+  if (dir > 0) { lo = from; for (const [, b] of HOLDS) if (b < to - .06 && b > lo) lo = b; }
+  else if (kind !== 'seek') { const h = HOLDS.find(([a]) => a > to + .06); hi = h ? Math.min(from, h[0]) : from; }
+  const W = Math.max(.2, dir > 0 ? lo - from : from - hi), warp = Math.max(10, W / FLY);
+  const p = { to, from, dir, lo, hi, warp, tempo: kind === 'seek' ? SEEK_TEMPO : TEMPO, vel: 0, t: 0, i: 0 };
+  // the way, cut into small steps, each with the pace it should pass at; at[i] is when a steady player would reach step i
+  const n = p.n = Math.max(2, Math.ceil(Math.abs(to - from) / STEP)), ds = Math.abs(to - from) / n;
+  const pace = new Float64Array(n + 1), at = p.at = new Float64Array(n + 1);
+  for (let i = 0; i <= n; i++) pace[i] = speedAt(p, from + dir * ds * i);
+  const gear = Math.exp(GEAR * ds);                               // from one step to the next the pace changes only a little, and the slower stretch wins
+  for (let i = 1; i <= n; i++) pace[i] = Math.min(pace[i], pace[i - 1] * gear);
+  for (let i = n - 1; i >= 0; i--) pace[i] = Math.min(pace[i], pace[i + 1] * gear);
+  for (let i = 0; i < n; i++) at[i + 1] = at[i] + 2 * ds / (pace[i] + pace[i + 1]);
+  p.U = at[n]; p.D = Math.max(MIN_TRIP, p.U);                     // the trip's length in seconds: the written motion at its tempo
+  // the curve is EASE, except that it leaves its start at the speed the picture already has: a Bézier curve
+  // leaves along the line to its first handle, so the handle is put on that line (and kept short when the
+  // picture is fast, so the fast start takes only a small share of the way)
+  let [x1, y1, x2, y2] = EASE;
+  const m0 = Math.max(0, dir * curVel) / pace[0] * p.D / p.U;     // that speed as a slope on the curve (1 = the trip's average)
+  if (m0 * x1 > y1) { y1 = Math.min(m0 * x1, START_Y); x1 = y1 / m0; }
+  p.k = [x1, y1, x2, y2]; p.ease = bezier(x1, y1, x2, y2);
+  PB = p;
+}
+function speedAt(p, x) {
+  if (p.hi > p.lo && x >= p.lo - 1e-6 && x <= p.hi + 1e-6) return (moves(x) ? p.tempo : DEAD) * (p.dir < 0 ? REWIND : 1);
+  return moves(x) ? p.warp : 4 * p.warp;       // flying: a still stretch is not worth even the warp
+}
+function stepPlay(dt) {
+  const p = PB;
+  p.t += dt;
+  if (p.t >= p.D) { cur = p.to; syncScroll(); PB = null; landed(); return; }
+  const u = p.U * p.ease(p.t / p.D);            // how far a steady player would be by now, read off the curve
+  while (p.i < p.n - 1 && p.at[p.i + 1] <= u) p.i++;
+  cur = p.from + (p.to - p.from) * (p.i + (u - p.at[p.i]) / (p.at[p.i + 1] - p.at[p.i])) / p.n;
+  syncScroll();
+}
+function syncScroll() { ownY = scrollAtTime(cur); window.scrollTo({ top: ownY, behavior: 'instant' }); }
+function landed() {
+  pulseAt = performance.now(); restY = scrollAtTime(cur);
+  if (trip) trip.until = pulseAt + 700;
+  if (auto) {                                 // dwell on the frame as long as the story held it (2.5–6 s)
+    const h = HOLDS.find(([a, b]) => cur >= a && cur <= b + .06);
+    autoTimer = setTimeout(autoNext, 1000 * (h ? cl(h[1] - h[0], 2.5, 6) : 3));
+  }
+}
+function takeOver() {                         // the reader moved: playback and autoplay stop where the picture is
+  if (PB) PB = null;
+  if (trip && !trip.until) trip.until = performance.now() + 300;
+  ownY = -1;
+  if (auto) autoStop();
+}
+function beat(dir) {                          // space / page down: the next composed frame; shift+space / page up: back one
+  const t = PB ? PB.to : cur;
+  if (dir > 0) { const h = HOLDS.find(([a]) => a > t + .06); if (h) play(h[0] + .05, 'beat'); }
+  else { let h = null; for (const x of HOLDS) if (x[1] < t - .06 && x[1] > FIRST) h = x; if (h) play(h[1] - .05, 'snap'); }
+}
+// autoplay (p): beat after beat, each frame held as long as the story holds it; any input hands control back
+const hud = $('pbHud');
+function autoNext() {
+  if (!auto) return;
+  const h = HOLDS.find(([a]) => a > cur + .06);
+  if (h) play(h[0] + .05, 'beat'); else autoStop();
+}
+function autoStart() {
+  if (!surveyed || still !== null) return;
+  auto = true; hud.classList.add('on');
+  if (!HOLDS.some(([a]) => a > cur + .06)) play(FIRST, 'seek'); else autoNext();   // from the ending: replay from your row
+}
+function autoStop() { auto = false; clearTimeout(autoTimer); hud.classList.remove('on'); }
+window.__pb = () => ({ cur, vel: PB ? PB.vel : 0, to: PB && PB.to, auto, movReady, mov: MOV, trip: PB && { curve: PB.k, seconds: PB.D, steady: PB.U, t: PB.t, from: PB.from } });   // for checking playback
+
+// a rest is still from here to its end: some fades run on a little into a hold (the roadmap's "→ Where do you
+// stand?" fades in a second into it), so the frame is composed only once the motion map says they are done
+function stillFrom([a, b]) {
+  if (movReady) for (let c = cell(b) - 1; c >= cell(a); c--) if (MOV[c]) return Math.min(b - .05, INTRO + (c + 1) * STEP + .05);
+  return a + .05;
+}
+function restFor(t, dir) {                    // the rest to settle on, or null when the page already rests
+  if (t <= GATE + .01 || t >= END - .01 || HOLDS.some(h => t >= stillFrom(h) - .03 && t <= h[1] + .03)) return null;
+  if (dir > 0) { const h = HOLDS.find(h => stillFrom(h) > t); return h ? stillFrom(h) : null; }
+  for (let i = HOLDS.length - 1; i >= 0; i--) if (HOLDS[i][1] < t) return HOLDS[i][1] - .05;
+  return null;
+}
+function snapNow() {
+  if (PB || still !== null || !surveyed || touching || pressing || ['pal', 'xp', 'cfg'].some(c => document.body.classList.contains(c))) return;
+  if (Math.abs(curVel) > CAUGHT_UP) { snapTimer = setTimeout(snapNow, 40); return; }   // the picture is still catching up fast: the trip takes over from a speed it can carry on smoothly
+  const tS = timeAtScroll(scrollY);
+  let to = restFor(tS, scrollDir);
+  if (to === null && Math.abs(tS - cur) <= .3) { restY = scrollY; return; }   // the reader stopped on a rest themselves
+  if (restY !== null && Math.abs(scrollY - restY) < NUDGE) to = timeAtScroll(restY);   // a touch of the trackpad is not a request to move on
+  else if (to === null) to = tS;                                 // the picture is still on its way: it arrives at its tempo
+  play(to, 'snap');
+}
+const armSnap = () => { clearTimeout(snapTimer); snapTimer = setTimeout(snapNow, 120); };   // once the wheel, the trackpad's glide or a touch has stopped
+addEventListener('scroll', () => {
+  const own = ownY >= 0 && Math.abs(scrollY - ownY) < 2;          // the playhead moving the scroll bar
+  const d = scrollY - lastSY; lastSY = scrollY;
+  if (own) return;
+  if (PB || auto) takeOver();
+  if (Math.abs(d) > .5) scrollDir = Math.sign(d);
+  armSnap();
+}, { passive: true });
+addEventListener('wheel', takeOver, { passive: true });
+addEventListener('touchstart', () => { touching = true; takeOver(); }, { passive: true });
+addEventListener('touchend', () => { touching = false; armSnap(); }, { passive: true });
+addEventListener('touchcancel', () => { touching = false; armSnap(); }, { passive: true });
+addEventListener('mousedown', e => { pressing = true; if (auto) autoStop(); if (e.clientX >= document.documentElement.clientWidth) takeOver(); });   // a click, or the scroll bar
+addEventListener('mouseup', () => { if (pressing) { pressing = false; armSnap(); } });
 function uiTick() {
   let moving = false;
+  if (performance.now() < pulseAt + 460 || trip) moving = true;      // the HEAD detent pulse, the replay label fading
   if (performance.now() < glideUntil) moving = true;                 // a marker gliding after an edit
   if (clTick()) moving = true;                                       // the closing plays on its own
   if (tk < 1) { tk = Math.min(1, (performance.now() - tStart) / TWEEN_MS); V = tk < 1 ? mixv(S0, S1, eio(tk)) : S1; moving = true; }
+  else if (movGen > 0 && movFor !== country) buildMotionMap();        // the scope changed what is drawn: map it again
   return moving;
 }
 let dirty = true;
@@ -2380,9 +2613,15 @@ function frame() {
   // ease toward the scroll target so wheel steps feel smooth
   // a wheel notch plays over a few dozen frames; a long jump arrives within a second (draft 2)
   const now = performance.now(), dt = Math.min(.1, (now - lastNow) / 1000); lastNow = now;
-  const gap = target - cur, ag = Math.abs(gap);
-  if (ag < .002) cur = target;
-  else cur += Math.sign(gap) * Math.max(ag * (1 - Math.exp(-(8 + .6 * ag) * dt)), Math.min(ag, .6 * dt));
+  const was = cur;
+  if (PB) stepPlay(dt);                                                // the story plays the trip (directed playback)
+  else {
+    const gap = target - cur, ag = Math.abs(gap);
+    if (ag < .002) cur = target;
+    else cur += Math.sign(gap) * Math.max(ag * (1 - Math.exp(-(8 + .6 * ag) * dt)), Math.min(ag, .6 * dt));
+  }
+  if (dt > 0) curVel = lerp(curVel, (cur - was) / dt, .5);             // handed to a trip that starts now
+  if (PB && dt > 0) PB.vel = (cur - was) / dt;                         // HEAD's wake and the blur follow the trip's speed
   const ui = uiTick();
   globe.frame(cur, country, head());       // every frame: it eases on its own between scroll steps
   if (cur !== last || dirty || ui) { render(cur); last = cur; dirty = false; }
@@ -2398,6 +2637,7 @@ if (askC) setCountry(DATA.countries.find(c => c.toLowerCase() === askC) || (askC
   render(cur); last = cur; dirty = false; requestAnimationFrame(frame);
   stage.classList.add('ready');
   opStart();
+  if (still === null) buildMotionMap();
 });
 }).catch(showDataError);
 </script>
