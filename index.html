@@ -363,6 +363,7 @@ body.opening #hook .lab,body.opening #hook h1,body.opening #hook .sub2,body.open
 #opTitle .y{color:color-mix(in srgb,var(--ky),var(--mute) var(--m))}#opTitle .cur{width:9px}
 #opSkip{position:absolute;right:72px;bottom:150px;font:500 17px/24px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--km);background:none!important;border:0!important;box-shadow:none!important;padding:8px 12px;cursor:pointer}
 #opSkip:hover,#opSkip:focus-visible{color:var(--kt);outline:none}
+#opSkip.go{color:var(--kt);font-size:20px}                                /* on the title: Start, and it waits for it */
 /* the closing, film style: it keeps its own black whatever the theme */
 #closing{position:absolute;inset:0;z-index:89;pointer-events:none;display:none;--k:#0d1117;--kt:#e6edf3;--km:#8b949e;--ky:#42d1f0}
 #closing.on{display:block}
@@ -800,16 +801,17 @@ new MutationObserver(drawHook).observe(document.documentElement, { attributes: t
 /* ---------- the opening ----------
    On a first visit (once per tab) a short film plays before the first page: three beats of text fading in, the crowd
    appearing around one dot (you), "Developers like you", then the black lifts, the dots fly to their places around the
-   question and the title shrinks into the first page's kicker. Skip, a click, a key or a scroll jumps to that hand-over.
+   question and the title shrinks into the first page's kicker. The title waits there: Start, a click, a key or a scroll goes on;
+   before it, Skip (or the same) jumps to the title.
    ?opening=1 plays it again; ?t= and reduced motion leave it out. */
 const OP_BEATS = [
   { a: .3, z: 2.3, lines: [['Every developer wonders the same things.', .3, 1.1]] },
   { a: 2.4, z: 5.4, lines: [['Am I paid enough?', 2.4, .5], ['Am I falling behind?', 3.1, .5], ['Will AI replace me?', 3.8, .5]] },
   { a: 5.9, z: 7.9, y: 330, lines: [[nf(DATA.respondents) + ' developers just answered.', 5.9, .9]] }
 ];
-const OP_HAND = 9.3, OP_END = 10.6;
-const OP = { on: false, t0: 0, key: -2, dots: null, kick: null };
-const opEl = $('opening'), opCv = $('opDots'), opText = $('opText'), opTitle = $('opTitle');
+const OP_TITLE = 7.9, OP_HAND = 9.3, OP_END = 10.6;      // the title holds at OP_HAND until the reader goes on
+const OP = { on: false, go: false, ready: false, t0: 0, key: -2, dots: null, kick: null };
+const opBtn = $('opSkip'), opEl = $('opening'), opCv = $('opDots'), opText = $('opText'), opTitle = $('opTitle');
 function opDots() {
   if (OP.dots) return OP.dots;
   let sd = 31; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
@@ -822,7 +824,10 @@ function opDots() {
 }
 function opFrame() {
   if (!OP.on) return;
-  const s = (performance.now() - OP.t0) / 1000;
+  let s = (performance.now() - OP.t0) / 1000;
+  if (!OP.go && s > OP_HAND) { OP.t0 = performance.now() - OP_HAND * 1000; s = OP_HAND; }   // the title waits for the reader: Start, a click, a key or a scroll
+  const ready = s >= OP_TITLE;
+  if (ready !== OP.ready) { OP.ready = ready; opBtn.textContent = ready ? 'Start ›' : 'Skip ›'; opBtn.classList.toggle('go', ready); }
   // text: the beat on screen, each line fading in whole, a little after the one before
   const beat = OP_BEATS.find(b => s >= b.a && s < b.z + .3);
   const key = beat ? OP_BEATS.indexOf(beat) : -1;
@@ -871,8 +876,11 @@ function opStop() {
 function opSkip(e) {
   if (!OP.on) return;
   if (e && e.type === 'keydown' && (e.metaKey || e.ctrlKey || e.altKey)) return;
-  const s = (performance.now() - OP.t0) / 1000;
-  if (s < OP_HAND) OP.t0 = performance.now() - OP_HAND * 1000;
+  const now = performance.now(), s = (now - OP.t0) / 1000;
+  if (now - (OP.jump || 0) < 700) { if (e && e.type === 'wheel') e.preventDefault(); return; }   // one wheel flick is one step, not two
+  OP.jump = now;
+  if (s < OP_TITLE) OP.t0 = performance.now() - (OP_TITLE + .6) * 1000;   // Skip: straight to the title
+  else OP.go = true;                                                      // Start: into the first page
   if (e && e.type === 'wheel') e.preventDefault();
 }
 function opStart() {
