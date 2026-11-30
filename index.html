@@ -140,7 +140,6 @@ body.svform #svf{display:block}
 #rvO{left:232px;top:880px;width:860px;font:400 34px/48px var(--sans);color:var(--ink)}
 #rvO b{color:var(--navy);font-weight:700}
 #rvO em{font-style:normal;color:var(--orange);font-weight:800}
-#rvGlobe{left:1000px;top:60px;width:920px;height:960px}
 #rtab{left:145px;top:300px;width:1630px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;font:400 20px/26px var(--mono);background:var(--card)}
 #rtab .tr{display:grid;grid-template-columns:200px 180px 1fr 380px;gap:20px;padding:12px 28px;border-bottom:1px solid var(--rule2);color:var(--ink2)}
 #rtab .th{background:var(--tint);color:var(--mute);font-size:17px;border-bottom:1px solid var(--rule)}
@@ -470,7 +469,6 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
     <path d="M268 178 C266 172 272 170 270 164 M280 178 C278 172 284 170 282 164" stroke-width="2.5"/>
   </svg>
   <div id="rvO" class="abs"></div>
-  <canvas id="rvGlobe" class="abs" width="920" height="960"></canvas>
 </div>
 
 <div class="scene" id="s4" data-a="31.1" data-b="38.55" data-o="0.55">
@@ -651,6 +649,7 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 
 <script src="js/vendor/d3.v7.9.0.min.js"></script>
 <script src="js/data.js"></script>
+<script src="js/globe.js"></script>
 <script>
 loadData().then(DATA => {
 const $ = id => document.getElementById(id);
@@ -864,21 +863,17 @@ function s2(t) {
 
 /* ================= REVEAL =================
    The guess against the real count: people in the reader's scope with the same role and the same band of
-   years (data/role_experience_2025.csv). Beside it a dotted globe turns to the reader's country (Natural Earth
-   1:110m, data/globe_2025.json); "somewhere else" shows the globe with no country lit. */
-const rvC = $('rvGlobe'), rvX = rvC.getContext('2d'), GW = 920, GH = 960, GR = 400, GCX = 470, GCY = 470;
-{ const d = Math.min(2, window.devicePixelRatio || 1); rvC.width = GW * d; rvC.height = GH * d; rvX.scale(d, d); }
-const GLOBE = DATA.globe, gProj = d3.geoOrthographic().scale(GR).translate([GCX, GCY]).clipAngle(90), gPath = d3.geoPath(gProj, rvX);
-const gGrat = d3.geoGraticule10();
-const gCenter = loc => { const k = GLOBE.countries.indexOf(loc); return k < 0 ? [-30, 25] : d3.geoCentroid(GLOBE.outlines[k]); };
-const gRot = (c, k) => [-c[0] + 70 * (1 - k), -c[1] + 12, 0];          // turns in from 70° east; the country sits a little above centre
-let rv = null, gKey = '';
+   years (data/role_experience_2025.csv). Beside it the story's globe (js/globe.js,
+   data/globe_2025.json) turns to the reader's country and stays on as the scope; "somewhere else" lights no country. */
+// the story's one globe (js/globe.js): it turns to the reader's country here, then stays behind every chart as the scope
+const globe = StoryGlobe(stage, DATA.globe, { all: ALL, counts: (r, c) => DATA.globe.countries.map(n => (SCOPES.get(n) || SCOPES.get(ALL)).heat.cnt[r][c]) });
+let rv = null;
 function rvData() {
   const sc = SCOPES.get(mine.loc) || SCOPES.get(ALL), r = mine.r, c = mine.c;
-  return { like: sc.heat.cnt[r][c], total: sc.bars.n, k: GLOBE.countries.indexOf(mine.loc) };
+  return { like: sc.heat.cnt[r][c], total: sc.bars.n };
 }
 function rvSetup() {
-  rv = rvData(); gKey = '';
+  rv = rvData();
   const g = mine.guess;
   $('rvG').innerHTML = g === rv.like ? `You guessed ${nf(g)}. Exactly.` : `You guessed <s>${nf(g)}</s>.`;
   const place = mine.loc === ALL ? 'anywhere' : `in ${/^United/.test(mine.loc) ? 'the ' : ''}${mine.loc}`;
@@ -887,37 +882,11 @@ function rvSetup() {
   $('rvH').textContent = rv.like === 1 ? 'developer like you.' : 'developers like you.';
   $('rvO').innerHTML = `Out of <b>${nf(DATA.respondents)}</b> developers who answered, <em>${nf(rv.like)}</em> ${rv.like === 1 ? 'stands' : 'stand'} in your shoes.`;
 }
-// where the row lands: the reader's country on the globe, once it has turned
-function rvYou() { const p = gProj.rotate(gRot(gCenter(mine.loc), 1))(gCenter(mine.loc)); return [rvC.offsetLeft + p[0], rvC.offsetTop + p[1]]; }
-function drawGlobe(k) {
-  const key = [k.toFixed(3), mine.loc, document.documentElement.dataset.theme || '', document.documentElement.dataset.cvd || ''].join('|');
-  if (key === gKey) return; gKey = key;
-  const ctr = gCenter(mine.loc), C = { or: cssVar('--orange'), dot: cssVar('--mute2'), rule: cssVar('--rule'), grat: cssVar('--rule2'), bg: cssVar('--card'), tint: cssVar('--tint') };
-  gProj.rotate(gRot(ctr, k));
-  const center = gProj.invert([GCX, GCY]);
-  rvX.clearRect(0, 0, GW, GH);
-  const gr = rvX.createRadialGradient(GCX - 120, GCY - 150, 20, GCX, GCY, GR);
-  gr.addColorStop(0, C.bg); gr.addColorStop(1, C.tint);
-  rvX.beginPath(); gPath({ type: 'Sphere' }); rvX.fillStyle = gr; rvX.fill(); rvX.strokeStyle = C.rule; rvX.lineWidth = 1.5; rvX.stroke();
-  rvX.beginPath(); gPath(gGrat); rvX.strokeStyle = C.grat; rvX.lineWidth = 1; rvX.stroke();
-  for (const [lon, lat, c] of GLOBE.dots) {
-    const dd = d3.geoDistance([lon, lat], center); if (dd > Math.PI / 2 - .02) continue;
-    const p = gProj([lon, lat]), on = rv.k >= 0 && c === rv.k + 1, f = Math.cos(dd);
-    rvX.globalAlpha = on ? 1 : .15 + .65 * f * f;
-    rvX.fillStyle = on ? C.or : C.dot;
-    rvX.beginPath(); rvX.arc(p[0], p[1], on ? 2.6 : 1.7, 0, 7); rvX.fill();
-  }
-  rvX.globalAlpha = 1;
-  if (rv.k >= 0) {
-    rvX.beginPath(); gPath(GLOBE.outlines[rv.k]);
-    rvX.globalAlpha = .07; rvX.fillStyle = C.or; rvX.fill(); rvX.globalAlpha = 1;
-    rvX.strokeStyle = C.or; rvX.lineWidth = 2; rvX.stroke();
-  }
-}
+// where the row lands: the reader's country, once the globe has turned
+const rvYou = () => globe.landing();
 function sR(t) {
   if (!rv) rvSetup();
   $('rvN').textContent = nf(Math.round(rv.like * eo(P(t, 26.0, 1.2))));
-  drawGlobe(eio(P(t, 25.0, 1.5)));
 }
 
 /* ================= S3 RINGS + ALEX MARKER ================= */
@@ -2174,6 +2143,7 @@ function frame() {
   if (ag < .002) cur = target;
   else cur += Math.sign(gap) * Math.max(ag * (1 - Math.exp(-(8 + .6 * ag) * dt)), Math.min(ag, .6 * dt));
   const ui = uiTick();
+  globe.frame(cur, country, head());       // every frame: it eases on its own between scroll steps
   if (cur !== last || dirty || ui) { render(cur); last = cur; dirty = false; }
   requestAnimationFrame(frame);
 }

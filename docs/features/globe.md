@@ -1,0 +1,63 @@
+# One globe: the reveal, then the scope behind every chart
+
+- Issue: none yet
+- Branch: `feat/background`, rebased on `main` at `2df6999` (checks below rerun after the rebase)
+- Status: implemented and checked locally; committed on `feat/background`, not pushed
+
+## Goal
+
+The reveal's globe should show every reader their own country clearly, read as a sphere, and carry the reveal's number. After the reveal the same globe stays on the stage, quietly, as the country every chart is scoped to, and rises again at the end. The charts always lead: the globe is loud only when nothing is being read.
+
+## What was wrong with the first globe
+
+Measured on `main` at `db2bec0` (`data/globe_2025.json`, the reveal at `t = 27.8`):
+
+| Problem | Evidence |
+| --- | --- |
+| Small countries barely show | Dots lit per country: Canada 317, United States 302, India 100, Germany 10, United Kingdom 6. The UK is about 50px on an 800px globe. |
+| It reads as a flat disc | Every dot has the same size up to the edge and there is no light, so the rim is a grey fringe. |
+| A dense ring near the poles | The builder caps the longitude step at 6.4° above 76° latitude; rows there are 1.3–1.9 times too dense. |
+| The number is not on the globe | The page says "366 developers like you"; the globe only shows the country. |
+| It stops at the reveal | At 30.6 the globe fades out and the crowd's marker starts from a fixed point. |
+
+## Decisions
+
+| Topic | Decision |
+| --- | --- |
+| One globe | `js/globe.js` draws one canvas, the first child of `#stage`, under every scene. It replaces the reveal's own canvas, so the globe the reader's row lands on is the one that stays. |
+| Look | The same language as before: dots on a lit sphere, a 10° graticule, the page's own colour variables, so the light and dark themes and the colour-vision modes apply. New: dots shrink and fade toward the edge, light from the upper left dims the far side, a faint rim. (Flattened, rotated dots were tried and cost about 20 times as much to draw.) |
+| Your country | Turned to as before (from 70° east, the country a little above centre). Countries smaller than about a fifth of the visible disc get a dolly-in (UK and Germany about 2×), with a finer lattice of dots there so the zoomed map is as dense as the globe. A pulse marks where your row landed. |
+| The number | A pin stands on each survey country that faces the reader, its length the number of people like you there (same role, same years) in that country's answers. Each count sits in a pill: yours like the page's HEAD tag (orange), the others white with the country's name ("US 375"). Stems have a halo so they read over the dots, and the lit country's dots step back while the pins stand. Yours stands upright, or leans a little if it would run through another country's centre; the others take the first lean that clears everything placed, or are left out. Length always follows the count. |
+| Colours | Orange is only ever "you": your country, your pulse, your column. When the charts are scoped to another country, that country is lit in ink. "Somewhere else" lights no country. |
+| After the reveal | The globe zooms back out and sinks to the bottom-right corner, where the scope country turns onto its visible rim (1.6s turn when the scope changes). It stays at about a third of full strength behind the charts and a little stronger in the pause before each chapter. |
+| The end | The globe rises as a horizon below the credits; nothing is drawn behind the title, the names or the data credit. |
+| Motion | No spin of its own while a chart is read. With reduced motion, turns are instant and there is no pulse. |
+| Data | `scripts/build_globe.mjs` keeps Natural Earth 1:110m and the five outlines; the lattice is even up to the poles, and a finer lattice is added around each country that gets a dolly-in. |
+| Timing | Read from the scenes' own `data-a` / `data-b` (`#sR`, `#s4`, the chapter scenes, `#s13`), not copied into the module. |
+
+## Acceptance
+
+1. Each of the five countries is clearly lit at the reveal, the UK and Germany included; "somewhere else" lights none.
+2. The reader's row lands on their country, and the pulse stays on it.
+3. Columns show the five like-you counts for the reader's answers; changing the answers (edit panel) updates them.
+4. The globe continues from the reveal into the corner without a jump, and does not cover any chart, label, the country menu or the display buttons.
+5. Switching the country turns the globe to it within 2 seconds; "All respondents" lights none.
+6. Light, dark and the colour-vision modes all draw correctly and switch at once.
+7. At the end, the title, names and data credit stay clear.
+8. Reduced motion: no pulse, no animated turns.
+9. No console errors, every data request returns 200, and a frame draws in under 4 ms while moving.
+
+## Checked
+
+In headless Edge at 1920×1080 on the local server, after answering the survey (`window.__seek` to each moment):
+
+- The reveal for all five countries and "somewhere else". Lit dots now: Canada 310, United States 304, India 102 on the whole globe; at the dolly-in Germany 54 and the United Kingdom 37 at 0.73° (before: 10 and 6). "Somewhere else" lights none and shows no pulse.
+- Pins, for a full-stack developer with 1–5 years, at the reveal of each country: Canada shows 85 upright and "US 375" leaning clear of it; the United States shows 375 leaning left past Canada's centre and "Canada 85" upright; Germany shows 217 and "UK 121"; the United Kingdom 121 and "Germany 217"; India 366 alone (the others are too near the edge). No stem crosses another and no label covers another, in light and dark. The first version (thin lines, plain numbers, the others leaning right) was hard to read over the lit country; Canada's and the United States' pins ran into each other.
+- The hand-over at 30.9 and the corner at 34 (the crowd), 47.6 (chapter 1's pause), 64, 88 and 100: the globe stays clear of the charts, their labels, the country menu and the display buttons.
+- Switching the scope to Germany turns the globe to it and lights it in ink, with the reader's orange dot left on India; "All respondents" lights none. With reduced motion the turn is already done 180 ms after the switch; without it the globe is still turning.
+- The end at 141.5 in light and dark: a horizon below the credits; nothing is drawn above y 975, so the title, the names and the data credit stay clear.
+- Dark theme and the greyscale mode (`?theme=dark`, `?cvd=mono`) draw with the page's colours.
+- No exceptions or console errors; every request returned 200 except the site's missing `favicon.ico` (also missing on `main`).
+- Draw time of one frame, headless Edge without a GPU (median of 40): turning to the country 4.3 ms, moving in on the United Kingdom 5.5 ms, the zoomed hold with its pulse 3.9 ms, the corner 2.9 ms, the end 2.5 ms. The dolly-in is over the 4 ms target for about a second of story time. Flattened, rotated dots took 132 ms there and were replaced by circles.
+
+Not checked: Safari and Firefox, a phone or touch screen, a screen reader, a real GPU.
