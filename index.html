@@ -117,17 +117,20 @@ b{font-weight:600;color:var(--navy)}
 body.svform #hook{display:none}
 body.svform #svf{display:block}
 /* the guess, revealed: how many people match all three answers, as one dot per person (or per few) */
-#sR .lab{left:230px;top:130px;font:500 19px var(--mono);letter-spacing:.22em;color:var(--mute)}
-#rvG{left:230px;top:180px;font:500 48px/60px var(--sans);color:var(--mute);letter-spacing:-.01em}
+#sR .lab{left:230px;top:128px;font:500 19px var(--mono);letter-spacing:.22em;color:var(--mute)}
+#rvG{left:230px;top:176px;font:500 46px/56px var(--sans);color:var(--mute)}
 #rvG s{text-decoration:none;position:relative;color:var(--navy)}
 #rvG s::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:4px;background:var(--orange)}
-#rvN{left:222px;top:250px;font-size:300px;line-height:300px;color:var(--orange);letter-spacing:-.04em}
-#rvH{left:230px;top:560px;width:760px;font-size:100px;line-height:100px;letter-spacing:-.03em}
-#rvT{left:230px;top:790px;width:740px;font:400 30px/44px var(--sans);color:var(--ink)}
-#rvW{left:1010px;top:250px;width:770px;height:520px}
-#rvL{left:1010px;top:790px;width:770px;display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;font:400 22px var(--mono);color:var(--ink2)}
-#rvL i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:12px;vertical-align:-1px}
-#rvK{left:1010px;top:900px;font:400 19px var(--mono);color:var(--mute)}
+#rvN{left:218px;top:252px;font-size:250px;line-height:240px;font-weight:800;color:var(--orange);letter-spacing:-.05em}
+#rvH{left:232px;top:500px;font-size:76px;line-height:80px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+#rvTags{left:232px;top:626px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+#rvTags .tg{display:flex;align-items:center;gap:14px;height:58px;padding:0 22px 0 16px;border:2px solid var(--navy);border-radius:999px;font:700 30px var(--sans);color:var(--navy);background:var(--bg);white-space:nowrap}
+#rvTags .tg i{font:500 16px var(--mono);color:var(--mute);font-style:normal;letter-spacing:.04em}
+#rvCoder{left:640px;top:610px}
+#rvO{left:232px;top:880px;width:860px;font:400 34px/48px var(--sans);color:var(--ink)}
+#rvO b{color:var(--navy);font-weight:700}
+#rvO em{font-style:normal;color:var(--orange);font-weight:800}
+#rvGlobe{left:1000px;top:60px;width:920px;height:960px}
 #rtab{left:145px;top:300px;width:1630px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;font:400 20px/26px var(--mono);background:var(--card)}
 #rtab .tr{display:grid;grid-template-columns:200px 180px 1fr 380px;gap:20px;padding:12px 28px;border-bottom:1px solid var(--rule2);color:var(--ink2)}
 #rtab .th{background:var(--tint);color:var(--mute);font-size:17px;border-bottom:1px solid var(--rule)}
@@ -439,10 +442,25 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
   <div id="rvG" class="abs"></div>
   <div id="rvN" class="abs serif">0</div>
   <div id="rvH" class="abs serif">developers like you.</div>
-  <div id="rvT" class="abs"></div>
-  <canvas id="rvW" class="abs" width="770" height="520"></canvas>
-  <div id="rvL" class="abs"></div>
-  <div id="rvK" class="abs"></div>
+  <div id="rvTags" class="abs"></div>
+  <svg id="rvCoder" class="abs" width="300" height="230" viewBox="0 0 300 230" aria-hidden="true" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 214 C44 160 70 140 112 134 L148 134 C190 140 214 160 218 214"/>
+    <path d="M112 134 C118 150 142 150 148 134"/>
+    <path d="M98 128 C96 110 98 96 102 84 C108 60 152 60 158 84 C162 96 164 110 162 128 C158 140 102 140 98 128Z" fill="var(--bg)"/>
+    <path d="M98 92 C96 66 116 50 132 52 C154 50 168 66 162 94 C156 80 148 74 136 76 C122 78 110 72 104 66 C102 76 100 84 98 92Z" fill="var(--navy)"/>
+    <circle cx="115" cy="104" r="12" fill="var(--bg)"/><circle cx="147" cy="104" r="12" fill="var(--bg)"/>
+    <path d="M127 104 L135 104 M103 102 L97 100 M159 102 L163 100"/>
+    <circle cx="116" cy="106" r="2.6" fill="var(--navy)" stroke="none"/><circle cx="146" cy="106" r="2.6" fill="var(--navy)" stroke="none"/>
+    <path d="M123 124 C128 127 134 127 139 124" stroke-width="2.5"/>
+    <path d="M150 214 L186 168 L262 168 L230 214 Z" fill="var(--bg)"/>
+    <path d="M138 214 L270 214" stroke-width="4"/>
+    <text x="210" y="198" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="18" font-weight="700" fill="var(--navy)" stroke="none">&lt;/&gt;</text>
+    <path d="M70 182 C92 176 128 186 168 204 L182 206"/>
+    <path d="M262 214 L262 186 L286 186 L286 214" fill="var(--bg)"/><path d="M286 194 C296 194 296 206 286 206"/>
+    <path d="M268 178 C266 172 272 170 270 164 M280 178 C278 172 284 170 282 164" stroke-width="2.5"/>
+  </svg>
+  <div id="rvO" class="abs"></div>
+  <canvas id="rvGlobe" class="abs" width="920" height="960"></canvas>
 </div>
 
 <div class="scene" id="s4" data-a="31.1" data-b="38.55" data-o="0.55">
@@ -789,10 +807,10 @@ function s2(t) {
   const mk = eo(P(t, 9.7, .6));
   meRow.style.opacity = t < 24.9 ? mk : 0; meRow.style.transform = `translateY(${(1 - mk) * 30}px)`;
   // the row becomes the point: same orange, from the row's own box to a 28px dot at the centre
-  if (t >= 24.9 && t <= 26.2) {
+  if (t >= 24.9 && t <= 26.15) {
     const x0 = rtab.offsetLeft + meRow.offsetLeft, y0 = rtab.offsetTop + meRow.offsetTop, w0 = meRow.offsetWidth, h0 = meRow.offsetHeight;
     const [ux, uy] = rvYou();
-    const K = [[24.9, x0 + w0 / 2, y0 + h0 / 2, w0, h0, 0], [25.45, ux + 160, uy + 40, 360, 34, 10], [25.85, ux, uy, 36, 36, 18], [26.15, ux, uy, RVD, RVD, RVD / 2]];
+    const K = [[24.9, x0 + w0 / 2, y0 + h0 / 2, w0, h0, 0], [25.45, ux - 120, uy + 60, 360, 34, 10], [25.85, ux, uy, 36, 36, 18], [26.15, ux, uy, 8, 8, 4]];
     let j = 0; while (j < K.length - 2 && t > K[j + 1][0]) j++;
     const A = K[j], B = K[j + 1], k = eio(P(t, A[0], B[0] - A[0]));
     rectAt(yrowm, lerp(A[1], B[1], k), lerp(A[2], B[2], k), lerp(A[3], B[3], k), lerp(A[4], B[4], k));
@@ -806,40 +824,60 @@ function s2(t) {
 
 /* ================= REVEAL =================
    The guess against the real count: people in the reader's scope with the same role and the same band of
-   years (data/role_experience_2025.csv). One dot per person when the scope is small enough, else one per k. */
-const rvW = $('rvW'), rvX = rvW.getContext('2d'), RVC = 45, RVS = 17, RVD = 10;     // columns, step, dot size
-{ const d = Math.min(2, window.devicePixelRatio || 1); rvW.width = 770 * d; rvW.height = 520 * d; rvX.scale(d, d); }
-const rvYou = () => [rvW.offsetLeft + RVD / 2 + 1, rvW.offsetTop + RVD / 2 + 1];      // the first dot, where the row lands
-let rv = null;
+   years (data/role_experience_2025.csv). Beside it a dotted globe turns to the reader's country (Natural Earth
+   1:110m, data/globe_2025.json); "somewhere else" shows the globe with no country lit. */
+const rvC = $('rvGlobe'), rvX = rvC.getContext('2d'), GW = 920, GH = 960, GR = 400, GCX = 470, GCY = 470;
+{ const d = Math.min(2, window.devicePixelRatio || 1); rvC.width = GW * d; rvC.height = GH * d; rvX.scale(d, d); }
+const GLOBE = DATA.globe, gProj = d3.geoOrthographic().scale(GR).translate([GCX, GCY]).clipAngle(90), gPath = d3.geoPath(gProj, rvX);
+const gGrat = d3.geoGraticule10();
+const gCenter = loc => { const k = GLOBE.countries.indexOf(loc); return k < 0 ? [-30, 25] : d3.geoCentroid(GLOBE.outlines[k]); };
+const gRot = (c, k) => [-c[0] + 70 * (1 - k), -c[1] + 12, 0];          // turns in from 70° east; the country sits a little above centre
+let rv = null, gKey = '';
 function rvData() {
   const sc = SCOPES.get(mine.loc) || SCOPES.get(ALL), r = mine.r, c = mine.c;
-  const like = sc.heat.cnt[r][c], role = sc.heat.n[r], total = sc.bars.n;
-  const k = Math.max(1, Math.ceil(total / (RVC * Math.floor(520 / RVS))));
-  return { like, role, total, k, sc, nl: Math.round(like / k), nr: Math.round((role - like) / k), nt: Math.ceil(total / k) };
+  return { like: sc.heat.cnt[r][c], total: sc.bars.n, k: GLOBE.countries.indexOf(mine.loc) };
 }
 function rvSetup() {
-  rv = rvData();
-  const where = mine.loc === ALL ? 'among everyone who answered' : `in ${/^United/.test(mine.loc) ? 'the ' : ''}${mine.loc}`;
+  rv = rvData(); gKey = '';
   const g = mine.guess;
   $('rvG').innerHTML = g === rv.like ? `You guessed ${nf(g)}. Exactly.` : `You guessed <s>${nf(g)}</s>.`;
-  $('rvT').textContent = `${HRx[mine.r]}, ${HCx[mine.c]} years of work, ${where}. Out of ${nf(rv.total)} people ${mine.loc === ALL ? '' : 'there '}who answered, these are the people this story compares you with.`;
-  const sw = (col, tx) => `<span><i style="background:${col}"></i>${tx}</span>`;
-  $('rvL').innerHTML = sw('var(--orange)', 'you') + sw('var(--navy)', `${nf(rv.like)} like you`) + sw('var(--mute2)', `${nf(rv.role - rv.like)} other ${NOUN[mine.r]}`) + sw('var(--rule)', `everyone else ${mine.loc === ALL ? '' : where}`);
-  $('rvK').textContent = `1 dot = ${rv.k === 1 ? '1 person' : rv.k + ' people'} · 2025 · ${mine.loc === ALL ? 'all respondents' : mine.loc} · n = ${nf(rv.total)}`;
+  const place = mine.loc === ALL ? 'anywhere' : `in ${/^United/.test(mine.loc) ? 'the ' : ''}${mine.loc}`;
+  const tg = (k, v) => `<div class="tg"><i>${k}</i>${v}</div>`;
+  $('rvTags').innerHTML = tg('role', HRx[mine.r]) + tg('experience', `${HCx[mine.c]} years of work`) + tg('country', place);
+  $('rvH').textContent = rv.like === 1 ? 'developer like you.' : 'developers like you.';
+  $('rvO').innerHTML = `Out of <b>${nf(DATA.respondents)}</b> developers who answered, <em>${nf(rv.like)}</em> ${rv.like === 1 ? 'stands' : 'stand'} in your shoes.`;
+}
+// where the row lands: the reader's country on the globe, once it has turned
+function rvYou() { const p = gProj.rotate(gRot(gCenter(mine.loc), 1))(gCenter(mine.loc)); return [rvC.offsetLeft + p[0], rvC.offsetTop + p[1]]; }
+function drawGlobe(k) {
+  const key = [k.toFixed(3), mine.loc, document.documentElement.dataset.theme || '', document.documentElement.dataset.cvd || ''].join('|');
+  if (key === gKey) return; gKey = key;
+  const ctr = gCenter(mine.loc), C = { or: cssVar('--orange'), dot: cssVar('--mute2'), rule: cssVar('--rule'), grat: cssVar('--rule2'), bg: cssVar('--card'), tint: cssVar('--tint') };
+  gProj.rotate(gRot(ctr, k));
+  const center = gProj.invert([GCX, GCY]);
+  rvX.clearRect(0, 0, GW, GH);
+  const gr = rvX.createRadialGradient(GCX - 120, GCY - 150, 20, GCX, GCY, GR);
+  gr.addColorStop(0, C.bg); gr.addColorStop(1, C.tint);
+  rvX.beginPath(); gPath({ type: 'Sphere' }); rvX.fillStyle = gr; rvX.fill(); rvX.strokeStyle = C.rule; rvX.lineWidth = 1.5; rvX.stroke();
+  rvX.beginPath(); gPath(gGrat); rvX.strokeStyle = C.grat; rvX.lineWidth = 1; rvX.stroke();
+  for (const [lon, lat, c] of GLOBE.dots) {
+    const dd = d3.geoDistance([lon, lat], center); if (dd > Math.PI / 2 - .02) continue;
+    const p = gProj([lon, lat]), on = rv.k >= 0 && c === rv.k + 1, f = Math.cos(dd);
+    rvX.globalAlpha = on ? 1 : .15 + .65 * f * f;
+    rvX.fillStyle = on ? C.or : C.dot;
+    rvX.beginPath(); rvX.arc(p[0], p[1], on ? 2.6 : 1.7, 0, 7); rvX.fill();
+  }
+  rvX.globalAlpha = 1;
+  if (rv.k >= 0) {
+    rvX.beginPath(); gPath(GLOBE.outlines[rv.k]);
+    rvX.globalAlpha = .07; rvX.fillStyle = C.or; rvX.fill(); rvX.globalAlpha = 1;
+    rvX.strokeStyle = C.or; rvX.lineWidth = 2; rvX.stroke();
+  }
 }
 function sR(t) {
   if (!rv) rvSetup();
-  const big = eo(P(t, 26.0, 1.2));
-  $('rvN').textContent = nf(Math.round(rv.like * big));
-  $('rvH').textContent = rv.like === 1 ? 'developer like you.' : 'developers like you.';
-  rvX.clearRect(0, 0, 770, 520);
-  const shown = Math.ceil(rv.nt * eo(P(t, 25.4, 1.3)));
-  const C = { you: cssVar('--orange'), like: cssVar('--navy'), role: cssVar('--mute2'), rest: cssVar('--rule') };   // the theme's colours, read each frame
-  for (let i = 0; i < shown; i++) {
-    const x = (i % RVC) * RVS + RVD / 2 + 1, y = Math.floor(i / RVC) * RVS + RVD / 2 + 1;
-    rvX.fillStyle = i === 0 ? (t > 26.1 ? C.you : 'rgba(0,0,0,0)') : i <= rv.nl ? C.like : i <= rv.nl + rv.nr ? C.role : C.rest;
-    rvX.beginPath(); rvX.arc(x, y, RVD / 2, 0, 7); rvX.fill();
-  }
+  $('rvN').textContent = nf(Math.round(rv.like * eo(P(t, 26.0, 1.2))));
+  drawGlobe(eio(P(t, 25.0, 1.5)));
 }
 
 /* ================= S3 RINGS + ALEX MARKER ================= */
