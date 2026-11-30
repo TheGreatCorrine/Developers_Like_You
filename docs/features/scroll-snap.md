@@ -1,7 +1,7 @@
 # Directed playback: the page settles on whole frames, along one eased curve
 
 - Issue: none yet (proposed in the pull request for this branch)
-- Branch: `feat/scroll-snap`, with `main` merged in after #35 and #37. Split from #17, with dropping "Your turn" (#21) and editing "you" from anywhere (#23), both merged.
+- Branch: `feat/scroll-snap`, with `main` merged in after #40 (the film-style opening and closing). Split from #17, with dropping "Your turn" (#21) and editing "you" from anywhere (#23), both merged.
 - Status: implemented and checked locally in headless Chrome; not merged
 
 ## Goal
@@ -35,7 +35,8 @@ The second version played the rest of the way at one constant speed. That fixed 
 | When it lets go | 120 ms after the last scroll event, once no finger or mouse button is down and the picture has nearly caught up. Stopped between rests: down goes on to the next rest, up back to the end of the previous one. Stopped in a rest but the picture still on its way there: the picture arrives on the curve. A move of under 40 px from a rest goes back to it. |
 | Presenting | Space or Page Down: the next rest. Shift+Space or Page Up: back one. `p`: autoplay, rest after rest, each held as long as the story holds it (2.5–6 s); from the ending it starts again at your row. Any key, scroll or click stops it; `p` or Esc too. A small "autoplay" line shows at the bottom right while it runs. |
 | Not when | `?t=` stills (no trips, no motion map), before the survey is submitted, and while the palette, "Explore others" or the config panel is open. Reduced motion: every trip is a jump. |
-| The ending | Its rest starts at 141.45 s, once its credits have faded in (140.7 + 0.6, plus the 0.15 s render offset). |
+| The ending | The log's rest starts at 141.45 s, once its lines and the "scroll to roll credits" hint are drawn (the hint: 140.6 + 0.5, plus the 0.15 s render offset). |
+| The opening and closing films (#40) | Both play on their own clock, not on the playhead. The motion map waits until the opening film is over, so its pass over the timeline cannot make the film stutter. The closing starts when the reader scrolls past the log, as on `main`: the short stretch between the log and the closing looks like the log and is not a rest, so nothing snaps there. From the closing, a move of under 40 px returns to it, and a larger scroll up settles on the log. "Back to the log" goes through the same trip to the log's composed frame; it used to scroll to 141.2, which is between two rests, and the page would then have settled on the roadmap. Space and autoplay stop at the log: they do not roll the credits. |
 | Codex review (P2) | Clicking a commit in the ending's log used to aim 0.2 s after the commit, between rests, and snapping then pulled the reader back into the previous section. It now lands on the commit's first composed frame. |
 
 ## Acceptance
@@ -74,6 +75,8 @@ Headless Chrome (Playwright), 1440×900, Canada scope after the survey, on this 
 - From a rest: 20 px up returns to it (0.4 s, eased); 20 px down inside the same frame stays; 110 px down goes to the next frame.
 - Autoplay from 43.4: the line showed, the story was two frames on (59.45) after 14 s, Esc stopped it and hid the line.
 - The edit panel open (`e`): scrolling mid-transition starts no trip.
+- The closing: 120 px down from the log stops at 143.7 with no trip and no closing; at the end the closing is on; 20 px up returns to the end; 100 px up settles on the log (143.15) and the closing lifts; "Back to the log" lands on 141.5 in 0.4 s and is still there 2 s later, with the closing lifted; Space on the log starts no trip.
+- The opening film: 2.5 s in, the film is playing and the motion map has not been built; after the film the map is built and the story is still at 0.
 - Reduced motion: the survey's submit and Space each land within one frame.
 - `?t=64`: Space and j leave the page at 64; no motion map is built.
 - No console errors or failed requests in any run.
