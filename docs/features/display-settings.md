@@ -24,12 +24,12 @@ A mode changes colours only. Values, positions and text stay.
 
 | Role on a chart | Standard | Red-green | Blue-yellow | Greyscale |
 | --- | --- | --- | --- | --- |
-| Worked with (skills) | blue | ink | ink | ink |
-| Want it more than use it (+) | green | blue | blue | mid grey |
-| Want it less than use it (−) | red | orange | red | light grey |
-| Use AI (AI section) | blue | blue | blue | ink |
-| Trust AI output | purple | yellow | yellow | grey, dashed line |
-| Middle 50% of pay | blue | blue | blue | ink |
+| Worked with (skills) | navy blue | ink | ink | ink |
+| Want it more than use it (+) | green | green | navy blue | dark grey |
+| Want it less than use it (−) | red | red | red | light grey |
+| Use AI (AI section) | navy blue | navy blue | navy blue | ink |
+| Trust AI output | wine | yellow | wine | grey, dashed line |
+| Middle 50% of pay | navy blue | navy blue | navy blue | ink |
 
 HEAD stays teal and the heatmap stays a light-to-dark blue ramp in every mode: both read by lightness. Greyscale also takes the hue out of the whole page with a filter.
 

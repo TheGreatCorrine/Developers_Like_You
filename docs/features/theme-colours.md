@@ -1,7 +1,7 @@
 # Theme colours: deep teal instead of orange
 
 - Issue: none yet
-- Branch: `feat/theme-deep-teal`, cut from `main` after #29
+- Branch: `feat/theme-deep-teal`, cut from `main` after #29, `main` merged in after #34
 - Status: implemented and checked locally; not merged
 
 ## Goal
@@ -43,7 +43,7 @@ All of it is in the first two blocks of the `<style>` in `index.html`: the `:roo
 1. No orange is left on the page in either theme.
 2. HEAD, "now", "more", "fewer" and "trust" use the colours in the table, in both themes.
 3. Every pair of colours that shares a chart scores 8 or more for a red-blind, a green-blind and a blue-blind reader, with standard colours.
-4. The three colour-vision modes still change chapter 4 and chapter 5, as the table in display-settings.md says.
+4. The three colour-vision modes still change the skills and AI sections, as the table in display-settings.md says.
 
 ## Checked
 
