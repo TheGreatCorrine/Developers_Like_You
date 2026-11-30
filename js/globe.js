@@ -89,17 +89,19 @@ function StoryGlobe(stage, G, opt) {
     if (op < .003) return;
     const litA = Math.min(1, Math.max(op, Math.min(.55, op * 2)));
     const you = head && head.country, youK = K(you);
-    // "somewhere else": no country of the reader's, so the whole world is theirs, in their blue, slowly turning
-    const world = youK < 0, spinning = world;
+    // "somewhere else": no country of the reader's, so the whole world is theirs, in their blue, slowly turning, until the
+    // charts are scoped to a country after the reveal: then it stops and turns to that country like any scope country
+    const hasScope = !!scope && scope !== ALL, world = youK < 0 && !(hasScope && ts >= RV[1] - .3), spinning = world;
     if (spinning) spin = (spin + dt * 4) % 360;
+    const sp = world ? spin : 0;
 
     // the pose: the reveal, handed over to the corner, then the horizon
     const turn = eio(P(ts, RV[0], 1.5));
     const Z = youK >= 0 ? G.zoom[youK] : 1, zi = eio(P(ts, RV[0] + 1.35, 1)) * (1 - eio(P(ts, RV[1] - .9, .9))), z = 1 + (Z - 1) * zi;
-    const cY = centre(you), rv = { cx: REVEAL.cx, cy: REVEAL.cy + (z - 1) * REVEAL.R * Math.sin(REVEAL.lift * RAD), R: REVEAL.R * z, lam: -cY[0] + 70 * (1 - turn) - spin, phi: -cY[1] + REVEAL.lift };
-    const sc = scope && scope !== ALL && !world ? scope : you, cS = centre(sc);
+    const cY = centre(you), rv = { cx: REVEAL.cx, cy: REVEAL.cy + (z - 1) * REVEAL.R * Math.sin(REVEAL.lift * RAD), R: REVEAL.R * z, lam: -cY[0] + 70 * (1 - turn) - sp, phi: -cY[1] + REVEAL.lift };
+    const sc = hasScope && !world ? scope : you, cS = centre(sc);
     const end = eio(P(ts, END[0], 2)), hand = eio(P(ts, RV[1] - .3, 2.2));
-    const pk = { cx: lerp(PARK.cx, HORIZON.cx, end), cy: lerp(PARK.cy, HORIZON.cy, end), R: lerp(PARK.R, HORIZON.R, end), lam: -cS[0] - spin, phi: -cS[1] + lerp(PARK.lift, HORIZON.lift, end) };
+    const pk = { cx: lerp(PARK.cx, HORIZON.cx, end), cy: lerp(PARK.cy, HORIZON.cy, end), R: lerp(PARK.R, HORIZON.R, end), lam: -cS[0] - sp, phi: -cS[1] + lerp(PARK.lift, HORIZON.lift, end) };
     const goal = hand <= 0 ? rv : { cx: lerp(rv.cx, pk.cx, hand), cy: lerp(rv.cy, pk.cy, hand), R: lerp(rv.R, pk.R, hand), lam: rv.lam + wrap(pk.lam - rv.lam) * hand, phi: lerp(rv.phi, pk.phi, hand) };
     // follow the story exactly until the corner; after that, a new scope country turns in over about 1.6 s
     if (!rot || ts < RV[1] + 2) rot = { ...goal };
@@ -107,7 +109,7 @@ function StoryGlobe(stage, G, opt) {
 
     // what is lit: at the reveal the reader's country; afterwards the scope country (the reader's colour only when it is HEAD's);
     // for "somewhere else" no single country: all the land is in the reader's colour instead
-    const revealing = hand < .5, sK = scope && scope !== ALL && !world ? K(scope) : -1;
+    const revealing = hand < .5, sK = hasScope && !world ? K(scope) : -1;
     const lit = revealing ? youK : sK, litYou = lit >= 0 && lit === youK;
     const cols = revealing ? eio(P(ts, RV[0] + 1.6, 1)) * (1 - hand * 2) : 0;
     if (cols > 0 && head && head.heat) {
