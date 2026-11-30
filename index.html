@@ -19,7 +19,7 @@
      wine    #841539  trust in AI output
      The five hues start from one Color Hunt palette (142850 27496d 0c7b93 00a8cc): teal and navy are its colours,
      green and the two reds are the teal's hue turned in HSL (-90 and +150 degrees). Their lightness was set so that
-     any two that share a chart stay apart for red-blind, green-blind and blue-blind readers (docs/features/theme-colours.md).
+     any two that share a chart stay apart for red-blind, green-blind and blue-blind readers.
      Type: Mona Sans, GitHub's own typeface, for prose; the reader's editor monospace for code. */
   --bg:#ffffff; --navy:#1f2328; --ink:#4b5260; --mute:#636c76; --mute2:#8c959f;
   --accent:#0c7b93; --blue:#1d3972; --green:#48a81a; --red:#c21e53; --wine:#841539; --rule:#d0d7de; --tint:#f6f8fa;
@@ -1277,7 +1277,7 @@ function scopeS7(s) {
   archPeak = d3.maxIndex(H.pct[archRow]);
   box2.style.left = (hx(HC[archPeak]) - 6) + 'px';
   labelGrid(G1, H);
-  // In all six scopes front-end and full-stack have the two highest 1–5 year shares (docs/features/4-country-scope.md);
+  // In all six scopes front-end and full-stack have the two highest 1–5 year shares;
   // "a lot of early-career peers" only when both are 25% or more.
   const tail = fe >= 25 && fs >= 25 ? 'These roles have a lot of early-career peers.' : 'More than in other roles, but most have 6+ years of experience.';
   cap1.innerHTML = `In their first 1–5 years: <b>${Math.round(fe)}% of front-end</b> and <b>${Math.round(fs)}% of full-stack</b> developers. ${tail}`;
