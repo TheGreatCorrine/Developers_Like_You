@@ -363,6 +363,7 @@ body.opening #hook .lab,body.opening #hook h1,body.opening #hook .sub2,body.open
 #opTitle .y{color:color-mix(in srgb,var(--ky),var(--mute) var(--m))}#opTitle .cur{width:9px}
 #opSkip{position:absolute;right:72px;bottom:150px;font:500 17px/24px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--km);background:none!important;border:0!important;box-shadow:none!important;padding:8px 12px;cursor:pointer}
 #opSkip:hover,#opSkip:focus-visible{color:var(--kt);outline:none}
+#opSkip.go{color:var(--kt);font-size:20px}                                /* on the title: Start, and it waits for it */
 /* the closing, film style: it keeps its own black whatever the theme */
 #closing{position:absolute;inset:0;z-index:89;pointer-events:none;display:none;--k:#0d1117;--kt:#e6edf3;--km:#8b949e;--ky:#42d1f0}
 #closing.on{display:block}
@@ -373,6 +374,7 @@ body.opening #hook .lab,body.opening #hook h1,body.opening #hook .sub2,body.open
 #clRoll{position:absolute;left:0;right:0;top:0;text-align:center;color:var(--kt);opacity:0}
 #clRoll .k{font-size:18px;letter-spacing:.24em;color:var(--km);margin-top:64px}#clRoll .k:first-child{margin-top:0}
 #clRoll .v{font-size:30px;line-height:44px;letter-spacing:.02em;margin-top:12px}
+#clRoll .n{font-size:15px;letter-spacing:.12em;color:var(--km);margin-top:8px;font-style:italic}
 #clTitle{position:absolute;left:0;right:0;top:470px;text-align:center;font-size:124px;line-height:140px;font-weight:800;letter-spacing:-.02em;color:var(--kt);opacity:0}
 #clTitle .y{color:var(--ky)}
 #clTitle .cur{display:inline-block;width:9px;height:104px;background:var(--ky);margin-left:10px;vertical-align:-10px;animation:clBlink 1.1s steps(1) infinite}
@@ -638,7 +640,7 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
   <canvas id="clDots" width="1920" height="1080"></canvas>
   <div id="clQuote" class="serif">“Start with a role you can grow into, build skills that matter today,<br>and stay ready for the technologies of tomorrow.”</div>
   <div id="clRoll" class="mono">
-    <div class="k">A DATA STORY BY</div><div class="v">Corrine Xiang · Andy Chen · Clovis Zhu</div>
+    <div class="k">A DATA STORY BY</div><div class="v">Andy · Clovis · Corrine</div><div class="n">in alphabetical order</div>
     <div class="k">DATA</div><div class="v">Stack Overflow Developer Survey, 2023–2025 · ODbL 1.0</div>
     <div class="k">CSC316 · UNIVERSITY OF TORONTO</div>
   </div>
@@ -798,18 +800,19 @@ function drawHook() {                       // drawn again when the theme change
 drawHook();
 new MutationObserver(drawHook).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-cvd'] });
 /* ---------- the opening ----------
-   On a first visit (once per tab) a short film plays before the first page: three beats of text typed out, the crowd
+   On a first visit (once per tab) a short film plays before the first page: three beats of text fading in, the crowd
    appearing around one dot (you), "Developers like you", then the black lifts, the dots fly to their places around the
-   question and the title shrinks into the first page's kicker. Skip, a click, a key or a scroll jumps to that hand-over.
+   question and the title shrinks into the first page's kicker. The title waits there: Start, a click, a key, a scroll or 10 seconds goes on;
+   before it, Skip (or the same) jumps to the title. A firm scroll up on the first page plays it again.
    ?opening=1 plays it again; ?t= and reduced motion leave it out. */
 const OP_BEATS = [
   { a: .3, z: 2.3, lines: [['Every developer wonders the same things.', .3, 1.1]] },
   { a: 2.4, z: 5.4, lines: [['Am I paid enough?', 2.4, .5], ['Am I falling behind?', 3.1, .5], ['Will AI replace me?', 3.8, .5]] },
   { a: 5.9, z: 7.9, y: 330, lines: [[nf(DATA.respondents) + ' developers just answered.', 5.9, .9]] }
 ];
-const OP_HAND = 9.3, OP_END = 10.6;
-const OP = { on: false, t0: 0, key: '', dots: null, kick: null };
-const opEl = $('opening'), opCv = $('opDots'), opText = $('opText'), opTitle = $('opTitle');
+const OP_TITLE = 7.9, OP_HAND = 9.3, OP_END = 10.6, OP_WAIT = 10;   // the title holds at OP_HAND until the reader goes on, or for OP_WAIT seconds
+const OP = { on: false, go: false, ready: false, t0: 0, key: -2, dots: null, kick: null };
+const opBtn = $('opSkip'), opEl = $('opening'), opCv = $('opDots'), opText = $('opText'), opTitle = $('opTitle');
 function opDots() {
   if (OP.dots) return OP.dots;
   let sd = 31; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
@@ -822,17 +825,16 @@ function opDots() {
 }
 function opFrame() {
   if (!OP.on) return;
-  const s = (performance.now() - OP.t0) / 1000;
-  // text: the beat on screen, typed letter by letter, the cursor after the last letter typed
+  let s = (performance.now() - OP.t0) / 1000;
+  const ready = s >= OP_TITLE;
+  if (ready !== OP.ready) { OP.ready = ready; OP.titleAt = performance.now(); opBtn.textContent = ready ? 'Start ›' : 'Skip ›'; opBtn.classList.toggle('go', ready); }
+  if (ready && !OP.go && performance.now() - OP.titleAt > OP_WAIT * 1000) OP.go = true;     // nobody pressed anything: go on by itself
+  if (!OP.go && s > OP_HAND) { OP.t0 = performance.now() - OP_HAND * 1000; s = OP_HAND; }   // the title waits for the reader: Start, a click, a key or a scroll
+  // text: the beat on screen, each line fading in whole, a little after the one before
   const beat = OP_BEATS.find(b => s >= b.a && s < b.z + .3);
-  let key = '', html = '';
-  if (beat) {
-    const shown = beat.lines.map(([str, a, d]) => str.slice(0, Math.round(str.length * P(s, a, d))));
-    const last = shown.reduce((k, x, i) => x.length ? i : k, -1);
-    key = shown.join('|');
-    html = shown.map((x, i) => `<div class="ln">${x}${i === last ? '<i class="cur"></i>' : ''}</div>`).join('');
-  }
-  if (key !== OP.key) { OP.key = key; opText.innerHTML = html; }
+  const key = beat ? OP_BEATS.indexOf(beat) : -1;
+  if (key !== OP.key) { OP.key = key; opText.innerHTML = beat ? beat.lines.map(([str]) => `<div class="ln">${str}</div>`).join('') : ''; }
+  if (beat) [...opText.children].forEach((e, i) => { const k = eo(P(s, beat.lines[i][1], .7)); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 14}px)`; });
   opText.style.opacity = beat ? 1 - P(s, beat.z, .3) : 0;
   opText.style.paddingTop = (beat && beat.y || 0) + 'px';                // the last line sits under the crowd, clear of you
   // the dots: the crowd gathers around you, dims behind the title, then flies to the first page
@@ -876,20 +878,39 @@ function opStop() {
 function opSkip(e) {
   if (!OP.on) return;
   if (e && e.type === 'keydown' && (e.metaKey || e.ctrlKey || e.altKey)) return;
-  const s = (performance.now() - OP.t0) / 1000;
-  if (s < OP_HAND) OP.t0 = performance.now() - OP_HAND * 1000;
+  const now = performance.now(), s = (now - OP.t0) / 1000;
+  if (now - (OP.jump || 0) < 700) { if (e && e.type === 'wheel') e.preventDefault(); return; }   // one wheel flick is one step, not two
+  OP.jump = now;
+  if (s < OP_TITLE) OP.t0 = performance.now() - (OP_TITLE + .6) * 1000;   // Skip: straight to the title
+  else OP.go = true;                                                      // Start: into the first page
   if (e && e.type === 'wheel') e.preventDefault();
 }
 function opStart() {
   const q = new URLSearchParams(location.search);
   let seen = false; try { seen = sessionStorage.getItem('dly-opened') === '1'; sessionStorage.setItem('dly-opened', '1'); } catch (e) { /* no storage: play it */ }
-  if (q.has('t') || (seen && q.get('opening') !== '1') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  OP.on = true; OP.t0 = performance.now(); document.body.classList.add('opening');
-  $('opSkip').addEventListener('click', e => { e.stopPropagation(); opSkip(); });
+  opBtn.addEventListener('click', e => { e.stopPropagation(); opSkip(); });
   opEl.addEventListener('click', () => opSkip());
+  addEventListener('wheel', opAgain, { passive: true });
+  if (q.has('t') || (seen && q.get('opening') !== '1') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  opPlay();
+}
+function opPlay() {
+  const now = performance.now();
+  Object.assign(OP, { on: true, go: false, ready: false, t0: now, jump: now + 300, key: -2, kick: null });   // jump: the scroll that replays it does not also skip it
+  opBtn.textContent = 'Skip ›'; opBtn.classList.remove('go');
+  document.body.classList.add('opening');
   ['keydown', 'wheel', 'touchstart'].forEach(e => addEventListener(e, opSkip, { capture: true, passive: false }));
-  $('opSkip').focus({ preventScroll: true });
+  opBtn.focus({ preventScroll: true });
   requestAnimationFrame(opFrame);
+}
+// scrolling up on the first page plays the opening again: a firm push up, not the tail of a flick
+let opUp = 0, opUpAt = 0;
+function opAgain(e) {
+  if (OP.on || e.deltaY >= 0 || window.scrollY > 0 || document.body.classList.contains('svform') || surveyed || matchMedia('(prefers-reduced-motion: reduce)').matches) { opUp = 0; return; }
+  const now = performance.now();
+  if (now - opUpAt > 400) opUp = 0;
+  opUp -= e.deltaY; opUpAt = now;
+  if (opUp > 240) { opUp = 0; opPlay(); }
 }
 $('hookGo').addEventListener('click', () => { document.body.classList.add('svform'); bvOf.get(svYears).focus({ preventScroll: true }); });
 // page 2: three blanks and a guess; every blank starts empty
@@ -1768,14 +1789,14 @@ function clDraw(s) {
   const d = Math.min(2, window.devicePixelRatio || 1), x = clCv.getContext('2d');
   if (clCv.width !== 1920 * d) { clCv.width = 1920 * d; clCv.height = 1080 * d; }
   x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, 1920, 1080);
-  const a = eo(P(s, 5.4, .8)) * (1 - .72 * eo(P(s, 8.2, 1)));
+  const a = eo(P(s, 6.4, .8)) * (1 - .72 * eo(P(s, 9.2, 1)));
   if (a <= 0) return;
   x.fillStyle = '#8b949e';
   for (const p of clDots()) {
-    const k = eio(P(s, 5.2 + p.w * .8, 2.4));
+    const k = eio(P(s, 6.2 + p.w * .8, 2.4));
     x.globalAlpha = a * p.o; x.beginPath(); x.arc(p.sx + (p.ex - p.sx) * k, p.sy + (p.ey - p.sy) * k, 2.6, 0, 7); x.fill();
   }
-  const y = eo(P(s, 7, .6)) * (1 - eo(P(s, 8.3, .7)));                 // you: one dot in the middle of them
+  const y = eo(P(s, 8, .6)) * (1 - eo(P(s, 9.3, .7)));                 // you: one dot in the middle of them
   if (y > 0) { x.globalAlpha = y; x.fillStyle = '#42d1f0'; x.shadowColor = '#42d1f0'; x.shadowBlur = 24; x.beginPath(); x.arc(960, 540, 8, 0, 7); x.fill(); x.shadowBlur = 0; }
   x.globalAlpha = 1;
 }
@@ -1802,15 +1823,15 @@ function clTick() {                    // every frame; true while something is s
   [glog, glogCmd, rollHint].forEach(e => { e.style.translate = `0 ${-up * 300}px`; e.style.filter = `blur(${up * 2}px) opacity(${1 - up})`; });   // filter: the scene's own fades keep their opacity
   clQuote.style.opacity = eo(P(s, .7, .9)) * (1 - P(s, 2.5, .5)); clQuote.style.translate = `0 ${(1 - eo(P(s, .7, .9))) * 16}px`;
   clCv.style.opacity = eo(P(s, 2.3, .8));
-  const rh = clRoll.offsetHeight, rk = P(s, 2.9, 4.2);
+  const rh = clRoll.offsetHeight, rk = P(s, 2.9, 5.2);                 // the credits: a little over five seconds to roll by
   clRoll.style.opacity = rk > 0 && rk < 1 ? 1 : 0; clRoll.style.translate = `0 ${1080 - rk * (1080 + rh)}px`;
-  if (s < 11 || CL.drawn < 0) { clDraw(s); CL.drawn = s; }
-  const tk = eo(P(s, 8.4, 1.1));
+  if (s < 12 || CL.drawn < 0) { clDraw(s); CL.drawn = s; }
+  const tk = eo(P(s, 9.4, 1.1));
   clTitle.style.opacity = tk; clTitle.style.transform = `scale(${.97 + .03 * tk})`;
-  const bk = eo(P(s, 11, .8));
+  const bk = eo(P(s, 12, .8));
   clBtns.style.opacity = bk; clBtns.style.pointerEvents = bk > .5 ? 'auto' : 'none';
   clEl.style.pointerEvents = s > 2.3 ? 'auto' : 'none';             // once it is black, the page beneath takes no clicks
-  return s < 12;
+  return s < 13;
 }
 $('clReplay').addEventListener('click', () => { CL.t0 = performance.now(); CL.drawn = -1; });
 $('clBack').addEventListener('click', () => window.scrollTo({ top: scrollAtTime(141.2), behavior: 'smooth' }));
