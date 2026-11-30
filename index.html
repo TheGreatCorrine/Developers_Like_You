@@ -798,7 +798,7 @@ function drawHook() {                       // drawn again when the theme change
 drawHook();
 new MutationObserver(drawHook).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-cvd'] });
 /* ---------- the opening ----------
-   On a first visit (once per tab) a short film plays before the first page: three beats of text typed out, the crowd
+   On a first visit (once per tab) a short film plays before the first page: three beats of text fading in, the crowd
    appearing around one dot (you), "Developers like you", then the black lifts, the dots fly to their places around the
    question and the title shrinks into the first page's kicker. Skip, a click, a key or a scroll jumps to that hand-over.
    ?opening=1 plays it again; ?t= and reduced motion leave it out. */
@@ -808,7 +808,7 @@ const OP_BEATS = [
   { a: 5.9, z: 7.9, y: 330, lines: [[nf(DATA.respondents) + ' developers just answered.', 5.9, .9]] }
 ];
 const OP_HAND = 9.3, OP_END = 10.6;
-const OP = { on: false, t0: 0, key: '', dots: null, kick: null };
+const OP = { on: false, t0: 0, key: -2, dots: null, kick: null };
 const opEl = $('opening'), opCv = $('opDots'), opText = $('opText'), opTitle = $('opTitle');
 function opDots() {
   if (OP.dots) return OP.dots;
@@ -823,16 +823,11 @@ function opDots() {
 function opFrame() {
   if (!OP.on) return;
   const s = (performance.now() - OP.t0) / 1000;
-  // text: the beat on screen, typed letter by letter, the cursor after the last letter typed
+  // text: the beat on screen, each line fading in whole, a little after the one before
   const beat = OP_BEATS.find(b => s >= b.a && s < b.z + .3);
-  let key = '', html = '';
-  if (beat) {
-    const shown = beat.lines.map(([str, a, d]) => str.slice(0, Math.round(str.length * P(s, a, d))));
-    const last = shown.reduce((k, x, i) => x.length ? i : k, -1);
-    key = shown.join('|');
-    html = shown.map((x, i) => `<div class="ln">${x}${i === last ? '<i class="cur"></i>' : ''}</div>`).join('');
-  }
-  if (key !== OP.key) { OP.key = key; opText.innerHTML = html; }
+  const key = beat ? OP_BEATS.indexOf(beat) : -1;
+  if (key !== OP.key) { OP.key = key; opText.innerHTML = beat ? beat.lines.map(([str]) => `<div class="ln">${str}</div>`).join('') : ''; }
+  if (beat) [...opText.children].forEach((e, i) => { const k = eo(P(s, beat.lines[i][1], .7)); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 14}px)`; });
   opText.style.opacity = beat ? 1 - P(s, beat.z, .3) : 0;
   opText.style.paddingTop = (beat && beat.y || 0) + 'px';                // the last line sits under the crowd, clear of you
   // the dots: the crowd gathers around you, dims behind the title, then flies to the first page
