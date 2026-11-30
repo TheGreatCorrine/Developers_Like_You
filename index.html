@@ -12,52 +12,56 @@
   /* The story is a repository: the reader's answers are the main line "you", each section a commit, the reader is HEAD.
      bg      #ffffff  a clean working tree (no cream: the page has no mood of its own)
      navy    #1f2328  text and neutral marks (the ink of a commit message)
-     orange  #d45d00  HEAD (you, or a person you explore). The one colour from Prototype 1 that keeps its meaning
-     blue    #0969da  what people do now: worked with, use AI, the heatmap's scale
-     green   #1a7f37  + more people want it than use it (a diff's added line)
-     red     #cf222e  - fewer people want it than use it (a diff's removed line)
-     purple  #8250df  trust in AI output (a merged change: accepted into the work)
+     accent  #0c7b93  HEAD (you, or a person you explore): a deep teal
+     blue    #1d3972  what people do now: worked with, use AI, the heatmap's scale
+     green   #48a81a  + more people want it than use it (a diff's added line)
+     red     #c21e53  - fewer people want it than use it (a diff's removed line)
+     wine    #841539  trust in AI output
+     The five hues start from one Color Hunt palette (142850 27496d 0c7b93 00a8cc): teal and navy are its colours,
+     green and the two reds are the teal's hue turned in HSL (-90 and +150 degrees). Their lightness was set so that
+     any two that share a chart stay apart for red-blind, green-blind and blue-blind readers (docs/features/theme-colours.md).
      Type: Mona Sans, GitHub's own typeface, for prose; the reader's editor monospace for code. */
   --bg:#ffffff; --navy:#1f2328; --ink:#4b5260; --mute:#636c76; --mute2:#8c959f;
-  --orange:#d45d00; --blue:#0969da; --accent:var(--blue); --green:#1a7f37; --red:#cf222e; --purple:#8250df; --rule:#d0d7de; --tint:#f6f8fa;
+  --accent:#0c7b93; --blue:#1d3972; --green:#48a81a; --red:#c21e53; --wine:#841539; --rule:#d0d7de; --tint:#f6f8fa;
   --serif:'Mona Sans',system-ui,sans-serif; --sans:'Mona Sans',system-ui,sans-serif; --mono:ui-monospace,'Cascadia Mono','SF Mono',Menlo,Consolas,monospace;
   /* Every colour on the page is one of these names, so a display setting (the two buttons, top right) only changes
      values. A theme sets the surfaces, the ink and the hues. A colour-vision mode re-points the roles below at hues
      that reader can tell apart. The heatmap ramp and the crowd's dots are plain hex because JS computes with them. */
   --card:#ffffff; --ink2:#3d444d; --rule2:#eaeef2; --press:#dde3e9; --tip:#1f2328; --yellow:#9a6700;
-  --on-orange:#ffffff; --orange-fg:#bc4c00; --flip:#0d1117; --on-flip:#e6edf3;
-  --orange-bg:#fff1e5; --orange-bg1:#fff8f2; --halo:#f2decc; --blue-bg:#ddf4ff; --green-bg:#dafbe1; --red-bg:#ffebe9; --purple-bg:#ede6ff; --yellow-bg:#fff8c5;
-  --orange-press:color-mix(in srgb,var(--orange) 22%,var(--card)); --orange-line:color-mix(in srgb,var(--orange) 80%,transparent); --focus:color-mix(in srgb,var(--orange) 25%,transparent);
-  --blue2:#7eb0d4; --dot:#b3b2ab; --g2:#606060; --g3:#a4a4a4;
-  --heat0:#f1f8ff; --heat1:#c8e1ff; --heat2:#79b8ff; --heat3:#2188ff; --heat4:#0550ae; --heat-ink0:#1f2328; --heat-ink1:#ffffff;
+  --on-accent:#ffffff; --accent-fg:#0a677b; --green-fg:#317312; --flip:#0d1117; --on-flip:#e6edf3;
+  --accent-bg:#e7f2f4; --accent-bg1:#f3f8fa; --halo:#cee5e9; --blue-bg:#e4e7ee; --green-bg:#e5f3df; --red-bg:#f9e9ee; --wine-bg:#f3e8eb; --yellow-bg:#fff8c5;
+  --accent-press:color-mix(in srgb,var(--accent) 22%,var(--card)); --accent-line:color-mix(in srgb,var(--accent) 80%,transparent); --focus:color-mix(in srgb,var(--accent) 25%,transparent);
+  --blue2:#8e9cb9; --dot:#b3b2ab; --g2:#4b4b4b; --g3:#a4a4a4;
+  --heat0:#f1f4fc; --heat1:#cddaf3; --heat2:#7497dc; --heat3:#2b52a1; --heat4:#1d3972; --heat-ink0:#1f2328; --heat-ink1:#ffffff;
   /* roles: what a colour says on a chart. used = worked with now; more / less = want it more or less than use it;
-     use and trust = the two AI lines; pay = the middle-50% bars. -fg is the role as text, -bg its tint. */
-  --used:var(--blue); --use:var(--blue); --pay:#0071ad;
-  --more:var(--green); --more-fg:var(--green); --more-bg:var(--green-bg);
+     use and trust = the two AI lines; pay = the middle-50% bars. -fg is the role as text, -bg its tint.
+     Green is too light to read as text on white, so its text shade (--green-fg) is darker. */
+  --used:var(--blue); --use:var(--blue); --pay:var(--blue);
+  --more:var(--green); --more-fg:var(--green-fg); --more-bg:var(--green-bg);
   --less:var(--red); --less-fg:var(--red); --less-bg:var(--red-bg);
-  --trust:var(--purple); --trust-bg:var(--purple-bg);
+  --trust:var(--wine); --trust-bg:var(--wine-bg);
 }
-/* dark theme: GitHub's dark colours for the same names. Tints are the hue mixed into the surface. */
+/* dark theme: GitHub's dark surfaces and greys; the five hues are the same hues, lighter. Tints are the hue mixed
+   into the surface. */
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#0d1117; --card:#161b22; --navy:#e6edf3; --ink:#c9d1d9; --ink2:#d1d7e0; --mute:#8b949e; --mute2:#7d8590;
-  --orange:#f0883e; --blue:#58a6ff; --green:#3fb950; --red:#f85149; --purple:#a371f7; --yellow:#d29922; --rule:#3d444d; --tint:#21262d;
+  --accent:#42d1f0; --blue:#4f7bd3; --green:#abed8c; --red:#ea7b9f; --wine:#e13d72; --yellow:#d29922; --rule:#3d444d; --tint:#21262d;
   --rule2:#262c36; --press:#343b44; --tip:#30363d;
-  --on-orange:#0d1117; --orange-fg:#f0883e; --flip:#ffffff; --on-flip:#1f2328;
-  --orange-bg:color-mix(in srgb,var(--orange) 18%,var(--card)); --orange-bg1:color-mix(in srgb,var(--orange) 10%,var(--card)); --halo:color-mix(in srgb,var(--orange) 32%,var(--bg));
+  --on-accent:#0d1117; --accent-fg:#42d1f0; --green-fg:#abed8c; --flip:#ffffff; --on-flip:#1f2328;
+  --accent-bg:color-mix(in srgb,var(--accent) 18%,var(--card)); --accent-bg1:color-mix(in srgb,var(--accent) 10%,var(--card)); --halo:color-mix(in srgb,var(--accent) 32%,var(--bg));
   --blue-bg:color-mix(in srgb,var(--blue) 20%,var(--bg)); --green-bg:color-mix(in srgb,var(--green) 18%,var(--bg)); --red-bg:color-mix(in srgb,var(--red) 18%,var(--bg));
-  --purple-bg:color-mix(in srgb,var(--purple) 20%,var(--bg)); --yellow-bg:color-mix(in srgb,var(--yellow) 18%,var(--bg));
-  --blue2:#2d6cb8; --dot:#6e7681; --g2:#969696; --g3:#555555; --pay:#388bfd;
-  --heat0:#14233a; --heat1:#0f3a7d; --heat2:#1a63d1; --heat3:#4c9bff; --heat4:#a5d2ff; --heat-ink0:#e6edf3; --heat-ink1:#0d1117;
+  --wine-bg:color-mix(in srgb,var(--wine) 20%,var(--bg)); --yellow-bg:color-mix(in srgb,var(--yellow) 18%,var(--bg));
+  --blue2:#2f4a7e; --dot:#6e7681; --g2:#969696; --g3:#555555;
+  --heat0:#152137; --heat1:#1d3972; --heat2:#3162c4; --heat3:#7396de; --heat4:#a7c0f1; --heat-ink0:#e6edf3; --heat-ink1:#0d1117;
 }
-/* colour-vision modes (after the theme, so they win). In all three, "worked with" becomes ink, and + / − take the two
-   hues that reader can tell apart, as GitHub's colour-blind themes do for added and removed lines:
-   blue and orange for red-green, blue and red for blue-yellow. Trust turns from purple to yellow in both: purple
-   beside the blue "use" line is the pair that is hardest to tell apart. */
+/* colour-vision modes (after the theme, so they win). The five hues already stay apart in all three simulations, so a
+   mode only moves the pair that is closest for that reader. In all three, "worked with" becomes ink.
+   Red-green: wine beside the navy "use" line is the closest pair without red cones, so trust turns yellow.
+   Blue-yellow: green sits closest to the teal HEAD without blue cones, so "more" turns blue. */
 :root[data-cvd="rg"],:root[data-cvd="by"],:root[data-cvd="mono"]{--used:var(--navy)}
-:root[data-cvd="rg"],:root[data-cvd="by"]{--more:var(--blue); --more-fg:var(--blue); --more-bg:var(--blue-bg); --trust:var(--yellow); --trust-bg:var(--yellow-bg)}
-:root[data-cvd="rg"]{--less:var(--orange); --less-fg:var(--orange-fg); --less-bg:var(--orange-bg)}
-:root[data-cvd="by"]{--trust-bg:var(--rule2)}        /* pale yellow is close to white without blue cones: grey for the gap */
+:root[data-cvd="rg"]{--trust:var(--yellow); --trust-bg:var(--yellow-bg)}
+:root[data-cvd="by"]{--more:var(--blue); --more-fg:var(--blue); --more-bg:var(--blue-bg)}
 /* greyscale: a filter takes the hue out of the whole page, so marks that share a chart are set apart in lightness
    (ink, mid grey, light grey) and the trust line is dashed */
 :root[data-cvd="mono"]{--more:var(--g2); --less:var(--g3); --more-fg:var(--navy); --less-fg:var(--navy); --more-bg:var(--rule2); --less-bg:var(--tint);
@@ -79,15 +83,15 @@ html,body{width:100%;background:var(--bg);overflow-x:hidden}
 svg text[font-family="JetBrains Mono"]{font-family:var(--mono)}
 svg text[font-family="Inter"]{font-family:var(--sans)}
 .mono{font-family:var(--mono)}
-.kicker{position:absolute;z-index:3;left:145px;top:86px;font:500 17px/24px var(--mono);letter-spacing:0;color:var(--mute);white-space:nowrap}
-.kicker .sha{color:var(--yellow);font-weight:600}
-.kicker .ref{color:var(--orange);font-weight:600;border:1.5px solid currentColor;border-radius:12px;padding:0 9px;margin-left:10px;font-size:15px}
+.chap{position:absolute;left:145px;top:86px;font:500 17px/24px var(--mono);letter-spacing:0;color:var(--mute);white-space:nowrap}
+.chap .sha{color:var(--yellow);font-weight:600}
+.chap .ref{color:var(--accent);font-weight:600;border:1.5px solid currentColor;border-radius:12px;padding:0 9px;margin-left:10px;font-size:15px}
 .h2{position:absolute;left:142px;top:116px;font-size:70px;line-height:86px;white-space:nowrap}
 .sub{position:absolute;left:145px;top:220px;font:400 17px/22px var(--mono);letter-spacing:.06em;color:var(--mute);white-space:normal;max-width:1380px}   /* wraps before the country menu at its right */
 .arrow{font:400 20px/28px var(--mono);color:var(--mute);letter-spacing:0}
 .arrow .cmd{color:var(--navy);font-weight:600;margin-right:14px}
 .arrow .cmd::before{content:"$ ";color:var(--mute2)}
-.tag{position:absolute;background:var(--orange);color:var(--on-orange);font:600 15px/30px var(--mono);padding:0 11px;border-radius:15px;white-space:nowrap}
+.tag{position:absolute;background:var(--accent);color:var(--on-accent);font:600 15px/30px var(--mono);padding:0 11px;border-radius:15px;white-space:nowrap}
 .tag::before{content:"HEAD \2192  ";font-weight:400;opacity:.85}
 svg{position:absolute;left:0;top:0;overflow:visible}
 b{font-weight:600;color:var(--navy)}
@@ -97,7 +101,7 @@ b{font-weight:600;color:var(--navy)}
 #hook h1{position:absolute;left:0;width:1920px;text-align:center;top:345px;margin:0;font-size:118px;line-height:112px}
 #hook .sub2{left:0;width:1920px;text-align:center;top:600px;font:400 31px/44px var(--sans);color:var(--ink)}
 #hookGo{left:885px;top:720px;width:150px;height:64px;font:700 27px var(--sans);border:0;border-radius:6px;background:var(--navy);color:var(--bg);cursor:pointer}
-#hookGo:focus-visible,#svAdd:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+#hookGo:focus-visible,#svAdd:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 #hook .key{left:178px;top:985px;font:400 17px var(--mono);color:var(--mute)}
 /* opening, page 2: three of the survey's questions as blanks, plus a guess; every blank is a menu, empty at first */
 #svf{display:none}
@@ -108,10 +112,10 @@ b{font-weight:600;color:var(--navy)}
 .blank{position:relative;display:inline-block;vertical-align:baseline;margin:0 6px}
 /* the native menu would open at the page's 84px type; each blank is a button that opens a small menu of its own */
 .blank select{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none}
-.blank .bv{display:inline-block;border:0;border-bottom:5px solid var(--orange);border-radius:0;background:transparent;text-align:left;white-space:nowrap;
-  font:800 84px/1.1 var(--sans);letter-spacing:-.02em;color:var(--orange);padding:0 40px 2px 10px;cursor:pointer;outline:none;min-height:1.1em}
+.blank .bv{display:inline-block;border:0;border-bottom:5px solid var(--accent);border-radius:0;background:transparent;text-align:left;white-space:nowrap;
+  font:800 84px/1.1 var(--sans);letter-spacing:-.02em;color:var(--accent);padding:0 40px 2px 10px;cursor:pointer;outline:none;min-height:1.1em}
 #svg .blank .bv{font-size:60px}
-.blank .bv:hover,.blank .bv:focus-visible,.blank.open .bv{background:var(--orange-bg1)}
+.blank .bv:hover,.blank .bv:focus-visible,.blank.open .bv{background:var(--accent-bg1)}
 .blank .menu{position:absolute;left:0;top:calc(100% + 10px);z-index:60;display:none;min-width:100%;max-height:420px;overflow:auto;padding:8px;
   background:var(--card);border:1px solid var(--rule);border-radius:10px;box-shadow:0 14px 40px rgba(31,35,40,.16);font:500 26px/1 var(--sans);letter-spacing:0}
 .blank.open .menu{display:block}
@@ -119,10 +123,10 @@ b{font-weight:600;color:var(--navy)}
 .blank.open .menu.grid{display:grid}
 .blank .menu button{display:block;width:100%;border:0;background:none;text-align:left;font:inherit;color:var(--navy);padding:12px 16px;border-radius:6px;cursor:pointer;white-space:nowrap}
 .blank .menu.grid button{text-align:center;padding:12px 0}
-.blank .menu button:hover,.blank .menu button:focus-visible{background:var(--orange-bg);color:var(--orange-fg);outline:none}
-.blank .menu button[aria-selected="true"]{color:var(--orange-fg);font-weight:800}
-.blank::after{content:"\25BE";position:absolute;right:10px;bottom:18px;font:400 28px/1 var(--sans);color:var(--orange);opacity:.5;pointer-events:none}
-#svAdd{display:block;margin-top:64px;height:66px;padding:0 34px;font:700 26px var(--sans);border:0;border-radius:6px;background:var(--orange);color:var(--on-orange);cursor:pointer;transition:opacity .2s}
+.blank .menu button:hover,.blank .menu button:focus-visible{background:var(--accent-bg);color:var(--accent-fg);outline:none}
+.blank .menu button[aria-selected="true"]{color:var(--accent-fg);font-weight:800}
+.blank::after{content:"\25BE";position:absolute;right:10px;bottom:18px;font:400 28px/1 var(--sans);color:var(--accent);opacity:.5;pointer-events:none}
+#svAdd{display:block;margin-top:64px;height:66px;padding:0 34px;font:700 26px var(--sans);border:0;border-radius:6px;background:var(--accent);color:var(--on-accent);cursor:pointer;transition:opacity .2s}
 #svAdd[disabled]{opacity:.3;cursor:default}
 body.svform #hook{display:none}
 body.svform #svf{display:block}
@@ -130,8 +134,8 @@ body.svform #svf{display:block}
 #sR .lab{left:230px;top:128px;font:500 19px var(--mono);letter-spacing:.22em;color:var(--mute)}
 #rvG{left:230px;top:176px;font:500 46px/56px var(--sans);color:var(--mute)}
 #rvG s{text-decoration:none;position:relative;color:var(--navy)}
-#rvG s::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:4px;background:var(--orange)}
-#rvN{left:218px;top:252px;font-size:250px;line-height:240px;font-weight:800;color:var(--orange);letter-spacing:-.05em}
+#rvG s::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:4px;background:var(--accent)}
+#rvN{left:218px;top:252px;font-size:250px;line-height:240px;font-weight:800;color:var(--accent);letter-spacing:-.05em}
 #rvH{left:232px;top:500px;font-size:76px;line-height:80px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
 #rvTags{left:232px;top:626px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 #rvTags .tg{display:flex;align-items:center;gap:14px;height:58px;padding:0 22px 0 16px;border:2px solid var(--navy);border-radius:999px;font:700 30px var(--sans);color:var(--navy);background:var(--bg);white-space:nowrap}
@@ -139,14 +143,14 @@ body.svform #svf{display:block}
 #rvCoder{left:640px;top:610px}
 #rvO{left:232px;top:880px;width:860px;font:400 34px/48px var(--sans);color:var(--ink)}
 #rvO b{color:var(--navy);font-weight:700}
-#rvO em{font-style:normal;color:var(--orange);font-weight:800}
+#rvO em{font-style:normal;color:var(--accent);font-weight:800}
 #rvGlobe{left:1000px;top:60px;width:920px;height:960px}
 #rtab{left:145px;top:300px;width:1630px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;font:400 20px/26px var(--mono);background:var(--card)}
 #rtab .tr{display:grid;grid-template-columns:200px 180px 1fr 380px;gap:20px;padding:12px 28px;border-bottom:1px solid var(--rule2);color:var(--ink2)}
 #rtab .th{background:var(--tint);color:var(--mute);font-size:17px;border-bottom:1px solid var(--rule)}
 #rtab .more{padding:10px 28px;color:var(--mute2);border-bottom:1px solid var(--rule2)}
-#rtab .me{background:var(--orange-bg);box-shadow:inset 5px 0 0 var(--orange);color:var(--navy);font-weight:700}
-#yrowm{position:absolute;background:var(--orange);pointer-events:none;opacity:0;z-index:20}
+#rtab .me{background:var(--accent-bg);box-shadow:inset 5px 0 0 var(--accent);color:var(--navy);font-weight:700}
+#yrowm{position:absolute;background:var(--accent);pointer-events:none;opacity:0;z-index:20}
 /* explore others: the + on the rail opens a draw of six real respondents; each pick is a branch (three at most) */
 #blist .plus{display:inline-block;margin:4px 0 4px 4px;width:28px;height:28px;padding:0;border:1.5px solid var(--navy);border-radius:6px;text-align:center;font:600 20px/24px var(--sans);color:var(--navy);vertical-align:middle}
 #blist .plus[disabled]{border-color:var(--rule);color:var(--mute2);cursor:default;background:var(--tint)}
@@ -171,27 +175,27 @@ body.xp #xpBack,body.xp #xpPop{display:block}
 #xpPop .used b{color:var(--navy)}
 #xpGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0 22px}
 .xcard{position:relative;text-align:left;background:var(--card);border:1.5px solid var(--rule);border-radius:12px;padding:18px 20px 18px;cursor:pointer;font-family:var(--sans);color:var(--navy);min-height:200px}
-.xcard:hover,.xcard:focus-visible{border-color:var(--orange);background:var(--orange-bg1);outline:none}
+.xcard:hover,.xcard:focus-visible{border-color:var(--accent);background:var(--accent-bg1);outline:none}
 .xcard[disabled]{cursor:default;opacity:.45;background:var(--card);border-color:var(--rule)}
 .xcard .hd{display:flex;justify-content:space-between;font:400 15px/20px var(--mono);letter-spacing:.08em;color:var(--mute2)}
 .xcard svg{position:static}
 .xcard .ph{width:46px;height:46px;border-radius:9px;background:var(--tint);border:1px solid var(--rule);display:grid;place-items:center;margin:14px 0 12px}
 .xcard .nm{font:700 24px/30px var(--sans)}
 .xcard .ds{font:400 19px/27px var(--sans);color:var(--ink);margin-top:4px}
-.xcard .on{display:block;margin-top:8px;font:600 14px var(--mono);color:var(--orange)}
+.xcard .on{display:block;margin-top:8px;font:600 14px var(--mono);color:var(--accent)}
 #xpPop .foot{display:flex;justify-content:space-between;align-items:center;font:400 17px/24px var(--sans);color:var(--mute)}
 #xpPop .foot button{font:500 18px var(--sans);min-height:46px;padding:0 20px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--navy);cursor:pointer;margin-left:10px}
-#xpPop .full{display:none;margin:22px 0;padding:16px 20px;border-radius:10px;background:var(--orange-bg1);border:1.5px solid color-mix(in srgb,var(--orange) 50%,transparent);font:400 20px/30px var(--sans);color:var(--ink2)}
+#xpPop .full{display:none;margin:22px 0;padding:16px 20px;border-radius:10px;background:var(--accent-bg1);border:1.5px solid color-mix(in srgb,var(--accent) 50%,transparent);font:400 20px/30px var(--sans);color:var(--ink2)}
 #xpPop.isfull .full{display:block}
 /* heat */
 .cell{position:absolute;width:147px;height:87px;border-radius:10px;font:600 25px/87px var(--sans);text-align:center;
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--navy) 6%,transparent);font-variant-numeric:tabular-nums}
-.box{position:absolute;border:3px solid var(--orange);border-radius:14px}
+.box{position:absolute;border:3px solid var(--accent);border-radius:14px}
 /* plan */
 .selw{position:absolute;top:376px;width:388px;height:62px}
 .selw:after{content:"▾";position:absolute;right:20px;top:0;line-height:62px;font-size:16px;color:var(--mute2);pointer-events:none}
 .sel{position:absolute;left:0;top:0;width:100%;height:100%;-webkit-appearance:none;appearance:none;border:1.5px solid var(--rule);border-radius:8px;background:var(--card);font:400 24px var(--sans);padding:0 44px 0 21px;color:var(--navy);cursor:pointer;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
-.sel:focus{border-color:var(--orange-line);box-shadow:0 0 0 3px var(--focus);background:var(--orange-bg1)}
+.sel:focus{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--focus);background:var(--accent-bg1)}
 .flab{position:absolute;top:347px;font:400 15px/20px var(--mono);letter-spacing:.12em;color:var(--mute2)}
 /* scope: which respondents a chart shows (first part of each subtitle) */
 .sub .scope{color:var(--navy);font-weight:500}
@@ -204,7 +208,7 @@ body.xp #xpBack,body.xp #xpPop{display:block}
 #cswitch .sel{font-size:17px;height:38px;padding:0 40px 0 14px}
 #chint{position:absolute;right:0;top:88px;font:400 15px/20px var(--mono);letter-spacing:.04em;color:var(--mute);white-space:nowrap}
 .chip{font:500 21px/50px var(--sans);padding:0 24px;border:1.5px solid var(--rule);border-radius:26px;background:var(--card);color:var(--navy);cursor:pointer;transition:border-color .2s,background .2s}
-.chip:hover,.chip:focus-visible{border-color:var(--orange-line);background:var(--orange-bg1);outline:none}
+.chip:hover,.chip:focus-visible{border-color:var(--accent-line);background:var(--accent-bg1);outline:none}
 
 /* ---------- interaction ---------- */
 /* one hovercard for every mark: the value, its base, and where it comes from */
@@ -222,7 +226,7 @@ body.xp #xpBack,body.xp #xpPop{display:block}
 .box,#am,#hRing,#rmsvg>circle,#bars>.abs[style*="border-radius:50%"],#heat>.abs,#rmlab .mono{pointer-events:none}
 .hot{cursor:pointer}
 .hot:focus{outline:none}
-.hot:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.hot:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .cell.cross{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--navy) 35%,transparent)}
 .cell.me-hover{box-shadow:inset 0 0 0 3px var(--navy);z-index:3}
 .rowlab.on,.collab.on{font-weight:700;color:var(--navy)}
@@ -239,7 +243,7 @@ body.xp #xpBack,body.xp #xpPop{display:block}
 /* your branch: the git config edit panel and the branch list on the rail */
 .cfgcard{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px 22px 20px;box-shadow:0 10px 30px rgba(31,35,40,.08)}
 .cfgst{font:500 15px/20px var(--mono);color:var(--mute)}
-.cfgst b{color:var(--orange);font-weight:700}
+.cfgst b{color:var(--accent);font-weight:700}
 .cfgti{font:700 24px/31px var(--sans);letter-spacing:-.015em;margin:6px 0 2px;color:var(--navy)}
 .cfgl{display:block;margin-top:14px}
 .cfgl>span:first-child{display:block;font:500 14px/18px var(--mono);color:var(--mute);margin-bottom:6px}
@@ -249,7 +253,7 @@ body.xp #xpBack,body.xp #xpPop{display:block}
 .cfgs:hover{border-color:var(--mute2)}
 .cfgs:focus-visible{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 20%,transparent)}
 .cfgn{margin-top:14px;font-size:16px;line-height:23px;color:var(--ink)}
-.cfgn button,.cfgx{font:600 15px/22px var(--mono);color:var(--orange);background:var(--card);border:1.5px solid currentColor;border-radius:999px;padding:2px 12px;cursor:pointer}
+.cfgn button,.cfgx{font:600 15px/22px var(--mono);color:var(--accent);background:var(--card);border:1.5px solid currentColor;border-radius:999px;padding:2px 12px;cursor:pointer}
 .cfgn button{margin-top:10px}
 /* the edit panel: git config --edit from anywhere. It floats beside the chart and never covers the page. */
 #cfgPop{position:absolute;left:1540px;top:250px;width:440px;z-index:92;display:none;transform:scale(.84);transform-origin:0 0}   /* at the column's scale, in the right gutter */
@@ -264,15 +268,15 @@ body.cfg #cfgPop{display:block;animation:edin .24s cubic-bezier(.2,.8,.2,1)}
 .edcmd{font:600 17px/24px var(--mono);color:var(--navy);margin:4px 0 2px}
 .edrow{margin-top:16px}
 .edl{display:flex;justify-content:space-between;align-items:baseline;font:500 14px/18px var(--mono);color:var(--mute);margin-bottom:8px}
-.edl b{font:700 17px var(--sans);color:var(--orange);letter-spacing:-.01em}
+.edl b{font:700 17px var(--sans);color:var(--accent);letter-spacing:-.01em}
 .edl b small{font:500 14px var(--mono);color:var(--mute);margin-left:6px}
 .edyr{position:relative;height:28px}
 #edY{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;position:relative;z-index:1;--f:0}
-#edY::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--orange) calc(11px + (100% - 22px) * var(--f)),var(--rule2) 0)}
-#edY::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--orange);border:3px solid var(--card);box-shadow:0 1px 5px rgba(31,35,40,.35);transition:transform .12s}
+#edY::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--accent) calc(11px + (100% - 22px) * var(--f)),var(--rule2) 0)}
+#edY::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--accent);border:3px solid var(--card);box-shadow:0 1px 5px rgba(31,35,40,.35);transition:transform .12s}
 #edY:active::-webkit-slider-thumb{transform:scale(1.15)}
-#edY::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--orange) calc(11px + (100% - 22px) * var(--f)),var(--rule2) 0)}
-#edY::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--orange);border:3px solid var(--card)}
+#edY::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--accent) calc(11px + (100% - 22px) * var(--f)),var(--rule2) 0)}
+#edY::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--card)}
 #edY:focus{outline:none}
 #edY:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 5px var(--focus)}
 .edticks{position:absolute;left:11px;right:11px;top:9px;height:10px;pointer-events:none;z-index:2}
@@ -282,7 +286,7 @@ body.cfg #cfgPop{display:block;animation:edin .24s cubic-bezier(.2,.8,.2,1)}
 .edchips{display:flex;flex-wrap:wrap;gap:6px}
 .edchips button{font:500 15px/20px var(--sans);color:var(--navy);background:var(--card);border:1.5px solid var(--rule);border-radius:999px;padding:4px 12px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .edchips button:hover{border-color:var(--mute2)}
-.edchips button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
+.edchips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 #cfgPop .cfgw{height:44px}
 #cfgPop .cfgw:after{line-height:44px}
 #cfgPop .cfgs{font-size:18px}
@@ -299,19 +303,19 @@ body.cfg #cfgPop{display:block;animation:edin .24s cubic-bezier(.2,.8,.2,1)}
 #blist{position:absolute;left:68px;top:46px;z-index:41;font:500 14px/22px var(--mono);opacity:0}
 #blist button{display:block;border:0;background:none;padding:0 4px;margin:0;font:inherit;color:var(--mute);cursor:pointer;text-align:left;white-space:pre;border-radius:4px}
 #blist button:hover,#blist button:focus-visible{background:var(--tint);color:var(--navy);outline:none}
-#blist button.cur{color:var(--orange);font-weight:700}
-#glog .cta{color:var(--orange)} #glog .cta:hover{text-decoration:underline}
+#blist button.cur{color:var(--accent);font-weight:700}
+#glog .cta{color:var(--accent)} #glog .cta:hover{text-decoration:underline}
 /* HEAD tags open the edit panel */
 .tag{cursor:pointer}
 .tag:hover{filter:brightness(1.1)}
 .kicker .ref{cursor:pointer}
 #blist .edit{display:inline-block;width:22px;height:22px;padding:0;margin-left:2px;text-align:center;color:var(--mute);font:500 15px/22px var(--sans);transform:scaleX(-1)}   /* the pencil faces left, at you */
-#blist .edit.on{color:var(--orange);background:var(--orange-bg)}   /* the edit panel is open: a second click closes it */
+#blist .edit.on{color:var(--accent);background:var(--accent-bg)}   /* the edit panel is open: a second click closes it */
 /* heatmap legend, GitHub contribution style */
 .hleg{position:absolute;right:0;top:0;display:flex;align-items:center;gap:6px;letter-spacing:0;font-size:15px;color:var(--mute2)}
 .hleg i{display:block;width:18px;height:18px;border-radius:4px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--navy) 8%,transparent)}
 /* the pay scrubber */
-#scrub{position:absolute;top:380px;width:2px;height:430px;background:linear-gradient(var(--orange),transparent);opacity:0;pointer-events:none}
+#scrub{position:absolute;top:380px;width:2px;height:430px;background:linear-gradient(var(--accent),transparent);opacity:0;pointer-events:none}
 /* command palette (Ctrl/Cmd+K or /) */
 #palBack{position:fixed;inset:0;background:rgba(31,35,40,.25);z-index:90;display:none}
 #pal{position:fixed;left:50%;top:14vh;width:min(640px,92vw);transform:translateX(-50%);background:var(--card);color:var(--navy);border:1px solid var(--rule);border-radius:12px;
@@ -332,7 +336,7 @@ body.pal #palBack,body.pal #pal{display:block}
 #rail{position:absolute;left:0;top:0;z-index:40;pointer-events:none}
 #rail .lab{font:500 15px var(--mono);fill:var(--mute2);opacity:0;transition:opacity .2s}
 #rail .lab.done{fill:var(--ink2)}
-#rail .lab.on{fill:var(--orange);font-weight:700;opacity:1}     /* the commit you are on is always named; the rest on hover */
+#rail .lab.on{fill:var(--accent);font-weight:700}
 #rail.labs .lab{opacity:1}
 #rail .node{pointer-events:auto;cursor:pointer}
 #rail .node:hover circle{stroke-width:4}
@@ -341,7 +345,7 @@ body.pal #palBack,body.pal #pal{display:block}
 #railTip .sha{color:var(--yellow);margin-right:8px}
 /* the ending: the story's own git log */
 #glog{font:400 19px/27px var(--mono);color:var(--navy);white-space:pre}
-#glog .sha{color:var(--yellow)} #glog .g{color:var(--mute2)} #glog .ref{color:var(--orange);font-weight:600}
+#glog .sha{color:var(--yellow)} #glog .g{color:var(--mute2)} #glog .ref{color:var(--accent);font-weight:600}
 .lrow{cursor:pointer}
 /* ---------- display settings (top right): light/dark and colour vision ----------
    Two buttons mirror the "+" on the left: the same 28px box, border and radius, 72px from the top and the edge. */
@@ -349,14 +353,14 @@ body.pal #palBack,body.pal #pal{display:block}
 .tbtn{position:relative;width:28px;height:28px;padding:0;display:grid;place-items:center;border:1.5px solid var(--navy);border-radius:6px;background:var(--bg);color:var(--navy);cursor:pointer}
 .tbtn svg{position:static;display:block}
 .tbtn:hover{background:var(--tint)}
-.tbtn:focus-visible,#a11yPop .edx:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.tbtn:focus-visible,#a11yPop .edx:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 /* the theme button wears the other theme's colours: dark on the light page, light on the dark page */
 #themeBtn{background:var(--flip);border-color:transparent;color:var(--on-flip)}
 #themeBtn:hover{background:color-mix(in srgb,var(--flip) 84%,var(--bg))}
 #themeBtn .sun,:root[data-theme="dark"] #themeBtn .moon{display:none}
 :root[data-theme="dark"] #themeBtn .sun{display:block}
-#a11yBtn[aria-expanded="true"]{background:var(--orange-bg);border-color:var(--orange);color:var(--orange)}
-#a11yBtn.set::after{content:"";position:absolute;right:-5px;top:-5px;width:7px;height:7px;border-radius:50%;background:var(--orange);border:1.5px solid var(--bg)}   /* a colour-vision mode is on */
+#a11yBtn[aria-expanded="true"]{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+#a11yBtn.set::after{content:"";position:absolute;right:-5px;top:-5px;width:7px;height:7px;border-radius:50%;background:var(--accent);border:1.5px solid var(--bg)}   /* a colour-vision mode is on */
 #a11yPop{position:absolute;right:72px;top:110px;width:372px;z-index:93;display:none;background:var(--card);color:var(--navy);border:1px solid var(--rule);border-radius:12px;
   box-shadow:0 16px 48px rgba(31,35,40,.22);padding:14px 18px 16px;-webkit-user-select:none;user-select:none}
 body.a11y #a11yPop{display:block;animation:popin .18s cubic-bezier(.2,.8,.2,1)}
@@ -374,30 +378,30 @@ body.a11y #a11yPop{display:block;animation:popin .18s cubic-bezier(.2,.8,.2,1)}
 /* ---------- press feedback ----------
    Every button changes colour the moment it is pressed and eases back on release: the way in has no transition, so
    even a quick tap shows. Outlined and text buttons go one grey past their hover (--press), dark filled buttons mix
-   toward the page, orange ones go a deeper orange. Clickable marks and the HEAD tags answer a press the same way. */
-button,.kicker .ref,.tag:not(.ghost),#a11yPop label,#glog .lrow,#pal li{transition:background-color .25s,border-color .25s,color .25s,filter .25s}
-button:active,.kicker .ref:active,.tag:active,#a11yPop label:active,#glog .lrow:active,#pal li:active{transition-duration:0s}
+   toward the page, accent ones go a deeper accent. Clickable marks and the HEAD tags answer a press the same way. */
+button,.chap .ref,.tag:not(.ghost),#a11yPop label,#glog .lrow,#pal li{transition:background-color .25s,border-color .25s,color .25s,filter .25s}
+button:active,.chap .ref:active,.tag:active,#a11yPop label:active,#glog .lrow:active,#pal li:active{transition-duration:0s}
 :root.swap *{transition:none!important}       /* a display setting changes everything in one cut */
 #svcard button.go:hover{background:color-mix(in srgb,var(--navy) 86%,var(--bg));border-color:transparent}
 #svcard button.go:active{background:color-mix(in srgb,var(--navy) 66%,var(--bg));border-color:transparent}
-#svcard button.go.add:hover{background:color-mix(in srgb,var(--orange) 90%,#000)}
-#svcard button.go.add:active,.edchips button[aria-pressed="true"]:active{background:color-mix(in srgb,var(--orange) 74%,#000);border-color:transparent}
+#svcard button.go.add:hover{background:color-mix(in srgb,var(--accent) 90%,#000)}
+#svcard button.go.add:active,.edchips button[aria-pressed="true"]:active{background:color-mix(in srgb,var(--accent) 74%,#000);border-color:transparent}
 #svcard button.back,.edx,#ldet .x,#glog .lrow{border-radius:6px}
 #svcard button.back:hover,#ldet .x:hover{color:var(--navy)}
 #svcard button.back:active,.edx:active,#ldet .x:active{background:var(--press);color:var(--navy)}
 #blist button:enabled:active,.tbtn:active,#a11yPop label:active,#glog .lrow:active,#pal li:active{background:var(--press)}
-.kicker .ref:hover{background:var(--orange-bg1)}
-#blist .edit.on:active,.kicker .ref:active,.chip:active,.xcard:enabled:active,#a11yBtn[aria-expanded="true"]:active{background:var(--orange-press);border-color:var(--orange)}
+.chap .ref:hover{background:var(--accent-bg1)}
+#blist .edit.on:active,.chap .ref:active,.chip:active,.xcard:enabled:active,#a11yBtn[aria-expanded="true"]:active{background:var(--accent-press);border-color:var(--accent)}
 #themeBtn:active{background:color-mix(in srgb,var(--flip) 64%,var(--bg))}
 #xpPop .foot button:hover,.edchips button:active{border-color:var(--mute2)}
 #xpPop .foot button:hover{background:var(--tint)}
 #xpPop .foot button:active,.edchips button:active{background:var(--press)}
 #xpPop .foot button:disabled{opacity:.5;cursor:default;background:var(--card);border-color:var(--rule)}
 .tag:active{filter:brightness(.8)}
-#rail .node:active circle+circle{stroke:var(--orange)}
+#rail .node:active circle+circle{stroke:var(--accent)}
 rect.act:active{fill:var(--press);opacity:.9}                 /* a language row */
 g.act:active circle{fill:var(--press)}                       /* a roadmap stop */
-#rmlab .lrow:active .serif{color:var(--orange)}
+#rmlab .lrow:active .serif{color:var(--accent)}
 </style>
 <script>
 /* display settings are two attributes on <html>, set here before the first paint so the page never flashes the
@@ -491,7 +495,7 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 <!-- your marker (shared by S3-S5): HEAD's place in the crowd -->
 <div id="am" class="abs" style="left:0;top:0">
   <div id="amHalo" class="abs" style="border-radius:50%;background:var(--halo)"></div>
-  <div id="amDot" class="abs" style="border-radius:50%;background:var(--orange);border:2px solid var(--bg)"></div>
+  <div id="amDot" class="abs" style="border-radius:50%;background:var(--accent);border:2px solid var(--bg)"></div>
   <div id="amTxt" class="abs mono" style="font-size:22px;line-height:28px;color:var(--navy);white-space:nowrap"><span class="pn">you</span></div>
   <div id="amTag" class="tag" style="font-size:17px"><span class="hn">you</span></div>
 </div>
@@ -504,7 +508,7 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
   <div id="bars"></div>
   <div class="abs" data-t="50.6" style="left:450px;top:732px;font-size:21px;line-height:28px;color:var(--mute)">The other <span id="otherPct"></span> are spread across many smaller roles.</div>
   <div id="brole" class="abs" style="left:1450px;top:330px;width:326px;font-size:22px;line-height:32px;color:var(--ink)"></div>
-  <div class="abs serif" data-t="53.45" style="left:144px;top:806px;font-size:42px;line-height:52px;font-weight:600;white-space:nowrap">Full-stack is the most common reported role. But are roles distributed<br>differently across <span style="color:var(--orange)">career stages</span>?</div>
+  <div class="abs serif" data-t="53.45" style="left:144px;top:806px;font-size:42px;line-height:52px;font-weight:600;white-space:nowrap">Full-stack is the most common reported role. But are roles distributed<br>differently across <span style="color:var(--accent)">career stages</span>?</div>
   <div class="abs arrow" data-t="56.15" style="left:144px;top:960px">→ Compare roles with experience.</div>
 </div>
 
@@ -517,7 +521,7 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
   <div id="cap1" class="abs" style="left:144px;top:891px;font-size:24px;line-height:30px;color:var(--ink);white-space:nowrap"></div>
   <div id="cap2" class="abs" style="left:144px;top:891px;font-size:24px;line-height:30px;color:var(--ink);white-space:nowrap"></div>
   <div id="cap3" class="abs" style="left:144px;top:852px;width:1630px;display:flex;align-items:center;gap:30px">
-    <div id="c3big" class="serif" style="font-size:88px;line-height:96px;color:var(--orange);font-weight:500;white-space:nowrap"></div>
+    <div id="c3big" class="serif" style="font-size:88px;line-height:96px;color:var(--accent);font-weight:500;white-space:nowrap"></div>
     <div id="c3txt" style="font-size:24px;line-height:34px;color:var(--ink);max-width:1100px"></div></div>
   <div class="abs arrow" data-t="74.0" style="left:144px;top:977px">→ What does gaining experience bring?</div>
 </div>
@@ -579,11 +583,11 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 
 <!-- ============ S11 ROADMAP ============ -->
 <div class="scene" id="s11" data-a="123.0" data-b="136.15" data-o="0.55">
-  <div class="kicker" data-t="123.05" style="color:var(--orange)">THE AHA</div>
+  <div class="chap" data-t="123.05" style="color:var(--accent)">THE AHA</div>
   <div class="h2 serif" data-t="123.3"><span class="pnp">Your</span> career roadmap emerges</div>
   <svg width="1920" height="1080" id="rmsvg"></svg>
   <div id="rmlab"></div>
-  <div class="abs mono" data-t="130.15" style="left:195px;top:850px;font-size:18px;line-height:22px;letter-spacing:.12em;color:var(--accent)">STAY ADAPTABLE: AI TOOLS ALL ALONG THE WAY</div>
+  <div class="abs mono" data-t="130.15" style="left:195px;top:850px;font-size:18px;line-height:22px;letter-spacing:.12em;color:var(--blue)">STAY ADAPTABLE: AI TOOLS ALL ALONG THE WAY</div>
   <div class="abs serif" data-t="131.6" style="left:144px;top:920px;font-size:40px;line-height:48px;font-weight:600;white-space:nowrap">Start in front-end or full-stack. Build experience and expertise, then consider roles like solution<br>architect.</div>
   <div class="abs arrow" data-t="133.0" style="left:144px;top:1032px">→ Where do you stand?</div>
 </div>
@@ -614,7 +618,7 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
   <div class="top"><div><h3>Explore others</h3><div class="cmd" id="xpCmd">$ git checkout -b &lt;someone&gt;</div></div><div class="used" id="xpUsed"></div></div>
   <div class="full">You have three branches open. Delete one with <b>×</b> in the branch list to explore someone else.</div>
   <div id="xpGrid"></div>
-  <div class="foot"><span>Each card is a real person from the 2025 survey (name added). Picking one opens a branch: every orange marker follows them until you switch back to <b>you</b>.</span><span style="white-space:nowrap"><button type="button" id="xpMore">Draw 6 more</button><button type="button" id="xpClose">Close</button></span></div>
+  <div class="foot"><span>Each card is a real person from the 2025 survey (name added). Picking one opens a branch: every HEAD marker follows them until you switch back to <b>you</b>.</span><span style="white-space:nowrap"><button type="button" id="xpMore">Draw 6 more</button><button type="button" id="xpClose">Close</button></span></div>
 </div>
 <div id="keys"><kbd>j</kbd><kbd>k</kbd> commits &nbsp;·&nbsp; <kbd>⌘K</kbd> command palette &nbsp;·&nbsp; hover any mark</div>
 
@@ -644,7 +648,7 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
     <label><input type="radio" name="cvd" value="by"><span>Blue-yellow colour blindness<small>tritanopia</small></span></label>
     <label><input type="radio" name="cvd" value="mono"><span>Greyscale colour blindness<small>no hue: marks differ in lightness</small></span></label>
   </div>
-  <div class="key" aria-hidden="true"><span><i style="background:var(--orange)"></i>you</span><span><i style="background:var(--used)"></i>now</span><span><i style="background:var(--more)"></i>+ more</span><span><i style="background:var(--less)"></i>− fewer</span><span><i style="background:var(--trust)"></i>trust</span></div>
+  <div class="key" aria-hidden="true"><span><i style="background:var(--accent)"></i>you</span><span><i style="background:var(--used)"></i>now</span><span><i style="background:var(--more)"></i>+ more</span><span><i style="background:var(--less)"></i>− fewer</span><span><i style="background:var(--trust)"></i>trust</span></div>
 </div>
 
 </div>
@@ -816,7 +820,7 @@ function submitSurvey() {
 
 /* ================= S2 YOUR ROW =================
    The answers as a row of the results file, under real rows from the card pool, then the row shrinks
-   into the orange point that joins the crowd. */
+   into the accent-coloured point that joins the crowd. */
 const rtab = $('rtab'), rowT = $('rowT'), rowF = $('rowF'), yrowm = $('yrowm');
 const REAL = DATA.everyone.slice().sort((a, b) => a.rid - b.rid).filter((p, i, a) => i % Math.ceil(a.length / 7) === 0).slice(0, 7);
 const td = (a, b, c, d) => `<span>${a}</span><span>${b}</span><span>${c}</span><span>${d}</span>`;
@@ -846,7 +850,7 @@ function s2(t) {
   op(rmore, eo(P(t, 9.4, .4)) * out); op(rowF, eo(P(t, 9.6, .5)) * out);
   const mk = eo(P(t, 9.7, .6));
   meRow.style.opacity = t < 24.9 ? mk : 0; meRow.style.transform = `translateY(${(1 - mk) * 30}px)`;
-  // the row becomes the point: same orange, from the row's own box to a 28px dot at the centre
+  // the row becomes the point: same accent colour, from the row's own box to a 28px dot at the centre
   if (t >= 24.9 && t <= 26.15) {
     const x0 = rtab.offsetLeft + meRow.offsetLeft, y0 = rtab.offsetTop + meRow.offsetTop, w0 = meRow.offsetWidth, h0 = meRow.offsetHeight;
     const [ux, uy] = rvYou();
@@ -857,7 +861,7 @@ function s2(t) {
     yrowm.style.borderRadius = lerp(A[5], B[5], k) + 'px';
     const f = eo(P(t, 24.9, .5));
     yrowm.style.zIndex = 30;
-    yrowm.style.background = `color-mix(in srgb,var(--orange) ${f * 100}%,var(--orange-bg))`;
+    yrowm.style.background = `color-mix(in srgb,var(--accent) ${f * 100}%,var(--accent-bg))`;
     yrowm.style.opacity = 1;
   } else yrowm.style.opacity = 0;
 }
@@ -892,7 +896,7 @@ function rvYou() { const p = gProj.rotate(gRot(gCenter(mine.loc), 1))(gCenter(mi
 function drawGlobe(k) {
   const key = [k.toFixed(3), mine.loc, document.documentElement.dataset.theme || '', document.documentElement.dataset.cvd || ''].join('|');
   if (key === gKey) return; gKey = key;
-  const ctr = gCenter(mine.loc), C = { or: cssVar('--orange'), dot: cssVar('--mute2'), rule: cssVar('--rule'), grat: cssVar('--rule2'), bg: cssVar('--card'), tint: cssVar('--tint') };
+  const ctr = gCenter(mine.loc), C = { head: cssVar('--accent'), dot: cssVar('--mute2'), rule: cssVar('--rule'), grat: cssVar('--rule2'), bg: cssVar('--card'), tint: cssVar('--tint') };
   gProj.rotate(gRot(ctr, k));
   const center = gProj.invert([GCX, GCY]);
   rvX.clearRect(0, 0, GW, GH);
@@ -904,14 +908,14 @@ function drawGlobe(k) {
     const dd = d3.geoDistance([lon, lat], center); if (dd > Math.PI / 2 - .02) continue;
     const p = gProj([lon, lat]), on = rv.k >= 0 && c === rv.k + 1, f = Math.cos(dd);
     rvX.globalAlpha = on ? 1 : .15 + .65 * f * f;
-    rvX.fillStyle = on ? C.or : C.dot;
+    rvX.fillStyle = on ? C.head : C.dot;
     rvX.beginPath(); rvX.arc(p[0], p[1], on ? 2.6 : 1.7, 0, 7); rvX.fill();
   }
   rvX.globalAlpha = 1;
   if (rv.k >= 0) {
     rvX.beginPath(); gPath(GLOBE.outlines[rv.k]);
-    rvX.globalAlpha = .07; rvX.fillStyle = C.or; rvX.fill(); rvX.globalAlpha = 1;
-    rvX.strokeStyle = C.or; rvX.lineWidth = 2; rvX.stroke();
+    rvX.globalAlpha = .07; rvX.fillStyle = C.head; rvX.fill(); rvX.globalAlpha = 1;
+    rvX.strokeStyle = C.head; rvX.lineWidth = 2; rvX.stroke();
   }
 }
 function sR(t) {
@@ -1015,7 +1019,7 @@ function orderBars(s) {
 }
 const headDev = () => { const h = head(); return h.you ? HEAT_DEVTYPE[HR[mine.r]] : h.devType; };
 function scopeS6(s) { orderBars(s); $('otherPct').textContent = '~' + Math.round(100 - d3.sum(BROLES, r => bval(s, r[1]))) + '%'; }
-const bRing = el(`<div class="abs" style="left:1298px;top:338px;width:21px;height:21px;border-radius:50%;border:2.5px solid var(--on-orange)"></div>`, bars);
+const bRing = el(`<div class="abs" style="left:1298px;top:338px;width:21px;height:21px;border-radius:50%;border:2.5px solid var(--on-accent)"></div>`, bars);
 const bTag = el(`<div class="tag" style="left:1281px;top:273px"><span class="hn">you</span></div>`, bars);
 const brole = $('brole');
 const RANK6 = ['', 'most common', '2nd most common', '3rd most common', '4th most common', '5th most common', 'least common'];
@@ -1032,7 +1036,7 @@ function s6(t) {
     const val = v * k;
     b.nv.textContent = val.toFixed(1) + '%';
     b.nv.style.opacity = P(t, 49.5 + b.i * .34, .3) * (k < .05 ? .4 : 1);
-    b.br.style.background = b.key === headDev() ? 'var(--orange)' : 'var(--navy)';
+    b.br.style.background = b.key === headDev() ? 'var(--accent)' : 'var(--navy)';
   });
   const pb = B.findIndex(b => b.key === headDev());
   if (pb >= 0) {
@@ -1047,7 +1051,7 @@ function s6(t) {
     const key = [country, B[pb].key, h.name].join('|');
     if (brole.dataset.k !== key) {
       brole.dataset.k = key;
-      brole.innerHTML = `<div class="serif" style="font-size:30px;line-height:38px;color:var(--navy)"><span style="color:var(--orange)">${v.toFixed(1)}%</span> of respondents${whereIn()} who reported a role are ${BROLES[pb][2]}.</div>`
+      brole.innerHTML = `<div class="serif" style="font-size:30px;line-height:38px;color:var(--navy)"><span style="color:var(--accent)">${v.toFixed(1)}%</span> of respondents${whereIn()} who reported a role are ${BROLES[pb][2]}.</div>`
         + `<div style="margin-top:12px">The ${RANK6[rank]} of these six roles.</div>`;
     }
     fade(brole, t, 51.4, .5, 10);
@@ -1105,7 +1109,7 @@ const box1 = el(`<div class="box" style="left:${hx(HC[0]) - 7}px;top:${hy(HR[0])
 const box3 = el(`<div class="box" style="width:${hx.bandwidth() + 12}px;height:${hy.bandwidth() + 12}px"></div>`, heat);   // third beat: your cell
 const box2 = el(`<div class="box" style="top:${hy('Architect') - 6}px;width:${hx.bandwidth() + 12}px;height:${hy.bandwidth() + 12}px"></div>`, heat);
 const hRing = el(`<div class="abs" style="left:553px;top:307px;width:22px;height:22px;border-radius:50%;border:2.5px solid var(--heat-ink1)"></div>`, heat);
-const hRingDot = el(`<div class="abs" style="left:553px;top:307px;width:22px;height:22px;border-radius:50%;background:var(--orange);border:2.5px solid var(--heat-ink1);opacity:0"></div>`, heat);
+const hRingDot = el(`<div class="abs" style="left:553px;top:307px;width:22px;height:22px;border-radius:50%;background:var(--accent);border:2.5px solid var(--heat-ink1);opacity:0"></div>`, heat);
 const hTag = el(`<div class="tag" style="left:579px;top:268px"><span class="hn">you</span></div>`, heat);
 const cap1 = $('cap1'), cap2 = $('cap2');
 function scopeS7(s) {
@@ -1200,7 +1204,7 @@ const PP = ppSel.nodes().map((node, i) => {
   return { i, node, vl, c1, c2, dot, lb, sp: sp.node() };
 });
 let pPeak = 0, pLast = PXL.length - 1;        // band with the highest median; last band with 30+ answers
-const pAH = sv('circle', { r: 19, fill: 'var(--halo)' }, payG.node()), pAD = sv('circle', { r: 9, fill: 'var(--orange)', stroke: 'var(--bg)', 'stroke-width': 2 }, payG.node());
+const pAH = sv('circle', { r: 19, fill: 'var(--halo)' }, payG.node()), pAD = sv('circle', { r: 9, fill: 'var(--accent)', stroke: 'var(--bg)', 'stroke-width': 2 }, payG.node());
 const pTag = el(`<div class="tag" style="left:0;top:0"><span class="hn">you</span></div>`, $('s8'));
 const pn1 = $('pn1'), pn2 = $('pn2'), payKey = $('payKey'), payAll = $('payAll');
 DATA.countries.slice(1).forEach(c => el(`<button class="chip" type="button">${c}</button>`, $('payChips')).addEventListener('click', () => setCountry(c, false)));
@@ -1279,12 +1283,12 @@ const sLeg = sv('g', {}, ks);
 sv('circle', { cx: 457, cy: 276, r: 7, fill: 'var(--used)' }, sLeg); let tx = sv('text', { x: 475, y: 282, 'font-family': 'JetBrains Mono', 'font-size': 18, fill: 'var(--mute)' }, sLeg); tx.textContent = 'Worked with in past year';
 sv('circle', { cx: 769, cy: 276, r: 7, fill: 'var(--more)' }, sLeg); sv('circle', { cx: 787, cy: 276, r: 7, fill: 'var(--less)' }, sLeg); tx = sv('text', { x: 805, y: 282, 'font-family': 'JetBrains Mono', 'font-size': 18, fill: 'var(--mute)' }, sLeg); tx.textContent = 'Want next year: + more than use, − fewer';
 const SR = S1.langs.map((d, i) => {          // same languages, in the same order, in every scope
-  const band = sv('rect', { x: 135, y: SY(i) - 30, width: 1402, height: 60, rx: 8, fill: 'var(--orange-bg)', opacity: 0 }, sBands);
+  const band = sv('rect', { x: 135, y: SY(i) - 30, width: 1402, height: 60, rx: 8, fill: 'var(--accent-bg)', opacity: 0 }, sBands);
   const g = sv('g', {}, ks);
   const lab = sv('text', { x: 414, y: SY(i) + 8, 'text-anchor': 'end', 'font-family': 'Inter', 'font-size': 23, fill: 'var(--navy)' }, g); lab.textContent = d.name;
   const sign = sv('text', { x: 430, y: SY(i) + 8, 'font-family': 'JetBrains Mono', 'font-size': 23, 'font-weight': 700 }, g);
   const ln = sv('line', { y1: SY(i), y2: SY(i), stroke: 'var(--mute2)', 'stroke-width': 3 }, g);
-  const od = sv('circle', { cy: SY(i), r: 12, fill: 'var(--orange)' }, g);
+  const od = sv('circle', { cy: SY(i), r: 12, fill: 'var(--accent)' }, g);
   const bd = sv('circle', { cy: SY(i), r: 12, fill: 'var(--used)' }, g);
   return { i, band, g, lab, ln, od, bd, sign };
 });
@@ -1410,7 +1414,7 @@ const RLB = [
   [687, 356, 'Build experience', 'Pay tends to grow with years'],
   [1149, 657, 'Develop expertise', 'JS · SQL · Python → Rust · Go'],
   [1530, 311, 'Advanced role', 'e.g. solution architect']].map(([x, y, h, s]) => el(`<div class="abs" style="left:${x}px;top:${y}px;white-space:nowrap"><div class="serif" style="font-size:32px;line-height:36px">${h}</div><div class="mono" style="font-size:19px;line-height:24px;color:var(--mute);margin-top:10px;letter-spacing:.02em">${s}</div></div>`, rmlab));
-const rAH = sv('circle', { r: 19, fill: 'var(--halo)' }, rm), rAD = sv('circle', { r: 9, fill: 'var(--orange)', stroke: 'var(--bg)', 'stroke-width': 2 }, rm);
+const rAH = sv('circle', { r: 19, fill: 'var(--halo)' }, rm), rAD = sv('circle', { r: 9, fill: 'var(--accent)', stroke: 'var(--bg)', 'stroke-width': 2 }, rm);
 const rTag = el(`<div class="tag"><span class="hn">you</span></div>`, $('s11'));
 function s11(t) {
   rGray.setAttribute('opacity', eo(P(t, 123.75, .6)));
@@ -1518,9 +1522,9 @@ lanes.forEach((ln, k) => {                                              // each 
   ln.dot = sv('circle', { cx: LX(k), cy: 0, r: 5, fill: 'var(--bg)', stroke: 'var(--mute2)', 'stroke-width': 2.5 }, ln.node);
 });
 const headG = sv('g', {}, rail);
-const headDot = sv('circle', { cx: RX, r: 8, fill: 'var(--orange)', stroke: 'var(--bg)', 'stroke-width': 2.5 }, headG);
-const headTxt = sv('text', { x: RX + 16, 'font-family': 'JetBrains Mono', 'font-size': 13, 'font-weight': 700, fill: 'var(--orange)' }, headG);
-headTxt.textContent = '';                     // the orange commit name says where HEAD is
+const headDot = sv('circle', { cx: RX, r: 8, fill: 'var(--accent)', stroke: 'var(--bg)', 'stroke-width': 2.5 }, headG);
+const headTxt = sv('text', { x: RX + 16, 'font-family': 'JetBrains Mono', 'font-size': 13, 'font-weight': 700, fill: 'var(--accent)' }, headG);
+headTxt.textContent = '';                     // the accent-coloured chapter name says where HEAD is
 function railRender(t) {
   let i = 0; while (i < COMMITS.length - 1 && t >= COMMITS[i + 1].t) i++;
   const a = COMMITS[i], b = COMMITS[Math.min(i + 1, COMMITS.length - 1)];
@@ -1629,7 +1633,7 @@ function s13(t) {
 /* ================= BRANCHES =================
    "you" is the main line: the survey answers, from the first commit. The "+" in the branch list opens a draw
    of six real respondents; picking one runs "git checkout -b <name>" at the commit the reader is on. While HEAD
-   is on a branch, the orange marker in every chart shows that person (the crowd, the bars, the heatmap cell,
+   is on a branch, the HEAD marker in every chapter shows that person (the crowd, the bars, the heatmap cell,
    the pay band) and the charts switch to their country. Three branches at most; × deletes one. The git config
    card holds the survey answers: editing it moves "you" and checks it out. */
 const span = s => { const m = String(s).match(/(\d+)\D*(\d+)?/); return [+m[1], /\+/.test(s) ? 1e9 : +(m[2] || m[1])]; };
@@ -1638,7 +1642,7 @@ const payIdx = c => { const ix = payBandsOf(c); return ix.length ? d3.mean(ix) :
 const stageOf = c => { const y = span(HC[c])[0]; return y < 6 ? 0 : y < 11 ? 1 : y < 21 ? 2 : 3; };   // the roadmap's four stops, by years of work
 const commitAt = t => { let i = 0; while (i < COMMITS.length - 1 && t >= COMMITS[i + 1].t) i++; return i; };
 const MAXB = 3;
-function head() {                            // whose place the orange markers show
+function head() {                            // whose place the HEAD markers show
   if (headOn >= 0) return explored[headOn].p;
   const dv = HEAT_DEVTYPE[HR[mine.r]], room = ROOM_ROLES.indexOf(dv);
   return { name: 'you', you: true, country: mine.loc, room: room < 0 ? ROOM_ROLES.length : room, bar: BAR_ROLES.indexOf(dv), heat: [mine.r, mine.c], pay: payIdx(mine.c) };
@@ -1706,7 +1710,7 @@ function syncCfg() {
   document.querySelectorAll('[data-cfg]').forEach(s => { s.value = s.dataset.cfg === 'role' ? mine.r : s.dataset.cfg === 'exp' ? mine.c : mine.loc; });
   document.querySelectorAll('[data-cfgst]').forEach(e => { e.innerHTML = `On branch <b>${headName()}</b>`; });
   document.querySelectorAll('[data-cfgn]').forEach(e => {
-    e.innerHTML = headOn < 0 ? 'Your answers from the survey. Change any of them and the orange marker in every chart moves with you.'
+    e.innerHTML = headOn < 0 ? 'Your answers from the survey. Change any of them and the HEAD marker in every chapter moves with you.'
       : `The charts follow ${explored[headOn].p.name}.<br><button type="button" data-go="1">git checkout you</button>`;
   });
 }
@@ -1827,7 +1831,7 @@ function drawBranches() {
   lanes.forEach((ln, k) => {
     const b = explored[k];
     if (!b) { ln.path.setAttribute('opacity', 0); ln.node.setAttribute('opacity', 0); ln.node.style.pointerEvents = 'none'; return; }
-    const y0 = ry(b.fork), y1 = ry(last), d = laneD(k), x = LX(k), col = headOn === k ? 'var(--orange)' : 'var(--mute2)';
+    const y0 = ry(b.fork), y1 = ry(last), d = laneD(k), x = LX(k), col = headOn === k ? 'var(--accent)' : 'var(--mute2)';
     ln.path.setAttribute('d', `M${RX},${y0} C${RX},${y0 + d * .6} ${x},${y0 + d * .4} ${x},${y0 + d} L${x},${y1}`);
     ln.path.setAttribute('stroke', col); ln.path.setAttribute('opacity', 1);
     ln.dot.setAttribute('stroke', col);
@@ -1857,8 +1861,8 @@ blist.addEventListener('mouseover', e => {
   railTip.innerHTML = b.dataset.edit ? (cfgOpen() ? '<span class="sha">git config --edit</span>close the panel' : '<span class="sha">git config --edit</span>change your answers (e)')
     : b.dataset.del !== undefined ? `<span class="sha">git branch -D ${explored[k].p.name.toLowerCase()}</span>delete this branch`
     : b.dataset.b === 'new' ? (b.disabled ? '<span class="sha">3 / 3</span>delete a branch (×) to explore someone else' : '<span class="sha">git checkout -b &lt;someone&gt;</span>explore others: draw six real respondents')
-    : k < 0 ? '<span class="sha">git checkout you</span>the orange markers show you'
-    : `<span class="sha">git checkout ${explored[k].p.name.toLowerCase()}</span>the orange markers show ${explored[k].p.name}`;
+    : k < 0 ? '<span class="sha">git checkout you</span>the HEAD markers show you'
+    : `<span class="sha">git checkout ${explored[k].p.name.toLowerCase()}</span>the HEAD markers show ${explored[k].p.name}`;
   const r = b.getBoundingClientRect(), bx = stageBox();
   railTip.style.left = ((r.right - bx.x) / bx.s + 12) + 'px'; railTip.style.top = ((r.top - bx.y) / bx.s - 2) + 'px'; railTip.style.opacity = 1;
 });
@@ -1957,7 +1961,7 @@ function langDetail(name) {
   } else {
     const max = d3.max(WANT, d => d.want_pct);
     ldet.innerHTML = `${close}<div class="k">want next year, by years of work</div><h4>${name}</h4>` + rows.map(d =>
-      `<div class="lab"><span>${d.group}</span><b>${d.want_pct.toFixed(1)}%</b></div><div class="bar" style="width:${(d.want_pct / max * 100).toFixed(1)}%;background:${d.group.startsWith('1') ? 'var(--orange)' : 'var(--blue)'}"></div>`).join('')
+      `<div class="lab"><span>${d.group}</span><b>${d.want_pct.toFixed(1)}%</b></div><div class="bar" style="width:${(d.want_pct / max * 100).toFixed(1)}%;background:${d.group.startsWith('1') ? 'var(--accent)' : 'var(--blue)'}"></div>`).join('')
       + `<div class="note">Professional developers who answered, all respondents (n = ${rows.map(d => nf(d.n)).join(' / ')}). This table has no country breakdown.</div>`;
   }
   ldet.classList.add('on'); sn1.style.visibility = sn2.style.visibility = 'hidden';
@@ -1990,7 +1994,7 @@ const stopCard = i => () => {
   return card(`${STOP_SHA[3]} · evidence: peers`, `${HC[archPeak]} years`, `where architects peak (${Math.round(H.pct[archRow][archPeak])}%, ${scopeName()}) · click to open`);
 };
 // stops 2 and 4 carry their label above, so their card opens below
-const stopCardH = i => () => stopCard(i)() + (headOn < 0 && stageOf(mine.c) === i ? `<div class="n" style="color:#ffb77a">HEAD → you: ${HC[mine.c]} years puts you at this stop</div>` : '');
+const stopCardH = i => () => stopCard(i)() + (headOn < 0 && stageOf(mine.c) === i ? `<div class="n" style="color:#42d1f0">HEAD → you: ${HC[mine.c]} years puts you at this stop</div>` : '');
 msG.forEach((g, i) => hot(g, stopCardH(i), openStop(i), i % 2 === 1));
 RLB.forEach((e, i) => { e.addEventListener('mouseenter', () => showCard(msG[i], stopCardH(i)(), i % 2 === 1)); e.addEventListener('mouseleave', hideCard); });
 
