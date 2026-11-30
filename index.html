@@ -93,6 +93,7 @@ svg text[font-family="Inter"]{font-family:var(--sans)}
 .arrow .cmd::before{content:"$ ";color:var(--mute2)}
 .tag{position:absolute;background:var(--accent);color:var(--on-accent);font:600 15px/30px var(--mono);padding:0 11px;border-radius:15px;white-space:nowrap}
 .tag::before{content:"HEAD \2192  ";font-weight:400;opacity:.85}
+.tag.plain::before{content:none}          /* the roadmap's car: just the name */
 svg{position:absolute;left:0;top:0;overflow:visible}
 b{font-weight:600;color:var(--navy)}
 /* survey: the reader answers three of the survey's own questions; the answers become their row */
@@ -589,7 +590,6 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
   <div id="rmlab"></div>
   <div class="abs mono" data-t="130.15" style="left:195px;top:850px;font-size:18px;line-height:22px;letter-spacing:.12em;color:var(--blue)">STAY ADAPTABLE: AI TOOLS ALL ALONG THE WAY</div>
   <div class="abs serif" data-t="131.6" style="left:144px;top:920px;font-size:40px;line-height:48px;font-weight:600;white-space:nowrap">Start in front-end or full-stack. Build experience and expertise, then consider roles like solution<br>architect.</div>
-  <div class="abs arrow" data-t="133.0" style="left:144px;top:1032px">→ Where do you stand?</div>
 </div>
 
 <!-- ============ S13 END ============ -->
@@ -1411,20 +1411,33 @@ const msG = MS.map(m => {
 const rmlab = $('rmlab');
 const RLB = [
   [197, 668, 'Start in a common entry<br>role', 'Front-end or full-stack'],
-  [687, 356, 'Build experience', 'Pay tends to grow with years'],
+  [687, 300, 'Build experience', 'Pay tends to grow with years'],      // labels above the road sit higher: the car and its tag pass under them
   [1149, 657, 'Develop expertise', 'JS · SQL · Python → Rust · Go'],
-  [1530, 311, 'Advanced role', 'e.g. solution architect']].map(([x, y, h, s]) => el(`<div class="abs" style="left:${x}px;top:${y}px;white-space:nowrap"><div class="serif" style="font-size:32px;line-height:36px">${h}</div><div class="mono" style="font-size:19px;line-height:24px;color:var(--mute);margin-top:10px;letter-spacing:.02em">${s}</div></div>`, rmlab));
-const rAH = sv('circle', { r: 19, fill: 'var(--halo)' }, rm), rAD = sv('circle', { r: 9, fill: 'var(--accent)', stroke: 'var(--bg)', 'stroke-width': 2 }, rm);
-const rTag = el(`<div class="tag"><span class="hn">you</span></div>`, $('s11'));
+  [1640, 486, 'Advanced role', 'e.g. solution architect']].map(([x, y, h, s]) => el(`<div class="abs" style="left:${x}px;top:${y}px;white-space:nowrap"><div class="serif" style="font-size:32px;line-height:36px">${h}</div><div class="mono" style="font-size:19px;line-height:24px;color:var(--mute);margin-top:10px;letter-spacing:.02em">${s}</div></div>`, rmlab));
+// HEAD on the roadmap is a car: the coder from the reveal page drives it along the road (line art, same hand)
+const rCar = sv('g', { fill: 'none', stroke: 'var(--navy)', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0 }, rm);
+rCar.innerHTML = `<path d="M-64,-16 L-64,-36 Q-64,-46 -52,-47 L-28,-49 L-12,-72 Q-8,-77 -2,-77 L32,-77 Q38,-77 42,-72 L58,-50 L66,-48 Q76,-46 76,-36 L76,-22 Q76,-16 70,-16 Z" fill="var(--bg)"/>
+  <path d="M-20,-50 L-6,-69 L12,-69 L12,-50 Z"/><path d="M18,-50 L18,-69 L34,-69 L48,-50 Z" fill="var(--bg)"/>
+  <path d="M24,-50 C22,-56 23,-63 28,-66 C33,-69 40,-66 41,-59 C42,-54 41,-51 40,-50" fill="var(--bg)" stroke-width="2.4"/>
+  <path d="M24,-58 C23,-66 30,-71 36,-69 C40,-68 42,-64 41,-59 C38,-62 34,-63 30,-62 C28,-62 26,-61 24,-58 Z" fill="var(--navy)" stroke-width="1.5"/>
+  <circle cx="30.5" cy="-56" r="3.4" fill="var(--bg)" stroke-width="1.8"/><circle cx="38" cy="-56" r="3.4" fill="var(--bg)" stroke-width="1.8"/>
+  <path d="M15,-50 L15,-18"/><path d="M22,-30 L28,-30" stroke-width="2.5"/>
+  <text x="-26" y="-24" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="13" font-weight="700" fill="var(--navy)" stroke="none">&lt;/&gt;</text>
+  <circle cx="72" cy="-33" r="3" fill="var(--accent)" stroke="none"/>
+  <circle cx="-38" cy="-13" r="13" fill="var(--bg)"/><circle cx="-38" cy="-13" r="3.5" fill="var(--navy)" stroke="none"/>
+  <circle cx="46" cy="-13" r="13" fill="var(--bg)"/><circle cx="46" cy="-13" r="3.5" fill="var(--navy)" stroke="none"/>`;
+const rTag = el(`<div class="tag plain"><span class="hn">you</span></div>`, $('s11'));
 function s11(t) {
   rGray.setAttribute('opacity', eo(P(t, 123.75, .6)));
   const k = eio(P(t, 124.65, 4.7)), L = RL * k;
   rDark.setAttribute('stroke-dashoffset', RL - L);
-  const p = rDark.getPointAtLength(ez('rl', headOn < 0 ? Math.min(L, MS[stageOf(mine.c)].L) : L));     // on your branch HEAD stops at your stage
+  const at = ez('rl', headOn < 0 ? Math.min(L, MS[stageOf(mine.c)].L) : L);     // on your branch HEAD stops at your stage
+  const p = rDark.getPointAtLength(at), q = rDark.getPointAtLength(Math.min(RL, at + 2)), b = rDark.getPointAtLength(Math.max(0, at - 2));
+  const ang = Math.atan2(q.y - b.y, q.x - b.x) * 180 / Math.PI;           // the car leans with the road
   const ak = eo(P(t, 124.25, .45));
-  [rAH, rAD].forEach(c => { c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('opacity', ak); });
-  rTag.style.left = (p.x - rTag.offsetWidth / 2) + 'px'; rTag.style.top = (p.y - 62) + 'px';
-  rTag.style.opacity = ak * (1 - P(t, 129.6, .4));
+  rCar.setAttribute('transform', `translate(${p.x},${p.y + 2}) rotate(${ang}) scale(1.15)`); rCar.setAttribute('opacity', ak);
+  rTag.style.left = (p.x - rTag.offsetWidth / 2) + 'px'; rTag.style.top = (p.y - 132) + 'px';
+  rTag.style.opacity = ak;                                        // the car keeps its name
   MS.forEach((m, i) => {
     const reach = i === 0 ? 124.25 : 124.65 + 4.7 * invE(m.L / RL);
     const a = eo(P(t, reach, .4)); msG[i].setAttribute('opacity', a);
@@ -1550,7 +1563,6 @@ msG.forEach((g, i) => {
 const openStop = i => () => window.scrollTo({ top: scrollAtTime(STOP_GO[i]), behavior: 'smooth' });
 RLB.forEach((e, i) => {
   e.classList.add('lrow'); e.style.pointerEvents = 'auto';
-  e.insertAdjacentHTML('afterbegin', `<div class="mono" style="font-size:15px;line-height:20px;color:var(--yellow);margin-bottom:6px">${STOP_SHA[i]} · open commit ↗</div>`);
   e.addEventListener('click', openStop(i));
 });
 
@@ -1674,7 +1686,7 @@ let ghostAt = 0;
 function ghostMarks() {                      // the first edit of a burst leaves a grey copy of each marker on screen, which fades
   const now = performance.now(), quiet = now - ghostAt > 700; ghostAt = now;
   if (!quiet) return;
-  [amDot, amTag, bRing, bTag, hRing, hTag, pAD, pTag, rAD, rTag].forEach(e => {
+  [amDot, amTag, bRing, bTag, hRing, hTag, pAD, pTag, rCar, rTag].forEach(e => {
     if (!e.getClientRects().length || +getComputedStyle(e).opacity < .05) return;
     const g = e.cloneNode(true); g.removeAttribute('id'); g.classList.add('ghost'); g.style.opacity = .55;
     e.parentNode.insertBefore(g, e);
