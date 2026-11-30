@@ -215,7 +215,7 @@ What the card shows:
 - Land is a lattice of dots: rows every 1.6° of latitude, each row cut into equal arcs of about 1.6°, from 84°S to 84°N. Each dot is tagged with the survey country it falls in. The first version capped the arc length above 76° and crowded the polar rows; this one keeps them even.
 - The five countries' outlines, and a centre for each: the centroid of its largest polygon (so Alaska and Hawaii do not pull the United States' centre).
 - `zoom`: how far the reveal moves in, so a country's radius is at least 22% of the globe's (at most 2.2×). Germany and the United Kingdom get 2.2×; the others 1×. `focus` holds a finer lattice (0.73°) for 58° around those two, so the zoomed map is as dense as the whole globe.
-- The pins at the reveal count developers like the reader (same role, same band of years) in each country: the same cell of `role_experience_2025.csv` as the reveal's big number, from each country's block.
+- The pin at the reveal shows developers like the reader (same role, same band of years) in their own country: the same cell of `role_experience_2025.csv` as the reveal's big number. "Somewhere else" has no pin.
 
 ## What changed from Prototype 1
 

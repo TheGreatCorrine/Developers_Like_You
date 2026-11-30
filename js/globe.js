@@ -160,57 +160,24 @@ function StoryGlobe(stage, G, opt) {
       ctx.strokeStyle = o.litColour; ctx.lineWidth = 2; ctx.stroke();
     }
 
-    // the pins: developers like the reader (same role, same years) in each survey country, standing up from its centre.
-    // Each stem has a halo in the card colour and each count sits in a pill (the reader's like the page's HEAD tag), so
-    // they read over the dots. Length always follows the count. The reader's pin stands upright unless it would run
-    // through another country's centre, then leans a little; every other pin takes the first lean (upright, then further
-    // and further to either side) whose stem and label clear everything already placed, or is left out.
-    if (o.cols > 0 && counts) {
-      const max = Math.max(1, ...counts), NAME = { 'United States': 'US', 'United Kingdom': 'UK' }, pins = [];
-      G.countries.forEach((name, k) => {
-        const u = unit(G.centers[k]), x1 = u[0] * cL - u[1] * sL, y1 = u[0] * sL + u[1] * cL, depth = x1 * cP - u[2] * sP; if (depth < .55) return;
-        const bx = cx + R * y1, by = cy - R * (u[2] * cP + x1 * sP); if (bx < 1060 || bx > W - 60 || by < 120) return;
-        pins.push({ mine: k === o.youK, n: counts[k], bx, by, len: (46 + 104 * counts[k] / max) * o.cols, a: cl((depth - .55) * 6) * o.cols, label: k === o.youK ? nfmt(counts[k]) : `${NAME[name] || name} ${nfmt(counts[k])}` });
-      });
-      pins.sort((p, q) => (q.mine - p.mine) || (q.n - p.n));                  // the reader's first, then the larger counts
-      ctx.font = `700 19px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineCap = 'round';   // 19px bold is large text: white on the locked blue (3.9:1) clears 3:1
-      const segs = [], boxes = [], H2 = 30;
-      const segDist = (p, q, r, t) => {                                       // shortest distance between segments pq and rt
-        const d = (a, b, c) => { const vx = c[0] - b[0], vy = c[1] - b[1], l = vx * vx + vy * vy || 1, k = cl(((a[0] - b[0]) * vx + (a[1] - b[1]) * vy) / l); return Math.hypot(a[0] - b[0] - k * vx, a[1] - b[1] - k * vy); };
-        const cr = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-        if (cr(p, q, r) * cr(p, q, t) < 0 && cr(r, t, p) * cr(r, t, q) < 0) return 0;
-        return Math.min(d(p, r, t), d(q, r, t), d(r, p, q), d(t, p, q));
-      };
-      const boxSeg = (B, p, q) => Math.min(...[[B.x, B.y, B.x + B.w, B.y], [B.x + B.w, B.y, B.x + B.w, B.y + B.h], [B.x, B.y + B.h, B.x + B.w, B.y + B.h], [B.x, B.y, B.x, B.y + B.h]].map(e => segDist([e[0], e[1]], [e[2], e[3]], p, q)),
-        (p[0] > B.x && p[0] < B.x + B.w && p[1] > B.y && p[1] < B.y + B.h) ? 0 : 1e9);
-      const overlap = (A, B) => A.x < B.x + B.w + 8 && A.x + A.w + 8 > B.x && A.y < B.y + B.h + 6 && A.y + A.h + 6 > B.y;
-      const bases = pins.map(q => [q.bx, q.by]);
-      for (const p of pins) {
-        const w = ctx.measureText(p.label).width + 24, b0 = [p.bx, p.by], others = bases.filter(q => q[0] !== p.bx || q[1] !== p.by);
-        let best = null;
-        for (const deg of p.mine ? [0, -22, 22, -40, 40] : [0, 28, -28, 52, -52, 76, -76]) {
-          const r = deg * RAD, tip = [p.bx + p.len * Math.sin(r), p.by - p.len * Math.cos(r)];
-          const box = deg === 0 ? { x: tip[0] - w / 2, y: tip[1] - H2 - 6, w, h: H2 } : deg > 0 ? { x: tip[0] + 6, y: tip[1] - H2 / 2, w, h: H2 } : { x: tip[0] - 6 - w, y: tip[1] - H2 / 2, w, h: H2 };
-          const out = box.x < 1010 || box.x + box.w > W - 10 || box.y < 10;
-          const covers = p.mine && others.some(q => (q[0] > box.x - 16 && q[0] < box.x + box.w + 16 && q[1] > box.y - 16 && q[1] < box.y + box.h + 16) || segDist(q, q, b0, tip) < 12);
-          const hit = out || covers || boxes.some(q => overlap(box, q)) || segs.some(sg => segDist(b0, tip, sg[0], sg[1]) < 10 || boxSeg(box, sg[0], sg[1]) < 6) || boxes.some(q => boxSeg(q, b0, tip) < 6);
-          if (!hit) { best = { tip, box }; break; }
-        }
-        if (!best && p.mine) { const tip = [p.bx, p.by - p.len]; best = { tip, box: { x: tip[0] - w / 2, y: tip[1] - H2 - 6, w, h: H2 } }; }   // the reader's pin always shows
-        if (!best) continue;                                                  // nowhere clear: this pin is left out
-        p.tip = best.tip; p.box = best.box; segs.push([b0, p.tip]); boxes.push(p.box); p.shown = true;
+    // the pin: one, on the reader's own country, with the count of developers like them there (same role, same years:
+    // the reveal's big number). A halo in the card colour keeps the stem readable over the dots, and the count sits in a
+    // pill shaped like the page's HEAD tag. "Somewhere else" has no country, so no pin.
+    if (o.cols > 0 && counts && o.youK >= 0) {
+      const u = unit(G.centers[o.youK]), x1 = u[0] * cL - u[1] * sL, y1 = u[0] * sL + u[1] * cL, depth = x1 * cP - u[2] * sP;
+      const bx = cx + R * y1, by = cy - R * (u[2] * cP + x1 * sP);
+      if (depth > .3 && bx > 1010 && bx < W - 40) {
+        const tip = [bx, by - 96 * o.cols], label = nfmt(counts[o.youK]), a = cl((depth - .3) * 5) * o.cols;
+        ctx.font = `700 19px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineCap = 'round';   // 19px bold is large text: white on the locked blue (3.9:1) clears 3:1
+        const w = ctx.measureText(label).width + 24, h = 30, x = tip[0] - w / 2, y = tip[1] - h - 6;
+        ctx.globalAlpha = a;
+        for (const [colour, width] of [[C.card, 9], [C.you, 4]]) { ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(tip[0], tip[1]); ctx.stroke(); }
+        ctx.beginPath(); ctx.arc(tip[0], tip[1], 5, 0, 2 * Math.PI); ctx.fillStyle = C.you; ctx.fill(); ctx.strokeStyle = C.card; ctx.lineWidth = 2; ctx.stroke();
+        ctx.globalAlpha = a * ss(.45, 1, o.cols);
+        ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fillStyle = C.you; ctx.fill();
+        ctx.fillStyle = C.onYou; ctx.fillText(label, x + w / 2, y + h / 2 + 1);
+        ctx.globalAlpha = 1; ctx.textBaseline = 'alphabetic';
       }
-      const stem = (p, colour, width) => { ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.beginPath(); ctx.moveTo(p.bx, p.by); ctx.lineTo(p.tip[0], p.tip[1]); ctx.stroke(); };
-      for (const p of pins.filter(q => q.shown).reverse()) {                  // the reader's pin last, on top
-        ctx.globalAlpha = p.a;
-        stem(p, C.card, p.mine ? 9 : 7); stem(p, p.mine ? C.you : C.mute, p.mine ? 4 : 2.5);
-        ctx.beginPath(); ctx.arc(p.tip[0], p.tip[1], p.mine ? 5 : 4, 0, 2 * Math.PI); ctx.fillStyle = p.mine ? C.you : C.mute; ctx.fill(); ctx.strokeStyle = C.card; ctx.lineWidth = 2; ctx.stroke();
-        ctx.globalAlpha = p.a * ss(.45, 1, o.cols); const { x, y, w, h } = p.box;
-        ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fillStyle = p.mine ? C.you : C.card; ctx.fill();
-        if (!p.mine) { ctx.strokeStyle = C.rule; ctx.lineWidth = 1.5; ctx.stroke(); }
-        ctx.fillStyle = p.mine ? C.onYou : C.ink; ctx.fillText(p.label, x + w / 2, y + h / 2 + 1);
-      }
-      ctx.globalAlpha = 1; ctx.textBaseline = 'alphabetic';
     }
     // HEAD: a dot where the reader is, and a pulse where their row landed
     if (o.youDot && o.youK >= 0) {
