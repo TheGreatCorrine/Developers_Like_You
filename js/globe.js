@@ -6,11 +6,15 @@
    - Then it sinks to the bottom-right corner and turns to the country the charts are scoped to. It stays quiet while a
      chart is read and comes up a little in the pause before each chapter.
    - The end (#s13): it rises as a horizon under the credits; nothing is drawn behind them.
-   Orange is only ever HEAD (the reader, or the person whose branch is checked out); another scope country is ink.
+   The reader (HEAD: the reader, or the person whose branch is checked out) has the globe's own colour, LOCKED below;
+   another scope country is ink.
    Dots shrink and fade toward the edge, and the far side of the light is dimmer. Colours come from the page's variables, so the themes and colour-vision modes apply.
    index.html calls globe.frame(t, scope, head) every animation frame, and globe.landing() for where the row lands. */
 function StoryGlobe(stage, G, opt) {
   'use strict';
+  // The globe's colour for the reader is locked: it is not a page variable, so the light/dark theme, the colour-vision
+  // modes and their greyscale filter, or a stylesheet cannot change it. Change it here only, on purpose.
+  const LOCKED = Object.freeze({ you: '#3388BB', onYou: '#FFFFFF' });
   const W = 1920, H = 1080, RAD = Math.PI / 180, ALL = opt.all;
   const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
   const P = (t, a, d) => cl((t - a) / d), ss = (a, b, x) => { const k = cl((x - a) / (b - a)); return k * k * (3 - 2 * k); };
@@ -18,8 +22,10 @@ function StoryGlobe(stage, G, opt) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   const cv = document.createElement('canvas'); cv.id = 'globe'; cv.setAttribute('aria-hidden', 'true');
-  cv.style.cssText = 'position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;opacity:0';
-  stage.prepend(cv);                                     // under every scene
+  cv.style.cssText = 'position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none;opacity:0';
+  stage.before(cv);                                      // beneath the see-through stage: under every scene, outside its filters
+  const follow = () => { if (cv.style.transform !== stage.style.transform) cv.style.transform = stage.style.transform; };
+  follow();
   const ctx = cv.getContext('2d');
 
   // every dot as a unit vector, so a frame is a few multiplications per dot
@@ -60,7 +66,7 @@ function StoryGlobe(stage, G, opt) {
   let C = null;                                          // colours from the page's variables
   const readColours = () => {
     const s = getComputedStyle(document.documentElement), v = n => s.getPropertyValue(n).trim();
-    C = { dot: v('--mute2'), ink: v('--navy'), or: v('--orange'), mute: v('--mute'), rule: v('--rule'), grat: v('--rule2'), card: v('--card'), tint: v('--tint'), bg: v('--bg'), onOr: v('--on-orange') };
+    C = { dot: v('--mute2'), ink: v('--navy'), you: LOCKED.you, mute: v('--mute'), rule: v('--rule'), grat: v('--rule2'), card: v('--card'), tint: v('--tint'), bg: v('--bg'), onYou: LOCKED.onYou };
   };
   readColours();
   let dirty = true;
@@ -78,6 +84,7 @@ function StoryGlobe(stage, G, opt) {
 
   function frame(t, scope, head) {
     const now = performance.now(), dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
+    follow();                                            // the stage's fit() transform, which this canvas copies
     const ts = t - .15;                                  // the scenes' own clock (render() shifts time the same way)
     const op = strength(ts);
     cv.style.opacity = op < .003 ? 0 : 1;
@@ -97,9 +104,9 @@ function StoryGlobe(stage, G, opt) {
     if (!rot || ts < RV[1] + 2 || reduced.matches) rot = { ...goal };
     else { const k = 1 - Math.exp(-dt * 3); rot.lam += wrap(goal.lam - rot.lam) * k; rot.phi += (goal.phi - rot.phi) * k; rot.cx = goal.cx; rot.cy = goal.cy; rot.R = goal.R; }
 
-    // what is lit: at the reveal the reader's country; afterwards the scope country (orange only when it is HEAD's)
+    // what is lit: at the reveal the reader's country; afterwards the scope country (the reader's colour only when it is HEAD's)
     const revealing = hand < .5, sK = scope && scope !== ALL ? K(scope) : -1;
-    const lit = revealing ? youK : sK, litColour = lit >= 0 && lit === youK ? C.or : C.ink;
+    const lit = revealing ? youK : sK, litColour = lit >= 0 && lit === youK ? C.you : C.ink;
     const cols = revealing ? eio(P(ts, RV[0] + 1.6, 1)) * (1 - hand * 2) : 0;
     if (cols > 0 && head && head.heat) {
       const key = head.heat.join();
@@ -167,8 +174,8 @@ function StoryGlobe(stage, G, opt) {
         pins.push({ mine: k === o.youK, n: counts[k], bx, by, len: (46 + 104 * counts[k] / max) * o.cols, a: cl((depth - .55) * 6) * o.cols, label: k === o.youK ? nfmt(counts[k]) : `${NAME[name] || name} ${nfmt(counts[k])}` });
       });
       pins.sort((p, q) => (q.mine - p.mine) || (q.n - p.n));                  // the reader's first, then the larger counts
-      ctx.font = `700 17px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineCap = 'round';
-      const segs = [], boxes = [], H2 = 28;
+      ctx.font = `700 19px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineCap = 'round';   // 19px bold is large text: white on the locked blue (3.9:1) clears 3:1
+      const segs = [], boxes = [], H2 = 30;
       const segDist = (p, q, r, t) => {                                       // shortest distance between segments pq and rt
         const d = (a, b, c) => { const vx = c[0] - b[0], vy = c[1] - b[1], l = vx * vx + vy * vy || 1, k = cl(((a[0] - b[0]) * vx + (a[1] - b[1]) * vy) / l); return Math.hypot(a[0] - b[0] - k * vx, a[1] - b[1] - k * vy); };
         const cr = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
@@ -180,7 +187,7 @@ function StoryGlobe(stage, G, opt) {
       const overlap = (A, B) => A.x < B.x + B.w + 8 && A.x + A.w + 8 > B.x && A.y < B.y + B.h + 6 && A.y + A.h + 6 > B.y;
       const bases = pins.map(q => [q.bx, q.by]);
       for (const p of pins) {
-        const w = ctx.measureText(p.label).width + 22, b0 = [p.bx, p.by], others = bases.filter(q => q[0] !== p.bx || q[1] !== p.by);
+        const w = ctx.measureText(p.label).width + 24, b0 = [p.bx, p.by], others = bases.filter(q => q[0] !== p.bx || q[1] !== p.by);
         let best = null;
         for (const deg of p.mine ? [0, -22, 22, -40, 40] : [0, 28, -28, 52, -52, 76, -76]) {
           const r = deg * RAD, tip = [p.bx + p.len * Math.sin(r), p.by - p.len * Math.cos(r)];
@@ -197,12 +204,12 @@ function StoryGlobe(stage, G, opt) {
       const stem = (p, colour, width) => { ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.beginPath(); ctx.moveTo(p.bx, p.by); ctx.lineTo(p.tip[0], p.tip[1]); ctx.stroke(); };
       for (const p of pins.filter(q => q.shown).reverse()) {                  // the reader's pin last, on top
         ctx.globalAlpha = p.a;
-        stem(p, C.card, p.mine ? 9 : 7); stem(p, p.mine ? C.or : C.mute, p.mine ? 4 : 2.5);
-        ctx.beginPath(); ctx.arc(p.tip[0], p.tip[1], p.mine ? 5 : 4, 0, 2 * Math.PI); ctx.fillStyle = p.mine ? C.or : C.mute; ctx.fill(); ctx.strokeStyle = C.card; ctx.lineWidth = 2; ctx.stroke();
+        stem(p, C.card, p.mine ? 9 : 7); stem(p, p.mine ? C.you : C.mute, p.mine ? 4 : 2.5);
+        ctx.beginPath(); ctx.arc(p.tip[0], p.tip[1], p.mine ? 5 : 4, 0, 2 * Math.PI); ctx.fillStyle = p.mine ? C.you : C.mute; ctx.fill(); ctx.strokeStyle = C.card; ctx.lineWidth = 2; ctx.stroke();
         ctx.globalAlpha = p.a * ss(.45, 1, o.cols); const { x, y, w, h } = p.box;
-        ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fillStyle = p.mine ? C.or : C.card; ctx.fill();
+        ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fillStyle = p.mine ? C.you : C.card; ctx.fill();
         if (!p.mine) { ctx.strokeStyle = C.rule; ctx.lineWidth = 1.5; ctx.stroke(); }
-        ctx.fillStyle = p.mine ? C.onOr : C.ink; ctx.fillText(p.label, x + w / 2, y + h / 2 + 1);
+        ctx.fillStyle = p.mine ? C.onYou : C.ink; ctx.fillText(p.label, x + w / 2, y + h / 2 + 1);
       }
       ctx.globalAlpha = 1; ctx.textBaseline = 'alphabetic';
     }
@@ -211,9 +218,9 @@ function StoryGlobe(stage, G, opt) {
       const u = unit(G.centers[o.youK]), x1 = u[0] * cL - u[1] * sL, y1 = u[0] * sL + u[1] * cL, depth = x1 * cP - u[2] * sP;
       if (depth > .05) {
         const x = cx + R * y1, y = cy - R * (u[2] * cP + x1 * sP);
-        if (o.pulse >= 0) { ctx.beginPath(); ctx.arc(x, y, 7 + 22 * o.pulse, 0, 2 * Math.PI); ctx.strokeStyle = C.or; ctx.lineWidth = 2; ctx.globalAlpha = .7 * (1 - o.pulse) * o.litA; ctx.stroke(); }
+        if (o.pulse >= 0) { ctx.beginPath(); ctx.arc(x, y, 7 + 22 * o.pulse, 0, 2 * Math.PI); ctx.strokeStyle = C.you; ctx.lineWidth = 2; ctx.globalAlpha = .7 * (1 - o.pulse) * o.litA; ctx.stroke(); }
         ctx.globalAlpha = o.litA;
-        ctx.beginPath(); ctx.arc(x, y, 5.5, 0, 2 * Math.PI); ctx.fillStyle = C.or; ctx.fill(); ctx.strokeStyle = C.card; ctx.lineWidth = 2; ctx.stroke();
+        ctx.beginPath(); ctx.arc(x, y, 5.5, 0, 2 * Math.PI); ctx.fillStyle = C.you; ctx.fill(); ctx.strokeStyle = C.card; ctx.lineWidth = 2; ctx.stroke();
       }
     }
     // keep clear of the words: the reveal's column on the left while moving in, the credits at the end

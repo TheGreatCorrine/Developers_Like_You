@@ -68,7 +68,9 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;background:var(--bg);overflow-x:hidden}
 #scrollspace{width:1px}
-#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden;
+/* the stage is see-through: the page behind it carries the background, and the globe (js/globe.js) lies between the two,
+   outside the stage so the display settings' greyscale filter cannot reach its locked colour */
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:transparent;overflow:hidden;
   font-family:var(--sans);color:var(--navy);-webkit-font-smoothing:antialiased}
 .abs{position:absolute}
 .scene{position:absolute;left:0;top:0;width:1920px;height:1080px}
