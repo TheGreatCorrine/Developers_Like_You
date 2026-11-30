@@ -2154,14 +2154,17 @@ function scrollAtTime(tm) {
 }
 addEventListener('scroll', () => { if (!surveyed && still === null && scrollY > scrollAtTime(GATE) + 2) scrollTo(0, scrollAtTime(GATE)); }, { passive: true });
 /* ---------- directed playback ----------
-   Scrolling scrubs the story: the picture follows the scroll bar. But the reader only says where to go; how fast
-   the picture gets there is the story's call. Letting go between two composed frames (HOLDS: everything drawn,
+   Scrolling scrubs the story: the picture follows the scroll bar. But the reader only says where to go; how the
+   picture gets there is the story's call. Letting go between two composed frames (HOLDS: everything drawn,
    nothing moving), or jumping with j/k, space, the rail, the palette, a roadmap stop or the ending's log, hands
    the trip to the playhead:
-   - whatever moves plays at the tempo it was written for (TEMPO); the still stretches between cues pass quickly
-     (DEAD); letting go while scrolling up rewinds the transition at REWIND;
-   - a long jump flies through the chapters in between (warp: a touch of motion blur, HEAD trailing on the rail)
-     and slows down for the last transition, which plays at SEEK_TEMPO;
+   - a trip lasts as long as its written motion would at the story's tempo (TEMPO); the still stretches between
+     cues count at DEAD, a rewind at REWIND, a jump's last transition at SEEK_TEMPO, and the sections a jump only
+     flies through at warp speed (a touch of motion blur, HEAD trailing on the rail);
+   - that time is spent along one cubic Bézier curve (EASE), never at one constant speed: the picture starts
+     gently, is fastest before half way and slows into the frame it lands on;
+   - if the picture is still moving when the reader lets go, the curve starts at that speed, so the hand-over is
+     one unbroken move;
    - the scroll bar follows the picture, and any wheel, touch, scrollbar drag or key hands control straight back
      to the reader, from the picture on screen.
    Before this, a stop half way through a transition was finished by a smooth scroll: 5–10 s of written motion
@@ -2169,7 +2172,24 @@ addEventListener('scroll', () => { if (!surveyed && still === null && scrollY > 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TEMPO = 1, DEAD = 6, REWIND = 2;        // story seconds per second: written motion, still stretches, going back
 const SEEK_TEMPO = 1.5;                       // a jump's last transition: the reader asked to get somewhere, so a little brisker
-const B_ZONE = 60, TAU = .08;                 // braking (story s/s²) into slower stretches and the stop; picking up speed
+const FLY = 1.4;                              // seconds a jump may spend on the sections it only flies through, if all of it moved (still stretches pass 4 times faster)
+const EASE = [.3, 0, .5, 1];                  // a trip's curve, as CSS cubic-bezier(x1, y1, x2, y2): a gentle start, a long soft landing
+const START_Y = .2;                           // a start that is already moving may take this share of the way at that speed (see play)
+const GEAR = 3;                               // between a slow stretch and a fast one the pace changes gradually: at most e^GEAR times per story second
+const MIN_TRIP = .4;                          // seconds: the shortest trip, so a small correction is eased too
+const CAUGHT_UP = 1.5;                        // story seconds per second: a let-go trip starts once the picture, still catching up with the scroll bar, is slower than this
+// cubic-bezier(x1, y1, x2, y2), as in CSS: give it the share of the trip's time that has passed (x) and it returns
+// the share of the way that is done (y). The curve is drawn by its own parameter s, so s is found for x first.
+function bezier(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const X = s => ((ax * s + bx) * s + cx) * s, Y = s => ((ay * s + by) * s + cy) * s;
+  return x => {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 30; i++) { const s = (lo + hi) / 2; if (X(s) < x) lo = s; else hi = s; }   // x only grows with s: halve the range
+    return Y((lo + hi) / 2);
+  };
+}
 const railY = t => { let i = 0; while (i < COMMITS.length - 1 && t >= COMMITS[i + 1].t) i++; const j = Math.min(i + 1, COMMITS.length - 1), a = COMMITS[i], b = COMMITS[j]; return lerp(ry(i), ry(j), eio(b === a ? 0 : cl((t - a.t) / (b.t - a.t)))); };
 HOLDS.forEach(([a]) => { const y = railY(a + .05); rail.insertBefore(sv('line', { x1: RX - 5, x2: RX + 5, y1: y, y2: y, stroke: 'var(--rule)', 'stroke-width': 1.5 }), railDone); });
 const headPulse = sv('circle', { cx: RX, r: 8, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2, opacity: 0 });
@@ -2228,32 +2248,37 @@ function play(to, kind) {                     // kind: 'snap' (let go), 'beat' (
   let lo = to, hi = to;
   if (dir > 0) { lo = from; for (const [, b] of HOLDS) if (b < to - .06 && b > lo) lo = b; }
   else if (kind !== 'seek') { const h = HOLDS.find(([a]) => a > to + .06); hi = h ? Math.min(from, h[0]) : from; }
-  const W = Math.max(.2, dir > 0 ? lo - from : from - hi), warp = Math.max(10, W / .9);
-  PB = { to, dir, lo, hi, warp, tempo: kind === 'seek' ? SEEK_TEMPO : TEMPO, Bw: Math.max(B_ZONE, 2 * warp * warp / W), vel: dir * Math.max(0, dir * curVel) };
+  const W = Math.max(.2, dir > 0 ? lo - from : from - hi), warp = Math.max(10, W / FLY);
+  const p = { to, from, dir, lo, hi, warp, tempo: kind === 'seek' ? SEEK_TEMPO : TEMPO, vel: 0, t: 0, i: 0 };
+  // the way, cut into small steps, each with the pace it should pass at; at[i] is when a steady player would reach step i
+  const n = p.n = Math.max(2, Math.ceil(Math.abs(to - from) / STEP)), ds = Math.abs(to - from) / n;
+  const pace = new Float64Array(n + 1), at = p.at = new Float64Array(n + 1);
+  for (let i = 0; i <= n; i++) pace[i] = speedAt(p, from + dir * ds * i);
+  const gear = Math.exp(GEAR * ds);                               // from one step to the next the pace changes only a little, and the slower stretch wins
+  for (let i = 1; i <= n; i++) pace[i] = Math.min(pace[i], pace[i - 1] * gear);
+  for (let i = n - 1; i >= 0; i--) pace[i] = Math.min(pace[i], pace[i + 1] * gear);
+  for (let i = 0; i < n; i++) at[i + 1] = at[i] + 2 * ds / (pace[i] + pace[i + 1]);
+  p.U = at[n]; p.D = Math.max(MIN_TRIP, p.U);                     // the trip's length in seconds: the written motion at its tempo
+  // the curve is EASE, except that it leaves its start at the speed the picture already has: a Bézier curve
+  // leaves along the line to its first handle, so the handle is put on that line (and kept short when the
+  // picture is fast, so the fast start takes only a small share of the way)
+  let [x1, y1, x2, y2] = EASE;
+  const m0 = Math.max(0, dir * curVel) / pace[0] * p.D / p.U;     // that speed as a slope on the curve (1 = the trip's average)
+  if (m0 * x1 > y1) { y1 = Math.min(m0 * x1, START_Y); x1 = y1 / m0; }
+  p.k = [x1, y1, x2, y2]; p.ease = bezier(x1, y1, x2, y2);
+  PB = p;
 }
 function speedAt(p, x) {
   if (p.hi > p.lo && x >= p.lo - 1e-6 && x <= p.hi + 1e-6) return (moves(x) ? p.tempo : DEAD) * (p.dir < 0 ? REWIND : 1);
   return moves(x) ? p.warp : 4 * p.warp;       // flying: a still stretch is not worth even the warp
 }
 function stepPlay(dt) {
-  const p = PB, rem = (p.to - cur) * p.dir;
-  if (rem <= .003) { cur = p.to; syncScroll(); PB = null; landed(); return; }
-  // the fastest the playhead may go now and still slow down in time for every slower stretch ahead, and the stop
-  const zoned = p.hi > p.lo, inZone = zoned && cur >= p.lo - 1e-6 && cur <= p.hi + 1e-6;
-  const dz = !zoned || inZone ? 0 : Math.max(0, p.dir > 0 ? p.lo - cur : cur - p.hi);
-  let lim = Math.sqrt(2 * (zoned ? B_ZONE : p.Bw) * Math.max(0, rem - dz) + 2 * p.Bw * dz);
-  if (zoned) {
-    const v = Math.abs(p.vel), reach = Math.min(rem - dz, 3, v * v / (2 * B_ZONE) + STEP);
-    for (let d = 0; d <= reach; d += STEP) {
-      const s = speedAt(p, cur + p.dir * (dz + d));
-      lim = Math.min(lim, Math.sqrt(s * s + 2 * B_ZONE * d + 2 * p.Bw * dz));
-    }
-  }
-  const want = Math.min(speedAt(p, cur), lim);
-  let v = Math.abs(p.vel);
-  v = v < want ? v + (want - v) * (1 - Math.exp(-dt / TAU)) : want;
-  p.vel = p.dir * v;
-  cur += p.dir * Math.min(rem, v * dt);
+  const p = PB;
+  p.t += dt;
+  if (p.t >= p.D) { cur = p.to; syncScroll(); PB = null; landed(); return; }
+  const u = p.U * p.ease(p.t / p.D);            // how far a steady player would be by now, read off the curve
+  while (p.i < p.n - 1 && p.at[p.i + 1] <= u) p.i++;
+  cur = p.from + (p.to - p.from) * (p.i + (u - p.at[p.i]) / (p.at[p.i + 1] - p.at[p.i])) / p.n;
   syncScroll();
 }
 function syncScroll() { ownY = scrollAtTime(cur); window.scrollTo({ top: ownY, behavior: 'instant' }); }
@@ -2289,7 +2314,7 @@ function autoStart() {
   if (!HOLDS.some(([a]) => a > cur + .06)) play(FIRST, 'seek'); else autoNext();   // from the ending: replay from your row
 }
 function autoStop() { auto = false; clearTimeout(autoTimer); hud.classList.remove('on'); }
-window.__pb = () => ({ cur, vel: PB ? PB.vel : 0, to: PB && PB.to, auto, movReady, mov: MOV });   // for checking playback
+window.__pb = () => ({ cur, vel: PB ? PB.vel : 0, to: PB && PB.to, auto, movReady, mov: MOV, trip: PB && { curve: PB.k, seconds: PB.D, steady: PB.U, t: PB.t, from: PB.from } });   // for checking playback
 
 // a rest is still from here to its end: some fades run on a little into a hold (the roadmap's "→ Where do you
 // stand?" fades in a second into it), so the frame is composed only once the motion map says they are done
@@ -2305,6 +2330,7 @@ function restFor(t, dir) {                    // the rest to settle on, or null 
 }
 function snapNow() {
   if (PB || still !== null || !surveyed || touching || pressing || ['pal', 'xp', 'cfg'].some(c => document.body.classList.contains(c))) return;
+  if (Math.abs(curVel) > CAUGHT_UP) { snapTimer = setTimeout(snapNow, 40); return; }   // the picture is still catching up fast: the trip takes over from a speed it can carry on smoothly
   const tS = timeAtScroll(scrollY);
   let to = restFor(tS, scrollDir);
   if (to === null && Math.abs(tS - cur) <= .3) { restY = scrollY; return; }   // the reader stopped on a rest themselves
@@ -2352,6 +2378,7 @@ function frame() {
     else cur += Math.sign(gap) * Math.max(ag * (1 - Math.exp(-(8 + .6 * ag) * dt)), Math.min(ag, .6 * dt));
   }
   if (dt > 0) curVel = lerp(curVel, (cur - was) / dt, .5);             // handed to a trip that starts now
+  if (PB && dt > 0) PB.vel = (cur - was) / dt;                         // HEAD's wake and the blur follow the trip's speed
   const ui = uiTick();
   globe.frame(cur, country, head());       // every frame: it eases on its own between scroll steps
   if (cur !== last || dirty || ui) { render(cur); last = cur; dirty = false; }
