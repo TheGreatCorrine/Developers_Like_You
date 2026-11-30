@@ -102,8 +102,9 @@ b{font-weight:600;color:var(--navy)}
 /* opening, page 2: three of the survey's questions as blanks, plus a guess; every blank is a menu, empty at first */
 #svf{display:none}
 #svf .lab{left:230px;top:130px;font:500 19px var(--mono);letter-spacing:.22em;color:var(--mute)}
-#svs{left:230px;top:180px;width:1520px;font-size:84px;line-height:118px;letter-spacing:-.02em;color:var(--navy)}
-#svg{left:230px;top:430px;width:1520px;font-size:60px;line-height:90px;letter-spacing:-.02em;color:var(--ink);font-weight:600}
+#svcol{left:230px;top:180px;width:1520px}   /* the sentence, the guess and the button flow: a long answer pushes the rest down */
+#svs{font-size:84px;line-height:118px;letter-spacing:-.02em;color:var(--navy)}
+#svg{margin-top:28px;font-size:60px;line-height:90px;letter-spacing:-.02em;color:var(--ink);font-weight:600}
 .blank{position:relative;display:inline-block;vertical-align:baseline;margin:0 6px}
 .blank select{-webkit-appearance:none;appearance:none;border:0;border-bottom:5px solid var(--orange);border-radius:0;background:transparent;
   font:800 84px/1.1 var(--sans);letter-spacing:-.02em;color:var(--orange);padding:0 40px 2px 10px;cursor:pointer;outline:none}
@@ -111,10 +112,8 @@ b{font-weight:600;color:var(--navy)}
 .blank select:focus-visible{background:var(--orange-bg1)}
 .blank select option{font:400 20px var(--sans);color:var(--navy)}
 .blank::after{content:"\25BE";position:absolute;right:10px;bottom:18px;font:400 28px/1 var(--sans);color:var(--orange);opacity:.5;pointer-events:none}
-#svCfg{left:230px;top:580px;width:780px;padding:20px 26px;background:var(--tint);border-radius:8px;font:400 21px/34px var(--mono);color:var(--ink2);white-space:pre}
-#svAdd{left:230px;top:760px;height:66px;padding:0 34px;font:700 26px var(--sans);border:0;border-radius:6px;background:var(--orange);color:var(--on-orange);cursor:pointer;transition:opacity .2s}
+#svAdd{display:block;margin-top:64px;height:66px;padding:0 34px;font:700 26px var(--sans);border:0;border-radius:6px;background:var(--orange);color:var(--on-orange);cursor:pointer;transition:opacity .2s}
 #svAdd[disabled]{opacity:.3;cursor:default}
-#svHint{left:500px;top:780px;font:400 23px/28px var(--sans);color:var(--mute)}
 body.svform #hook{display:none}
 body.svform #svf{display:block}
 /* the guess, revealed: how many people match all three answers, as one dot per person (or per few) */
@@ -418,12 +417,10 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
   </div>
   <div id="svf">
     <div class="abs lab">DEVELOPERS LIKE YOU</div>
-    <form id="svs" class="abs serif" autocomplete="off" onsubmit="return false">I’ve worked as a developer for <span class="blank"><select id="svYears" aria-label="Years of working experience"></select></span> years,
-      mostly <span class="blank"><select id="svRole" aria-label="Your role"></select></span>, in <span class="blank"><select id="svCountry" aria-label="Your country"></select></span>.</form>
-    <div id="svg" class="abs serif">My guess: <span class="blank"><select id="svGuess" aria-label="Your guess"></select></span> people who answered are like me.</div>
-    <div id="svCfg" class="abs"></div>
-    <button type="button" id="svAdd" class="abs" disabled>Add my row</button>
-    <div id="svHint" class="abs">Pick the closest, or the job you want. Zero years is fine.</div>
+    <div id="svcol" class="abs"><form id="svs" class="serif" autocomplete="off" onsubmit="return false">I’ve worked as a developer for <span class="blank"><select id="svYears" aria-label="Years of working experience"></select></span> years,
+      mostly <span class="blank"><select id="svRole" aria-label="Your role"></select></span>, in <span style="white-space:nowrap"><span class="blank"><select id="svCountry" aria-label="Your country"></select></span>.</span></form>
+    <div id="svg" class="serif">My guess: <span class="blank"><select id="svGuess" aria-label="Your guess"></select></span> people who answered are like me.</div>
+    <button type="button" id="svAdd" disabled>Add my response</button></div>
   </div>
 </div>
 
@@ -747,8 +744,6 @@ function svRead() {
 const svDone = () => SV.every(e => e.value !== '');
 function svUpdate() {
   SV.forEach(fitBlank);
-  const m = svRead(), q = v => `"${v}"`;
-  $('svCfg').textContent = `git config user.role        ${svRole.value === '' ? '…' : q(HRx[m.r])}\ngit config user.experience  ${svYears.value === '' ? '…' : q(HCx[m.c] + ' years')}\ngit config user.country     ${svCountry.value === '' ? '…' : q(m.loc === ALL ? 'somewhere else' : m.loc)}`;
   svAdd.disabled = !svDone();
 }
 SV.forEach(e => e.addEventListener('change', svUpdate));
