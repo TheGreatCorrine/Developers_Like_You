@@ -106,11 +106,21 @@ b{font-weight:600;color:var(--navy)}
 #svs{font-size:84px;line-height:118px;letter-spacing:-.02em;color:var(--navy)}
 #svg{margin-top:28px;font-size:60px;line-height:90px;letter-spacing:-.02em;color:var(--ink);font-weight:600}
 .blank{position:relative;display:inline-block;vertical-align:baseline;margin:0 6px}
-.blank select{-webkit-appearance:none;appearance:none;border:0;border-bottom:5px solid var(--orange);border-radius:0;background:transparent;
-  font:800 84px/1.1 var(--sans);letter-spacing:-.02em;color:var(--orange);padding:0 40px 2px 10px;cursor:pointer;outline:none}
-#svg .blank select{font-size:60px}
-.blank select:focus-visible{background:var(--orange-bg1)}
-.blank select option{font:400 20px var(--sans);color:var(--navy)}
+/* the native menu would open at the page's 84px type; each blank is a button that opens a small menu of its own */
+.blank select{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.blank .bv{display:inline-block;border:0;border-bottom:5px solid var(--orange);border-radius:0;background:transparent;text-align:left;white-space:nowrap;
+  font:800 84px/1.1 var(--sans);letter-spacing:-.02em;color:var(--orange);padding:0 40px 2px 10px;cursor:pointer;outline:none;min-height:1.1em}
+#svg .blank .bv{font-size:60px}
+.blank .bv:hover,.blank .bv:focus-visible,.blank.open .bv{background:var(--orange-bg1)}
+.blank .menu{position:absolute;left:0;top:calc(100% + 10px);z-index:60;display:none;min-width:100%;max-height:420px;overflow:auto;padding:8px;
+  background:var(--card);border:1px solid var(--rule);border-radius:10px;box-shadow:0 14px 40px rgba(31,35,40,.16);font:500 26px/1 var(--sans);letter-spacing:0}
+.blank.open .menu{display:block}
+.blank .menu.grid{display:none;grid-template-columns:repeat(9,62px);gap:4px;width:max-content}
+.blank.open .menu.grid{display:grid}
+.blank .menu button{display:block;width:100%;border:0;background:none;text-align:left;font:inherit;color:var(--navy);padding:12px 16px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.blank .menu.grid button{text-align:center;padding:12px 0}
+.blank .menu button:hover,.blank .menu button:focus-visible{background:var(--orange-bg);color:var(--orange-fg);outline:none}
+.blank .menu button[aria-selected="true"]{color:var(--orange-fg);font-weight:800}
 .blank::after{content:"\25BE";position:absolute;right:10px;bottom:18px;font:400 28px/1 var(--sans);color:var(--orange);opacity:.5;pointer-events:none}
 #svAdd{display:block;margin-top:64px;height:66px;padding:0 34px;font:700 26px var(--sans);border:0;border-radius:6px;background:var(--orange);color:var(--on-orange);cursor:pointer;transition:opacity .2s}
 #svAdd[disabled]{opacity:.3;cursor:default}
@@ -738,7 +748,7 @@ function drawHook() {                       // drawn again when the theme change
 }
 drawHook();
 new MutationObserver(drawHook).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-cvd'] });
-$('hookGo').addEventListener('click', () => { document.body.classList.add('svform'); svYears.focus({ preventScroll: true }); });
+$('hookGo').addEventListener('click', () => { document.body.classList.add('svform'); bvOf.get(svYears).focus({ preventScroll: true }); });
 // page 2: three blanks and a guess; every blank starts empty
 const svYears = $('svYears'), svRole = $('svRole'), svCountry = $('svCountry'), svGuess = $('svGuess'), svAdd = $('svAdd');
 const SV = [svYears, svRole, svCountry, svGuess];
@@ -749,11 +759,41 @@ HRx.forEach((r, i) => svRole.add(new Option(ROLE_WORD[r] || r.toLowerCase(), i))
 DATA.countries.slice(1).forEach(c => svCountry.add(new Option(c, c))); svCountry.add(new Option('somewhere else', ALL));
 [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000].forEach(g => svGuess.add(new Option(nf(g), g)));
 const fitCtx = document.createElement('canvas').getContext('2d');
+// each select stays as the value; a button shows it and opens a small menu (years as a grid of numbers)
+const bvOf = new Map();
+function closeMenus(except) { document.querySelectorAll('.blank.open').forEach(b => { if (b !== except) b.classList.remove('open'); }); }
+SV.forEach(sel => {
+  const blank = sel.parentElement, bv = document.createElement('button'), menu = document.createElement('div');
+  bv.type = 'button'; bv.className = 'bv'; bv.setAttribute('aria-haspopup', 'listbox'); bv.setAttribute('aria-label', sel.getAttribute('aria-label'));
+  menu.className = 'menu' + (sel === svYears ? ' grid' : ''); menu.setAttribute('role', 'listbox');
+  [...sel.options].filter(o => o.value !== '').forEach(o => {
+    const it = document.createElement('button'); it.type = 'button'; it.setAttribute('role', 'option'); it.dataset.v = o.value; it.textContent = o.text;
+    it.addEventListener('click', () => { sel.value = o.value; sel.dispatchEvent(new Event('change', { bubbles: true })); blank.classList.remove('open'); bv.focus({ preventScroll: true }); });
+    menu.appendChild(it);
+  });
+  blank.append(bv, menu); bvOf.set(sel, bv);
+  const items = () => [...menu.children];
+  const open = () => { closeMenus(blank); blank.classList.add('open'); const cur = items().find(i => i.dataset.v === sel.value) || items()[0]; cur.focus({ preventScroll: true }); cur.scrollIntoView({ block: 'nearest' }); };
+  bv.addEventListener('click', e => { e.stopPropagation(); blank.classList.contains('open') ? blank.classList.remove('open') : open(); });
+  bv.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+  menu.addEventListener('click', e => e.stopPropagation());
+  menu.addEventListener('keydown', e => {
+    const its = items(), i = its.indexOf(document.activeElement), step = sel === svYears ? 9 : 1;
+    const go = j => { const t = its[Math.max(0, Math.min(its.length - 1, j))]; t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest' }); };
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); blank.classList.remove('open'); bv.focus({ preventScroll: true }); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); go(i + step); } else if (e.key === 'ArrowUp') { e.preventDefault(); go(i - step); }
+    else if (e.key === 'ArrowRight' && step > 1) { e.preventDefault(); go(i + 1); } else if (e.key === 'ArrowLeft' && step > 1) { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Tab') blank.classList.remove('open');
+  });
+});
+document.addEventListener('click', () => closeMenus(null));
 function fitBlank(sel) {                       // each blank is as wide as its answer (or a fixed width while empty)
   const big = sel === svGuess ? 60 : 84, empty = { svYears: 150, svRole: 400, svCountry: 360, svGuess: 210 }[sel.id];
   fitCtx.font = `800 ${big}px "Mona Sans", sans-serif`;
-  const tx = sel.value === '' ? '' : sel.options[sel.selectedIndex].text;
-  sel.style.width = (tx ? Math.max(big * 1.4, fitCtx.measureText(tx).width + 64) : empty) + 'px';
+  const tx = sel.value === '' ? '' : sel.options[sel.selectedIndex].text, bv = bvOf.get(sel);
+  bv.textContent = tx || '\u00a0';
+  bv.style.width = (tx ? Math.max(big * 1.4, fitCtx.measureText(tx).width + 64) : empty) + 'px';
+  [...bv.nextElementSibling.children].forEach(i => i.setAttribute('aria-selected', String(i.dataset.v === sel.value)));
 }
 function svRead() {
   const y = Math.max(0, +svYears.value || 0);
