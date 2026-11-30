@@ -24,10 +24,10 @@ A mode changes colours only. Values, positions and text stay.
 
 | Role on a chart | Standard | Red-green | Blue-yellow | Greyscale |
 | --- | --- | --- | --- | --- |
-| Worked with (chapter 4) | blue | ink | ink | ink |
+| Worked with (skills) | blue | ink | ink | ink |
 | Want it more than use it (+) | green | blue | blue | mid grey |
 | Want it less than use it (−) | red | orange | red | light grey |
-| Use AI (chapter 5) | blue | blue | blue | ink |
+| Use AI (AI section) | blue | blue | blue | ink |
 | Trust AI output | purple | yellow | yellow | grey, dashed line |
 | Middle 50% of pay | blue | blue | blue | ink |
 
@@ -43,7 +43,7 @@ HEAD stays orange and the heatmap stays a light-to-dark blue ramp in every mode:
 
 1. Pressing any button shows a colour change while it is held.
 2. The theme button switches every scene between light and dark; the default light page looks as it did before.
-3. Each colour-vision option changes chapter 4 and chapter 5 as in the table, in both themes.
+3. Each colour-vision option changes the skills and AI sections as in the table, in both themes.
 4. The two buttons line up with `+` and have its size and shape.
 5. A choice survives a reload.
 

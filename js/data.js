@@ -8,7 +8,7 @@ const DATA_DIR = 'data/';
 const DOT_SIZE = 100;                 // one crowd dot stands for about 100 respondents
 const ALL_COUNTRIES = 'All respondents';   // includes the 28% of 2025 respondents who gave no country
 const ROOM_ROLES = ['Developer, full-stack', 'Developer, back-end', 'Student', 'Developer, front-end'];   // dot groups; a fifth group holds everyone else
-const BAR_ROLES = ['Developer, full-stack', 'Developer, back-end', 'Student'];                            // bars in chapter 1
+const BAR_ROLES = ['Developer, full-stack', 'Developer, back-end', 'Student'];                            // the roles bars
 /* heatmap role label -> survey answer; the last section shows these five roles as bars */
 const HEAT_DEVTYPE = { 'Full-stack': 'Developer, full-stack', 'Back-end': 'Developer, back-end', 'Front-end': 'Developer, front-end',
   'Architect': 'Architect, software or solutions', 'Enterprise / desktop': 'Developer, desktop or enterprise applications' };
@@ -126,20 +126,20 @@ function loadData() {
       const ae = aiExp.filter(d => d.country === c);
       return [c, {
         name: c,
-        // chapter 1: % of respondents who reported a role
+        // roles: % of respondents who reported a role
         bars: { fs, be, st, other: 100 - fs - be - st, n: rs[0].answered_n, roles: heatRoles.map(r => share(HEAT_DEVTYPE[r])) },
-        // chapter 2: within-role % by WorkExp band
+        // peers: within-role % by WorkExp band
         heat: {
           pct: heatRoles.map(r => heatBands.map(b => cell(r, b).pct)),
           cnt: heatRoles.map(r => heatBands.map(b => cell(r, b).n)),
           n: roleN, total: d3.sum(roleN),
           shown: heatRoles.map(r => cell(r, heatBands[0]).displayed === 'True')
         },
-        // chapter 3: professional developers, USD; countries only
+        // pay: professional developers, USD; countries only
         pay: pb.length ? pb.map(d => ({ band: d.band, n: d.n, q1: d.q1, median: d.median, q3: d.q3, shown: d.displayed === 'True' })) : null,
-        // chapter 4: same base for both points
+        // skills: same base for both points
         langs: lg.map(d => ({ name: d.language, used: d.used_pct, want: d.want_pct })), langN: lg[0].denominator_n,
-        // chapter 5: use of those who answered; trust of current users who answered
+        // ai: use of those who answered; trust of current users who answered
         ai: { use: ay.map(d => d.adoption_pct), trust: ay.map(d => d.trust_pct), n: ay.map(d => d.use_answered_n) },
         aiExp: ae.map(d => ({ group: d.group, n: d.n, use: d.use_pct })),
         aiGap: { pts: ae[0].gap_pts, lo: ae[0].gap_lo, hi: ae[0].gap_hi }     // 1–5 minus 6+ years, 95% interval
