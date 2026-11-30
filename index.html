@@ -346,6 +346,40 @@ body.pal #palBack,body.pal #pal{display:block}
 .lrow{cursor:pointer}
 /* ---------- display settings (top right): light/dark and colour vision ----------
    Two buttons mirror the "+" on the left: the same 28px box, border and radius, 72px from the top and the edge. */
+/* the opening, film style: its own black whatever the theme, then it fades into the first page */
+#opening{position:absolute;inset:0;z-index:89;display:none;--k:#0d1117;--kt:#e6edf3;--km:#8b949e;--ky:#42d1f0;cursor:default}
+body.opening #opening{display:block}
+body.opening #hook .lab,body.opening #hook h1,body.opening #hook .sub2,body.opening #hookGo,body.opening #hook .key,body.opening #hookDots{opacity:0}
+#hook h1,#hook .sub2,#hookGo,#hook .key{transition:opacity .7s ease}
+#hook .sub2{transition-delay:.25s}#hookGo{transition-delay:.5s}#hook .key{transition-delay:.7s}
+#opDots{position:absolute;inset:0;width:1920px;height:1080px}
+#opening .lb{position:absolute;left:0;right:0;height:120px;background:var(--k)}
+#opT{top:0;transform-origin:50% 0}#opB{bottom:0;transform-origin:50% 100%}
+#opText{position:absolute;left:0;right:0;top:0;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--kt);font-weight:700;font-size:68px;line-height:86px;letter-spacing:-.01em;text-align:center;pointer-events:none}
+#opText .ln{white-space:pre;min-height:86px}
+#opText .cur,#opTitle .cur{display:inline-block;width:6px;height:.8em;background:var(--ky);margin-left:8px;vertical-align:-.04em;animation:opBlink 1.1s steps(1) infinite}
+@keyframes opBlink{50%{opacity:0}}
+#opTitle{--m:0%;position:absolute;left:0;right:0;top:470px;text-align:center;font-size:124px;line-height:140px;font-weight:800;letter-spacing:-.02em;color:color-mix(in srgb,var(--kt),var(--mute) var(--m));opacity:0;white-space:nowrap;pointer-events:none}
+#opTitle .y{color:color-mix(in srgb,var(--ky),var(--mute) var(--m))}#opTitle .cur{width:9px}
+#opSkip{position:absolute;right:72px;bottom:150px;font:500 17px/24px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--km);background:none!important;border:0!important;box-shadow:none!important;padding:8px 12px;cursor:pointer}
+#opSkip:hover,#opSkip:focus-visible{color:var(--kt);outline:none}
+/* the closing, film style: it keeps its own black whatever the theme */
+#closing{position:absolute;inset:0;z-index:89;pointer-events:none;display:none;--k:#0d1117;--kt:#e6edf3;--km:#8b949e;--ky:#42d1f0}
+#closing.on{display:block}
+#closing .lb{position:absolute;left:0;right:0;height:120px;background:var(--k);transform:scaleY(0)}
+#lbT{top:0;transform-origin:50% 0}#lbB{bottom:0;transform-origin:50% 100%}
+#clDots{position:absolute;inset:0;width:1920px;height:1080px;background:var(--k);opacity:0}
+#clQuote{position:absolute;left:0;right:0;top:470px;text-align:center;font-size:40px;line-height:60px;font-weight:600;color:var(--ink);opacity:0}
+#clRoll{position:absolute;left:0;right:0;top:0;text-align:center;color:var(--kt);opacity:0}
+#clRoll .k{font-size:18px;letter-spacing:.24em;color:var(--km);margin-top:64px}#clRoll .k:first-child{margin-top:0}
+#clRoll .v{font-size:30px;line-height:44px;letter-spacing:.02em;margin-top:12px}
+#clTitle{position:absolute;left:0;right:0;top:470px;text-align:center;font-size:124px;line-height:140px;font-weight:800;letter-spacing:-.02em;color:var(--kt);opacity:0}
+#clTitle .y{color:var(--ky)}
+#clTitle .cur{display:inline-block;width:9px;height:104px;background:var(--ky);margin-left:10px;vertical-align:-10px;animation:clBlink 1.1s steps(1) infinite}
+@keyframes clBlink{50%{opacity:0}}
+#clBtns{position:absolute;left:0;right:0;bottom:64px;text-align:center;font:500 17px/24px var(--mono);letter-spacing:.12em;color:#6e7681;opacity:0}
+#clBtns button{font:inherit;letter-spacing:inherit;color:var(--km);background:none;border:0;padding:8px 14px;cursor:pointer;text-transform:uppercase}
+#clBtns button:hover,#clBtns button:focus-visible{color:var(--kt)}
 #tools{position:absolute;right:72px;top:72px;z-index:43;display:flex;gap:8px}
 .tbtn{position:relative;width:28px;height:28px;padding:0;display:grid;place-items:center;border:1.5px solid var(--navy);border-radius:6px;background:var(--bg);color:var(--navy);cursor:pointer}
 .tbtn svg{position:static;display:block}
@@ -582,17 +616,35 @@ g.act:active circle{fill:var(--press)}                       /* a roadmap stop *
 
 <!-- ============ S13 END ============ -->
 <div class="scene" id="s13" data-a="137.1" data-b="9999">
-  <div class="abs mono" data-t="137.2" style="left:470px;top:70px;font-size:17px;color:var(--mute)">$ git log --oneline --graph --all</div>
-  <div id="glog" class="abs" style="left:470px;top:104px"></div>
-  <div class="abs serif" data-t="139.4" style="left:0;width:1920px;text-align:center;top:502px;font-size:28px;line-height:46px;font-weight:600">“Start with a role you can grow into, build skills that matter today, and stay<br>ready for the technologies of tomorrow.”</div>
-  <div class="abs mono" data-t="139.8" style="left:0;width:1920px;text-align:center;top:650px;font-size:16px;letter-spacing:.2em;color:var(--mute)">DEVELOPERS LIKE YOU</div>
-  <div class="abs serif" data-t="140" style="left:0;width:1920px;text-align:center;top:690px;font-size:98px;line-height:108px">Where Do We Stand?</div>
-  <div class="abs" data-t="140.25" style="left:0;width:1920px;text-align:center;top:813px;font-size:27px;line-height:36px;color:var(--ink)">Understand what developers like you are doing.</div>
-  <div class="abs mono" data-t="140.5" style="left:0;width:1920px;text-align:center;top:896px;font-size:19.5px;line-height:26px;color:var(--navy)">Corrine Xiang · Andy Chen · Clovis Zhu</div>
-  <div class="abs mono" data-t="140.7" style="left:0;width:1920px;text-align:center;top:936px;font-size:16.5px;line-height:22px;color:var(--mute2)">CSC316 · Data: Stack Overflow Developer Survey, 2023–2025 · ODbL 1.0</div>
+  <div id="glogCmd" class="abs mono" data-t="137.2" style="left:470px;top:236px;font-size:17px;color:var(--mute)">$ git log --oneline --graph --all</div>
+  <div id="glog" class="abs" style="left:470px;top:270px"></div>
+  <div id="rollHint" class="abs mono" style="left:0;width:1920px;text-align:center;top:1010px;font-size:16px;letter-spacing:.2em;color:var(--mute2);opacity:0">SCROLL ↓ TO ROLL CREDITS</div>
 </div>
 
 </div><!-- /content -->
+
+<!-- the opening: plays on its own when the page first opens, then hands over to the first page -->
+<div id="opening" aria-label="Opening titles">
+  <canvas id="opDots" width="1920" height="1080"></canvas>
+  <div class="lb" id="opT"></div><div class="lb" id="opB"></div>
+  <div id="opText"></div>
+  <div id="opTitle">Developers like <span class="y">you</span><i class="cur"></i></div>
+  <button type="button" id="opSkip">Skip ›</button>
+</div>
+
+<!-- the closing: once the reader scrolls past the log it plays on its own, like the end of a film -->
+<div id="closing" aria-hidden="true">
+  <div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
+  <canvas id="clDots" width="1920" height="1080"></canvas>
+  <div id="clQuote" class="serif">“Start with a role you can grow into, build skills that matter today,<br>and stay ready for the technologies of tomorrow.”</div>
+  <div id="clRoll" class="mono">
+    <div class="k">A DATA STORY BY</div><div class="v">Corrine Xiang · Andy Chen · Clovis Zhu</div>
+    <div class="k">DATA</div><div class="v">Stack Overflow Developer Survey, 2023–2025 · ODbL 1.0</div>
+    <div class="k">CSC316 · UNIVERSITY OF TORONTO</div>
+  </div>
+  <div id="clTitle">Developers like <span class="y">you</span><i class="cur"></i></div>
+  <div id="clBtns"><button type="button" id="clReplay">↺ Replay</button><span>·</span><button type="button" id="clBack">↑ Back to the log</button></div>
+</div>
 
 <!-- the commit graph: one commit per section, HEAD is where the reader is; click a commit to go there -->
 <svg id="rail" width="1920" height="1080"></svg>
@@ -726,21 +778,119 @@ const bandOfYears = y => { y = Math.max(0, Math.round(+y || 0));
 let mine = { r: 0, c: 0, loc: ALL, years: 0 };
 // page 1: the hook. 1 dot ≈ 25 respondents, scattered around the question.
 $('hookN').textContent = nf(DATA.respondents);
-function drawHook() {                       // drawn again when the theme changes
-  const c = $('hookDots'), x = c.getContext('2d'), d = Math.min(2, window.devicePixelRatio || 1);
-  c.width = 1920 * d; c.height = 1080 * d; x.scale(d, d);
-  x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--rule').trim() || '#d0d7de';
-  let n = Math.round(DATA.respondents / 25), tries = 0, sd = 11;
+const HOOK_PTS = (() => {                   // the first page's crowd, laid out once: the opening lands its dots here
+  const pts = []; let n = Math.round(DATA.respondents / 25), tries = 0, sd = 11;
   const hr = () => (sd = (sd * 16807) % 2147483647) / 2147483647;     // its own sequence, so the crowd's layout is unchanged
   while (n > 0 && tries++ < 40000) {
     const px = 180 + hr() * 1640, py = 70 + hr() * 940;
     if (px > 400 && px < 1530 && py > 255 && py < 820) continue;       // keep the question clear
     if (px < 360 && py > 960) continue;                                // and the key
-    x.beginPath(); x.arc(px, py, 2.6, 0, 7); x.fill(); n--;
+    pts.push([px, py]); n--;
   }
+  return pts;
+})();
+function drawHook() {                       // drawn again when the theme changes
+  const c = $('hookDots'), x = c.getContext('2d'), d = Math.min(2, window.devicePixelRatio || 1);
+  c.width = 1920 * d; c.height = 1080 * d; x.scale(d, d);
+  x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--rule').trim() || '#d0d7de';
+  for (const [px, py] of HOOK_PTS) { x.beginPath(); x.arc(px, py, 2.6, 0, 7); x.fill(); }
 }
 drawHook();
 new MutationObserver(drawHook).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-cvd'] });
+/* ---------- the opening ----------
+   On a first visit (once per tab) a short film plays before the first page: three beats of text typed out, the crowd
+   appearing around one dot (you), "Developers like you", then the black lifts, the dots fly to their places around the
+   question and the title shrinks into the first page's kicker. Skip, a click, a key or a scroll jumps to that hand-over.
+   ?opening=1 plays it again; ?t= and reduced motion leave it out. */
+const OP_BEATS = [
+  { a: .3, z: 2.3, lines: [['Every developer wonders the same things.', .3, 1.1]] },
+  { a: 2.4, z: 5.4, lines: [['Am I paid enough?', 2.4, .5], ['Am I falling behind?', 3.1, .5], ['Will AI replace me?', 3.8, .5]] },
+  { a: 5.9, z: 7.9, y: 330, lines: [[nf(DATA.respondents) + ' developers just answered.', 5.9, .9]] }
+];
+const OP_HAND = 9.3, OP_END = 10.6;
+const OP = { on: false, t0: 0, key: '', dots: null, kick: null };
+const opEl = $('opening'), opCv = $('opDots'), opText = $('opText'), opTitle = $('opTitle');
+function opDots() {
+  if (OP.dots) return OP.dots;
+  let sd = 31; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  OP.dots = HOOK_PTS.map(([hx, hy]) => {
+    const a = r() * 6.2832, d = Math.sqrt(r());
+    return { cx: 960 + Math.cos(a) * d * 820, cy: 540 + Math.sin(a) * d * 400, d,                 // in the crowd, around you
+      hx: 1010 + (hx - 1010) * .84, hy: 540 + (hy - 540) * .84, o: .35 + r() * .5, w: r() };   // on the first page (#content is at .84)
+  });
+  return OP.dots;
+}
+function opFrame() {
+  if (!OP.on) return;
+  const s = (performance.now() - OP.t0) / 1000;
+  // text: the beat on screen, typed letter by letter, the cursor after the last letter typed
+  const beat = OP_BEATS.find(b => s >= b.a && s < b.z + .3);
+  let key = '', html = '';
+  if (beat) {
+    const shown = beat.lines.map(([str, a, d]) => str.slice(0, Math.round(str.length * P(s, a, d))));
+    const last = shown.reduce((k, x, i) => x.length ? i : k, -1);
+    key = shown.join('|');
+    html = shown.map((x, i) => `<div class="ln">${x}${i === last ? '<i class="cur"></i>' : ''}</div>`).join('');
+  }
+  if (key !== OP.key) { OP.key = key; opText.innerHTML = html; }
+  opText.style.opacity = beat ? 1 - P(s, beat.z, .3) : 0;
+  opText.style.paddingTop = (beat && beat.y || 0) + 'px';                // the last line sits under the crowd, clear of you
+  // the dots: the crowd gathers around you, dims behind the title, then flies to the first page
+  const hand = eio(P(s, OP_HAND, OP_END - OP_HAND - .2));
+  const d = Math.min(2, window.devicePixelRatio || 1), x = opCv.getContext('2d');
+  if (opCv.width !== 1920 * d) { opCv.width = 1920 * d; opCv.height = 1080 * d; }
+  x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, 1920, 1080);
+  x.fillStyle = `rgba(13,17,23,${1 - hand})`; x.fillRect(0, 0, 1920, 1080);
+  const dim = 1 - .7 * eo(P(s, 7.7, .6)), rule = cssVar('--rule') || '#d0d7de';
+  for (const p of opDots()) {
+    const ap = eo(P(s, 5.6 + p.d * .9, .4)), px = p.cx + (p.hx - p.cx) * eio(P(hand, p.w * .25, .75)), py = p.cy + (p.hy - p.cy) * eio(P(hand, p.w * .25, .75));
+    const a = ap * p.o * dim * (1 - hand);
+    if (a > 0) { x.globalAlpha = a; x.fillStyle = '#8b949e'; x.beginPath(); x.arc(px, py, 2.6, 0, 7); x.fill(); }
+    if (hand > 0) { x.globalAlpha = hand; x.fillStyle = rule; x.beginPath(); x.arc(px, py, 2.6 * (1 - .16 * hand), 0, 7); x.fill(); }
+  }
+  const you = eo(P(s, 5.5, .3)) * (1 - eo(P(s, 7.9, .5)));
+  if (you > 0) { x.globalAlpha = you; x.fillStyle = '#42d1f0'; x.shadowColor = '#42d1f0'; x.shadowBlur = 24; x.beginPath(); x.arc(960, 540, 8, 0, 7); x.fill(); x.shadowBlur = 0; }
+  x.globalAlpha = 1;
+  // letterbox bars lift with the black
+  $('opT').style.transform = $('opB').style.transform = `scaleY(${1 - hand})`;
+  $('opSkip').style.opacity = 1 - P(s, OP_HAND, .3);
+  // the title, then it shrinks into the first page's kicker
+  if (!OP.kick) {
+    const sb = stage.getBoundingClientRect(), sc = sb.width / 1920, kg = document.createRange(); kg.selectNodeContents($('hook').querySelector('.lab')); const kr = kg.getBoundingClientRect();
+    const rg = document.createRange(); rg.selectNodeContents(opTitle); const tr = rg.getBoundingClientRect();
+    OP.kick = { x: (kr.left + kr.width / 2 - sb.left) / sc, y: (kr.top + kr.height / 2 - sb.top) / sc, k: kr.width / Math.max(1, tr.width) };
+  }
+  const tk = eo(P(s, 7.9, .6)), mk = eio(hand), K = OP.kick;
+  opTitle.style.opacity = tk;                                            // it lands where the kicker is, which takes over at the end
+  opTitle.style.transform = `translate(${(K.x - 960) * mk}px, ${(K.y - 540) * mk}px) scale(${1 + (K.k - 1) * mk})`;
+  opTitle.style.transformOrigin = '960px 70px';
+  opTitle.style.setProperty('--m', Math.round(mk * 100) + '%');          // and takes the kicker's colour on the way
+  if (s >= OP_END) { opStop(); return; }
+  requestAnimationFrame(opFrame);
+}
+function opStop() {
+  OP.on = false; document.body.classList.remove('opening');
+  ['keydown', 'wheel', 'touchstart'].forEach(e => removeEventListener(e, opSkip, true));
+  $('hookGo').focus({ preventScroll: true });
+}
+function opSkip(e) {
+  if (!OP.on) return;
+  if (e && e.type === 'keydown' && (e.metaKey || e.ctrlKey || e.altKey)) return;
+  const s = (performance.now() - OP.t0) / 1000;
+  if (s < OP_HAND) OP.t0 = performance.now() - OP_HAND * 1000;
+  if (e && e.type === 'wheel') e.preventDefault();
+}
+function opStart() {
+  const q = new URLSearchParams(location.search);
+  let seen = false; try { seen = sessionStorage.getItem('dly-opened') === '1'; sessionStorage.setItem('dly-opened', '1'); } catch (e) { /* no storage: play it */ }
+  if (q.has('t') || (seen && q.get('opening') !== '1') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  OP.on = true; OP.t0 = performance.now(); document.body.classList.add('opening');
+  $('opSkip').addEventListener('click', e => { e.stopPropagation(); opSkip(); });
+  opEl.addEventListener('click', () => opSkip());
+  ['keydown', 'wheel', 'touchstart'].forEach(e => addEventListener(e, opSkip, { capture: true, passive: false }));
+  $('opSkip').focus({ preventScroll: true });
+  requestAnimationFrame(opFrame);
+}
 $('hookGo').addEventListener('click', () => { document.body.classList.add('svform'); bvOf.get(svYears).focus({ preventScroll: true }); });
 // page 2: three blanks and a guess; every blank starts empty
 const svYears = $('svYears'), svRole = $('svRole'), svCountry = $('svCountry'), svGuess = $('svGuess'), svAdd = $('svAdd');
@@ -1582,7 +1732,7 @@ function s13(t) {
       : l.text ? `<div class="lrow" data-you="1"><span class="g">${l.g}</span>${l.text}</div>`
       : `<div><span class="g">${l.g}</span></div>`).join('');
     glogEls = [...glog.children];
-    const lh = Math.min(27, 380 / glogEls.length);                     // the log ends above the quote however many branches it shows
+    const lh = Math.min(27, 620 / glogEls.length);                     // the log ends above the hint however many branches it shows
     glog.style.lineHeight = lh + 'px'; glog.style.fontSize = (19 * lh / 27) + 'px';
     glogEls.forEach(e => {
       if (e.dataset.cta) e.addEventListener('click', openXp);
@@ -1593,7 +1743,77 @@ function s13(t) {
   }
   glog.style.pointerEvents = t > 137.2 ? 'auto' : 'none';
   glogEls.forEach((e, i) => { const k = eo(P(t, 137.4 + i * .2, .4)); e.style.opacity = k; e.style.transform = `translateX(${(1 - k) * -12}px)`; });
+  rollHint.style.opacity = eo(P(t, 140.6, .5));
 }
+
+/* ================= THE CLOSING =================
+   Scrolling past the log starts a short film ending that plays on its own: letterbox bars, the quote, the credits
+   rolling up, the crowd from the first page drifting in around you, then only "Developers like you" stays.
+   Scrolling back up (or "Back to the log") lifts it away; reduced motion goes straight to the last frame. */
+const CL_AT = 144.3;
+const rollHint = $('rollHint'), lbT = $('lbT'), lbB = $('lbB');
+const clEl = $('closing'), clCv = $('clDots'), clQuote = $('clQuote'), clRoll = $('clRoll'), clTitle = $('clTitle'), clBtns = $('clBtns'), glogCmd = $('glogCmd');
+const clRM = matchMedia('(prefers-reduced-motion: reduce)');
+const CL = { on: false, t0: 0, out: 0, dots: null, drawn: -1 };
+function clDots() {                     // one dot ≈ 25 respondents, as on the first page: scattered start, a loose crowd at the end
+  if (CL.dots) return CL.dots;
+  let sd = 23; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  CL.dots = Array.from({ length: Math.round(DATA.respondents / 25) }, () => {
+    const a = r() * 6.2832, d = Math.sqrt(r()), sx = -160 + r() * 2240, sy = -120 + r() * 1320;
+    return { sx, sy, ex: 960 + Math.cos(a) * d * 820, ey: 540 + Math.sin(a) * d * 400, o: .35 + r() * .5, w: r() };
+  });
+  return CL.dots;
+}
+function clDraw(s) {
+  const d = Math.min(2, window.devicePixelRatio || 1), x = clCv.getContext('2d');
+  if (clCv.width !== 1920 * d) { clCv.width = 1920 * d; clCv.height = 1080 * d; }
+  x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, 1920, 1080);
+  const a = eo(P(s, 5.4, .8)) * (1 - .72 * eo(P(s, 8.2, 1)));
+  if (a <= 0) return;
+  x.fillStyle = '#8b949e';
+  for (const p of clDots()) {
+    const k = eio(P(s, 5.2 + p.w * .8, 2.4));
+    x.globalAlpha = a * p.o; x.beginPath(); x.arc(p.sx + (p.ex - p.sx) * k, p.sy + (p.ey - p.sy) * k, 2.6, 0, 7); x.fill();
+  }
+  const y = eo(P(s, 7, .6)) * (1 - eo(P(s, 8.3, .7)));                 // you: one dot in the middle of them
+  if (y > 0) { x.globalAlpha = y; x.fillStyle = '#42d1f0'; x.shadowColor = '#42d1f0'; x.shadowBlur = 24; x.beginPath(); x.arc(960, 540, 8, 0, 7); x.fill(); x.shadowBlur = 0; }
+  x.globalAlpha = 1;
+}
+function clReset() {
+  [glog, glogCmd, rollHint].forEach(e => { e.style.translate = ''; e.style.filter = ''; });
+}
+function clTick() {                    // every frame; true while something is still moving
+  const now = performance.now();
+  if (cur >= CL_AT && still === null && (!CL.on || CL.out)) {
+    if (!CL.on) CL.t0 = now - (clRM.matches ? 12000 : 0);
+    CL.on = true; CL.out = 0; clEl.classList.add('on'); clEl.style.opacity = 1; clEl.setAttribute('aria-hidden', 'false');
+  }
+  if (!CL.on) return false;
+  if (cur < CL_AT - .25 && !CL.out) CL.out = now;
+  if (CL.out) {                                                     // lifting away
+    const k = Math.min(1, (now - CL.out) / 450);
+    clEl.style.opacity = 1 - k;
+    if (k < 1) return true;
+    CL.on = false; CL.out = 0; CL.drawn = -1; clEl.classList.remove('on'); clEl.setAttribute('aria-hidden', 'true'); clReset(); return false;
+  }
+  const s = (now - CL.t0) / 1000;
+  const bar = eo(P(s, 0, .9)), up = eio(P(s, .1, 1.4));
+  lbT.style.transform = lbB.style.transform = `scaleY(${bar})`;
+  [glog, glogCmd, rollHint].forEach(e => { e.style.translate = `0 ${-up * 300}px`; e.style.filter = `blur(${up * 2}px) opacity(${1 - up})`; });   // filter: the scene's own fades keep their opacity
+  clQuote.style.opacity = eo(P(s, .7, .9)) * (1 - P(s, 2.5, .5)); clQuote.style.translate = `0 ${(1 - eo(P(s, .7, .9))) * 16}px`;
+  clCv.style.opacity = eo(P(s, 2.3, .8));
+  const rh = clRoll.offsetHeight, rk = P(s, 2.9, 4.2);
+  clRoll.style.opacity = rk > 0 && rk < 1 ? 1 : 0; clRoll.style.translate = `0 ${1080 - rk * (1080 + rh)}px`;
+  if (s < 11 || CL.drawn < 0) { clDraw(s); CL.drawn = s; }
+  const tk = eo(P(s, 8.4, 1.1));
+  clTitle.style.opacity = tk; clTitle.style.transform = `scale(${.97 + .03 * tk})`;
+  const bk = eo(P(s, 11, .8));
+  clBtns.style.opacity = bk; clBtns.style.pointerEvents = bk > .5 ? 'auto' : 'none';
+  clEl.style.pointerEvents = s > 2.3 ? 'auto' : 'none';             // once it is black, the page beneath takes no clicks
+  return s < 12;
+}
+$('clReplay').addEventListener('click', () => { CL.t0 = performance.now(); CL.drawn = -1; });
+$('clBack').addEventListener('click', () => window.scrollTo({ top: scrollAtTime(141.2), behavior: 'smooth' }));
 
 
 /* ================= BRANCHES =================
@@ -2090,7 +2310,7 @@ function render(t) {
   cswitch.style.opacity = sw; cswitch.style.visibility = sw > 0 ? 'visible' : 'hidden'; cswitch.style.pointerEvents = sw > .5 ? 'auto' : 'none';
   chint.style.opacity = country !== ALL && country === head().country ? eo(P(t, 48.8, .5)) * (1 - P(t, 58.6, .6)) : 0;
 }
-const END = 143.2;
+const END = 144.6;                 // past the log's hold, a short scroll starts the closing (CL_AT)
 let lastHcT = 0;
 window.__render = render;
 window.__seek = tm => window.scrollTo(0, scrollAtTime(tm));       // for checking one moment by scrolling there
@@ -2126,6 +2346,7 @@ addEventListener('scroll', () => { if (!surveyed && still === null && scrollY > 
 function uiTick() {
   let moving = false;
   if (performance.now() < glideUntil) moving = true;                 // a marker gliding after an edit
+  if (clTick()) moving = true;                                       // the closing plays on its own
   if (tk < 1) { tk = Math.min(1, (performance.now() - tStart) / TWEEN_MS); V = tk < 1 ? mixv(S0, S1, eio(tk)) : S1; moving = true; }
   return moving;
 }
@@ -2155,6 +2376,7 @@ if (askC) setCountry(DATA.countries.find(c => c.toLowerCase() === askC) || (askC
   if (still !== null) cur = +still;
   render(cur); last = cur; dirty = false; requestAnimationFrame(frame);
   stage.classList.add('ready');
+  opStart();
 });
 }).catch(showDataError);
 </script>
