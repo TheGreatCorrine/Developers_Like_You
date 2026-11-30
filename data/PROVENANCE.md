@@ -46,7 +46,7 @@ Licence: database ODbL 1.0, contents DbCL 1.0. Attribution: Stack Overflow Devel
 
 All tables are written by `scripts/build_data.py`.
 
-### `role_share_2025.csv` · chapter 1 bars and the dot crowd
+### `role_share_2025.csv` · roles bars and the dot crowd
 
 - Fields: `DevType`, `Country`, 2025.
 - Bars: share of the 43,680 respondents who reported a role (`pct_of_answered`). Full-stack 12,351 (28.3%), back-end 6,453 (14.8%), student 3,008 (6.9%). 5,511 respondents gave no role. Every respondent who named one of the five countries also reported a role.
@@ -64,7 +64,7 @@ All tables are written by `scripts/build_data.py`.
 - Dot crowd: one dot per 100 respondents, from the counts, not the percentages. 49,191 respondents give 492 dots: full-stack 124, back-end 65, student 30, front-end 20, and 253 for every other role plus people who gave no role. The page says "about 49,000".
 - The published 2025 results site reports different role shares from the public CSV: full-stack 26.96%, back-end 14.17%, student 11.25% of 43,560 (`packages/archive/2025/json/developer-profile.json`). Milestone 6 of the process book quoted those. The site uses the CSV so that every number can be rebuilt. The cause of the difference was not investigated.
 
-### `role_experience_2025.csv` · chapter 2 heatmap and the peer locator
+### `role_experience_2025.csv` · peers heatmap and the peer locator
 
 - Fields: `DevType`, `WorkExp`, `Country`, 2025.
 - `WorkExp` question: "How many years of professional work experience do you have? ... If your answer is '0', please leave blank." It counts any professional work, not only coding, and it has no "less than one year" answer. The lowest value in the file is 1.
@@ -82,9 +82,9 @@ All tables are written by `scripts/build_data.py`.
 | Germany | 833 | 370 | 114 | 211 | 173 | 1,701 |
 | India | 619 | 353 | 147 | 147 | 56 | 1,322 |
 
-- Chapter 2 caption. In every scope front-end and full-stack have the two highest 1–5 year shares. The page says "these roles have a lot of early-career peers" only where both are 25% or more (all respondents, Germany, India). In Canada (27% / 22%), the United States (17% / 19%) and the United Kingdom (19% / 20%) it says "more than in other roles, but most have 6+ years of experience". Architects peak at 21–30 years everywhere except India (11–15 years, still later than the other roles).
+- Peers caption. In every scope front-end and full-stack have the two highest 1–5 year shares. The page says "these roles have a lot of early-career peers" only where both are 25% or more (all respondents, Germany, India). In Canada (27% / 22%), the United States (17% / 19%) and the United Kingdom (19% / 20%) it says "more than in other roles, but most have 6+ years of experience". Architects peak at 21–30 years everywhere except India (11–15 years, still later than the other roles).
 
-### `pay_by_experience_2025.csv` · chapter 3 pay chart
+### `pay_by_experience_2025.csv` · pay chart
 
 - Fields: `MainBranch`, `Country`, `WorkExp`, `ConvertedCompYearly`, 2025.
 - Population: respondents who chose "I am a developer by profession", with a `WorkExp` and a pay value above zero. All five countries are in the file; the chart shows the selected country and no chart for all respondents (see the scope rule).
@@ -105,7 +105,7 @@ All tables are written by `scripts/build_data.py`.
 
 - The note beside the chart depends on the shape. Canada, United States, United Kingdom: the median peaks at 11–20 years, "then levels off". Germany: the median still rises at 21+, so the note says growth slows after 11–20 years ($81K → $94K → $99K). India: the 21+ band has 24 answers, so the note stops at 11–20 years. In every country the middle-50% ranges of 3–5 and 6–10 years overlap.
 
-### `languages_2025.csv` · chapter 4 dumbbell
+### `languages_2025.csv` · skills dumbbell
 
 - Fields: `LanguageHaveWorkedWith`, `LanguageWantToWorkWith`, 2025.
 - Base for both points: the 27,079 respondents who answered both questions. 31,671 answered "worked with"; every person who answered "want" also answered "worked with".
@@ -121,7 +121,7 @@ All tables are written by `scripts/build_data.py`.
 | Germany | 2,395 | 20.9% / 38.4% | 18.0% / 23.5% |
 | India | 1,749 | 8.7% / 29.8% | 15.0% / 38.5% |
 
-### `ai_trends.csv` · chapter 5 lines
+### `ai_trends.csv` · AI lines
 
 - Fields: `AISelect` for use; trust is `AIBen` in 2023 and `AIAcc` in 2024 and 2025. The trust question has the same wording in all three years ("How much do you trust the accuracy of the output from AI tools as part of your development workflow?"); only the column name changed.
 - Use line: answers starting with "Yes", out of respondents who answered `AISelect`. 2025 splits "Yes" into daily, weekly and monthly; these are added together.
@@ -149,7 +149,7 @@ By scope (the same definitions):
 
 Use rises every year in every scope. Trust falls every year except in India, where it went from 59.1% to 60.4% between 2024 and 2025; there the headline says trust "hasn't kept up" instead of "is falling". In Germany use was already above trust in 2023, so the shaded gap starts at 2023.
 
-### `ai_use_by_experience_2025.csv` · chapter 5 bars
+### `ai_use_by_experience_2025.csv` · AI bars
 
 - Fields: `MainBranch`, `WorkExp`, `AISelect`, 2025.
 - Professional developers who answered the use question and gave a `WorkExp`. 1–5 years: 85.2% of 6,377. 6 or more years: 79.3% of 19,022.
